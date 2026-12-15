@@ -1,0 +1,18 @@
+# CS 329Z: Engineering AI Agents
+## Class Schedule
+- [What Are AI Agents? Agentic Systems Explained](subtitles/01.txt)
+- [](subtitles/02.txt)
+- [](subtitles/03.txt)
+- [](subtitles/04.txt)
+- [](subtitles/05.txt)
+- [](subtitles/06.txt)
+- [](subtitles/07.txt)
+- [](subtitles/08.txt)
+- [](subtitles/09.txt)
+- [](subtitles/10.txt)
+- [](subtitles/11.txt)
+- [](subtitles/12.txt)
+- [](subtitles/13.txt)
+- [](subtitles/14.txt)
+- [](subtitles/15.txt)
+- [](subtitles/16.txt)
