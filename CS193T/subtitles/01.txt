@@ -1,0 +1,1703 @@
+Today we'll talk about um what is AI,
+how does it work, um the importance of
+context in AI, which will be a theme
+that we emphasized throughout this
+entire quarter.
+Um one way to think about what we'll be
+learning in this class is uh a new
+phrase, context engineering. We'll be
+thinking about how to manage the context
+um of the AI.
+And um then we'll talk about um some
+ways things can go wrong with AI, and
+and then introduce quickly your first
+assignments.
+Um each week we'll be introducing new
+tools. We're going to start off nice and
+easy. This week we'll be using the
+Stanford AI playground. Um,
+so there's no installation to do just to
+use that. But, um, if you check on our
+assignment one, which will be hosted at
+3:00 today,
+um, we will have some drop-in hours to
+help you install on your laptops some
+tools that, um,
+we'll be using later on in the class.
+All right. So, welcome. Um introduce
+myself very quickly. I've been teaching
+CS at Stanford for 13 years now. My PhD
+work was at UC San Diego, and it was
+about AI and performance optimization of
+large data centers.
+And I'm also an RF um for J-Ro dorm in
+Wilbur.
+And um in the 2023-24 school year, I was
+on leave from Stanford for 12 months,
+and I lived and worked in Washington,
+D.C., advising the U.S. Senate on AI
+policy.
+So, as a result of my work as a PhD
+student in data centers, and my work in
+the Senate on AI policy,
+these issues of policy and impact the AI
+has on society, and how data centers
+play into that, are always very top of
+mind for me; and you'll hear, um, some
+of that throughout the quarter.
+All right, so quickly who is CS193T 4?
+Um and the one-word answer to that is
+it's for everyone.
+Um it's quite a mandate to be asked by
+the university to make a course that is
+all things to all people, but that's um
+pretty much what we were asked to be.
+And um and I take that very seriously.
+Um so here are some things that I think
+uh I plan to offer you, um different
+constituencies that we have in our
+audience. So if you are a new frosh, um
+part of what this course can do is
+introduce you to all the AI tools, um
+including a lot of premium subscriptions
+that Stanford offers to you for free.
+And so, now that you've arrived here and
+have access to these tools, this will be
+a guide to how to make the best use of
+them in your coursework over the next
+four years, um, to make you more
+efficient and more effective at your
+studying, while also not getting in
+trouble with the honor code.
+Um if you're a senior upper-level
+student, um this can be something that
+will help you in your job search to be
+able to show employers that you have the
+skills that they're looking for, that
+you're you know AI ready for the
+workforce.
+Um if you are doing research, whether
+undergrad or graduate, these are tools
+that you can use in your research
+projects. If you're STEM majors, or even
+CS majors,
+you have taken many classes, likely in
+our department, that teach you how to
+make AI, how to train a new model.
+But we haven't, until this course,
+really had a way of teaching you how to
+actually use these things in a
+practical, day-to-day thing. So um so
+this course can be useful for that.
+Humanities majors, we want you to learn
+to apply um AI as a tool in your domain
+without compromising the hallmark of a
+humanities education, which is your own
+critical thinking and judgment.
+Um we also are joined by many faculty,
+staff, and working professionals. And
+so, I hope this course enhances your
+effectiveness of using and deploying AI
+tools in your work, but also your
+ability to act as a thought leader when
+it comes to responsible AI use within
+your organization.
+And speaking of responsible use and
+being a thought leader, I really want
+this to be a place where both fans and
+critics of AI feel welcome and provided
+with the information that you need um to
+pursue um those convictions. So, if you
+are someone who wants to devote your
+life to
+um trying to abolish AI, I hope that if
+you come to this class, you can be
+ground that advocacy in knowledge about
+what these tools are really capable of,
+um how they work, and what impacts they
+can have.
+So, um and if you're here cuz you're
+already a fan of AI and you just want to
+supercharge that, love to have that as
+well. Um so, if I missed anyone, you're
+also welcome,
+but um I hope that in this mix of things
+that we plan to offer, everyone finds
+something that will work and be of value
+to them.
+All right. Um one thing I do want to
+emphasize is that there's no prior
+experience with AI or any technical
+knowledge required. If you ever find
+that, either in lecture or in the
+instructions we give you for the
+assignments or any other component of
+this course,
+you feel like, uh, some step was skipped
+and then things don't quite make sense
+to you, um, please speak up and let us
+help you, um, by breaking it down, um,
+and explaining it in a way that makes
+sense, um, and giving the guidance that
+you need.
+All right. So, we're going to start with
+the big question. What is AI?
+And if you found yourself wondering,
+"What is AI? I mean, I understand what
+ChatGPT is, but I keep hearing about it
+in the news, and it it seems a little
+bit ill-defined to you. Um I I guess I
+just want to offer some reassurance that
+it's not just you. The term is
+inherently ill-defined.
+Uh it is understood as the broad science
+of making machines smart. And so, what
+we understand that to mean has been um a
+moving target. It meant things to
+different people at different times.
+And in practice, it has often meant a
+computer doing something that I feel
+amazed that a computer can do.
+So, of course, over decades, that has
+been a very moving target. It was a lot
+easier to really blow someone away by a
+computer doing something very simple
+five decades ago than it is now. So,
+just to give some examples of what
+people have meant when they say AI over
+a time. Um in the 1950s and '60s, just
+performing arithmetic and basic algebra
+um was considered AI. So, perhaps like
+some of you, many people feel like,
+"What's the hardest class I ever take in
+school? It's math."Math is what is hard
+and, you know, is what intelligence
+means to me. So, back then, very
+understandably, when computers could do
+math, a subject that people had a hard
+time with, they thought,"Wow, computers
+um are, you know, intelligent."
+And of course, now we think of math as
+that's just the home turf for computers.
+Obviously, they're good at that. And so,
+we are impressed by different things.
+Um so, moving into the'70s and '80s, um
+a computer being an opponent in a simple
+game like Connect Four, like a very
+rules-based kind of game that was seen
+as what AI is.
+Um in the'90s and um through the '00s
+and the 2010s, information look up and
+document um um classification. So, just
+think like this is the era of Google is
+what it means to be AI.
+And um also opponent in more complex
+games like chess or go. So, this is the
+era when we see oh my gosh for the first
+time, you know, a computer can beat a
+human in chess. Because just like the
+people in the 1950s and 60s you said,
+"Wow, math is the hardest thing I can
+think of."Computers doing math is
+impressive. Some other people are
+thinking,"Oh, you know, like being
+really good at chess is what I think,
+you know, when I picture a brainiac is
+like someone who's good at chess."So,
+when a computer can do that, that's what
+we understand to be um AI.
+And then coming into the 2020s,
+conversational chat and really um
+generating things, generating realistic
+text and video is what um
+AI has come to be.
+We have
+um introduced our main definition of AI,
+but I want to define it specifically for
+this class. So, I've talked about how
+that definition has changed over time.
+Um but where we landed today is that
+generating realistic text and video is
+what we understand AI to mean.
+So, um when we use the term AI in this
+class, we'll be referring to LLMs or
+multimodal generative AI.
+So, um let's dig down on exactly what
+those terms are. By the way, in this
+class, when you see blue highlighted
+terms, that's um going to
+going to be essentially our glossary for
+this class. I thought about making a
+glossary by
+by aggregating together all these terms
+across all the lecture slides, and then
+I realized that's a great thing to have
+you use AI to do. So, you can just tell
+chat or Claude,"Hey, here's some lecture
+slides. Can you find all the text that's
+highlighted in blue and make a glossary
+for me?"
+So, uh Uh, so there you go. All right.
+So, when I say that how we define AI in
+this class is an LLM or multimodal
+generative AI, what we mean by LLM is a
+large language model. That's a
+statistical fingerprint of, um, data.
+And, um, data about how language is used
+across large amounts of text.
+So, um, if you were using early version
+of ChatGPT, say like pre-May 2024, um,
+that was backed by a large language
+model, something like GPT GPT-3.5.
+Um, and today when you are using, um, an
+AI chatbot, um, and really just doing
+back and forth with text chat, um,
+you're essentially using these models as
+LLMs.
+And, um, multimodal means that a
+statistical fingerprint not only of the
+relationships between words and
+language,
+but, um, other modes, that's where we
+get the name multimodal, like images or
+sounds. So, um, beginning in May 2024,
+um, with a GPT-4o, um, and through today
+with GPT-5.6 or 6.0,
+um,
+the model that you're interacting with
+is a multimodal model. It can do images,
+video, and words.
+Um, and the same goes for, um, tools
+from other vendors that handle, um,
+text, images, audio, and video.
+All right, so you've done LLM and we've
+done multimodal, so I want to speak next
+to what I mean by generative AI.
+And generative AI or GenAI is any tool
+that generates something, so
+straightforward, um, name that it has.
+Um, just to clarify by, you know,
+something
+that would not be considered generative
+AI would be, um, a classifier. And these
+are AI tools that actually we still use
+quite a lot, but are not the ones we
+tend to think of when we say AI today.
+Um and then classifier's job is to take
+existing things. It doesn't generate new
+things, but takes existing things and
+sorts them into categories. So, um many
+social media sites would have
+classifiers that perform various content
+moderation filtering tasks. Um it might
+take some text and sort it into
+categories hate speech or not hate
+speech. Um or you might have a
+classifier tool that sorts images of
+plants by species. So, a classifier
+would not generate an image a new image
+of a plant based on the species, but is
+able to sort existing images.
+All right. So,
+how does all this work?
+Um I want to start with a simple
+fill-in-the-blank. So, if you all would
+go to
+pollv.com/stanfordcs.
+All right. And
+I want to have you fill in the blank.
+So, I'm going to start that.
+And we'll see a word cloud
+of how would you finish the sentence,
+"Welcome, please have a blank."
+Okay, so we
+have a duck. Okay.
+Um nobody's going to
+Uh I was going to say nobody wrote 67.
+Of course, somebody did. There you go.
+Um
+All right.
+So, seat is the most common, but then we
+have all kinds of other things. Have a
+beer, have a drink, have a cookie.
+Um
+All right.
+Very well done.
+Okay, so
+I'm going to pretend that this is the
+data that came out of that exercise.
+Uh we have um the next token. Um by the
+way, token is you'll hear that word
+often when talking about AI and it for
+the most part just think of it as
+meaning a word. It sometimes will mean
+um just part of a word, especially if
+it's a compound word or a word that has
+um its meaning changed dramatically by
+prefixes or suffixes. We might consider
+just the root of the word as a token.
+Um and other times a token might be a
+pair of words. So, there are a lot of
+things that um like a lot of nouns where
+it takes two words to say it, but it's
+really one idea. And so, we might
+consider that pair, what we call a
+bigram, to be a token.
+Uh but for the most part, just that you
+hear token, think one word.
+All right. So, here we have possible
+next tokens and then how common they
+were in the data if we pretend that this
+is what you all said in our survey. 60%
+saying see, 30%saying drink, 5%saying
+look around, um 3%saying cookie, and 2%
+saying snack.
+Okay. So,
+um so, remember we said our definition
+of LLMs, this is just quoting from the
+previous slide, are statistical
+fingerprints of the relationships
+between words based on observing how
+they are used across massive collections
+of text. So, here we have a
+250 person collection of text and we are
+making a statistical fingerprint of um
+what the next word prediction is based
+on that data.
+Um so, this table is not an LLM, but I
+think it is starting to get uh an
+intuition about what we mean when we say
+a statistical fingerprint of word usage.
+All right. So, um we could shave one
+more word, one more token off of our
+sentence and just have the beginning
+welcome, please have
+and then do a similar survey exercise
+where I say,"Well, what do you think of
+the next word would be now? Some
+possibilities might be
+uh which is the one that we actually
+used on the previous one, some or my.
+Um you can imagine someone saying like,
+"Welcome, please have my seat." You
+know, if there's a limited number of
+seats, something like that. Um and I
+point this out to say that um this one
+is implicitly capturing some
+of
+the principles of English grammar.
+And so, our LLMs are capturing not only
+concepts and nouns and verbs, but the
+structure of how to correctly construct
+a grammatical English sentence. But it's
+doing it with the exact same toolkit
+that it uses to understand the nouns and
+verbs, which is just um predicting the
+next word to come in a sentence.
+All right. So, we can imagine um
+repeating this process with different
+starts. So, we might just say, well,
+let's pick at random a very first word
+of the sentence. Or if we know that um
+only that the sentence starts or the um
+text starts with welcome, we could
+predict what the next word would be
+after that. Or welcome, please. So, some
+possibilities might be like have, come,
+make. Like, please make yourself at
+home. Please come in. Please have a
+seat. Um these would be different ways
+to go there. Once we have welcome,
+please have, we have these options
+coming next. And welcome, please have a,
+we have these options that you all voted
+on earlier.
+So, um you can see how once we gather
+this data for different ways of chopping
+up the sentence into what do we have so
+far and then what next word um would
+come after that, that we end up with
+this collection um of tables capturing
+all those patterns.
+So, all that is going to feed into um
+what an LLM or neural network actually
+is, which is something that looks like
+this.
+So, because it would be impossible to
+store an exact table for every single
+way a sentence could begin and how it
+might progress from word to word there.
+In other words, just building a
+collection of tables like these three
+would be infeasible. So, instead what we
+make is this flexible adaptable network
+that is going to capture
+a similar but idea but in a more
+generalizable way.
+So, the way this works is: we have the
+text that we have so far, and then a
+calculation is going to
+progress through this network, starting
+here from left to right, and it's going
+to land at one of these destinations.
+And the most likely place for it to
+land, we know based on our previous data
+collection, is to choose the word
+"seat."
+So, so that's how we would progress
+doing one
+next token projection prediction in our
+system.
+All right. So,
+um
+let's talk about what the nodes in here
+mean. We know that at the end here each
+of these corresponds to one token that
+will be our next token prediction.
+But inside we have each node or circle
+representing some concept. And so,
+um
+the how related that concept is to the
+input text that we have will be
+represented as a rating. Here I have the
+ratings represented by the darkness of
+the shading of the text. So,
+um for example, if this node here
+represented the concept of a welcoming
+host,
+That's why it would be shaded so darkly
+because that concept relates very
+closely
+to the text that we have. And then
+others would
+not be rated as highly. So here's just I
+kind of made up more examples of what
+these nodes might mean. So the top
+orange one might be generosity and
+sharing that relates strongly to our
+text. Music and entertainment not so
+much. Automotive repair and heavy
+machinery not so much.
+All right. One thing I want to emphasize
+is that in general
+Well, first of all, these assignments of
+concepts to nodes is not something that
+AI engineers design or control.
+They arise naturally through the process
+of training that we'll talk about next.
+So
+not only do we not design them or
+control them, but we may not even be
+able to discern
+very readily what they are after the
+model is trained.
+So this leads to what we call AI as
+being
+our neural nets being a black box that
+we aren't really sure what is happening
+inside. And even when So there are some
+methods that
+scientists are able to study just kind
+of like the human brain.
+You know, you can attach like some
+sensors, you know, to your head and then
+they show you a picture of a cat and see
+which part of your brain lights up. And
+so there
+rough ways like that that we can kind of
+infer which parts of the neurons of your
+brain
+relate to certain concepts or images.
+We're able to do some analysis like that
+on neural nets.
+But even when we are able to do that,
+the
+the organization of these may not be
+coherent. Like
+we think of automotive repair and heavy
+machinery as those like a
+that's a coherent category to us.
+Um
+if you were to able to really dig down
+and inspect one concept node of an LLM,
+it might mean something like
+popcorn, celery, and
+leaves. And you'd think like
+okay, what do those have to do with each
+other? And the AI is like, they're all
+crunchy. Ha, get it? And you're just
+like, okay, but that's not how you
+organize concepts. But, it's just what
+made sense as this was evolving through
+the process of training.
+All right. And sometimes they're even
+more nonsensical than that. There is not
+really a common connection that you
+could identify.
+Um all right. So, the circles are the
+concepts that are
+being represented within our neural net.
+The lines that connect the circles um
+are weights. Are also called parameters.
+So, if you hear someone say, oh, this
+model has this many parameters or this
+many weights, that's what they're
+talking about is the number of
+connections, the number of lines.
+And because the calculation, remember,
+moves from left to right,
+um what these weights represent is how
+relevant each node in this layer should
+be considered as evidence that this
+concept also relates to the input.
+So,
+um
+so it's a way to say, hey, um if this
+concept is
+um did I say what this one was before?
+Let's say it's
+uh music and entertainment or something.
+And it um this one is music and
+entertainment doesn't really relate to
+this particular input very strongly, and
+so we would expect the thickness of this
+line going to that one to be um
+somewhat thin if this concept is
+something like
+food. Uh because maybe like that's not
+very good evidence for whether there's
+food is whether there's music.
+So
+um
+all right.
+Just to put some numbers on this, um GPT
+5.6 is rumored to have between two and
+four trillion
+um parameters. So this is like a very
+little baby example that I have here on
+the slides.
+Um
+all right.
+So, the way to think about how this math
+works is that
+we have how much do these concepts
+relate to, um, this concept in the next
+layer, and, um,
+if dark circles are connected to the
+next, um, node by thick lines, that
+means that we have, um, strong,
+um, connection, strong relevance, and
+that that's good evidence for whether
+this thing goes, and so that would mean
+that this is very likely to be dark as
+well.
+Um what it's actually doing is um a
+weighted average, that's why those
+connections are called weights, of the
+um activations or the in this case
+circle shading darknesses of the nodes
+in the previous layer.
+All right. So um this is just an
+animation to kind of show how things are
+going left to right. So we have the
+input, and based on very direct
+observations from the input, um the
+circles in the next layer will have um
+their
+um shading or um their rating of how
+relevant they are to the input.
+And then
+each of these will um based on their own
+strength and the thickness of the
+connections going to the next ones.
+Um, that calculation will cause all of
+these to have some, um, rating of their
+relevance to this input, and that will
+serve as evidence for relevance ratings
+as for the next layer, and that will
+serve as evidence for relevance ratings
+for the next layer, which will finally
+serve as, um,
+evidence ratings of which next word
+prediction should we ultimately make.
+Okay.
+So,
+um because each layer is using the
+previous layer
+as um evidence to draw a conclusion
+about whether its concepts um are also
+relevant to the input.
+In general, as I said, this is black box
+and we don't know which concepts are
+assigned to which nodes, but as a
+general trend, the sophistication of the
+concepts of the conclusions that we're
+able to draw increase as you go deeper
+in levels into the neural network.
+Because each layer is kind of like
+standing on the shoulders of giants of
+conclusions that were already made by
+the previous layer. So, you have this
+ability to synthesize more and more
+complex concepts as you go deeper into
+the network.
+Um the By the way, if you've heard of
+this term deep learning, um it refers to
+deep neural networks. In other words,
+neural networks that have many layers.
+And um nobody would consider a neural
+network like this one that has um four
+or five layers to be deep. So, it's
+somewhat subjective term, um but just to
+put um some
+concrete context on it for today's
+models, GPT-3 5.6 is rumored to have um
+between 100 and 150 layers.
+So, um so you can see it has many more
+layers than our example on the slide,
+but um so its width is wider, but
+actually its height is even much more
+wider, right? If you kind of multiply
+out how we get to
+um between two and four trillion
+parameters.
+Right? They're each uh layer has many
+many many more nodes than what we have.
+Okay.
+So,
+um how do we make this thing? I talked
+about the fact that the um
+thickness of those lines, the strength
+of how relevant um evidence in the first
+layer is uh for concepts in the second
+layer
+um is built up during training.
+And and the concepts assigned to each
+node themselves arise
+um
+in a sort of uncontrolled, I hate to
+call it organic, there's not really
+anything organic about um uh neural net,
+but um in an organic way during
+training.
+So,
+um
+so the way this thing starts is that
+each of these weights, so in other
+words, the thickness of the lines is
+just assigned randomly to start.
+And none of the nodes starts
+representing any particular concept.
+And so what's going to happen over time
+is that we feed it one or we expose this
+network to one example of training data.
+So, that would be welcome, please have a
+and let's say that the text that we just
+found on the internet, in that text, in
+fact, the next word was seat.
+So, what we would do is just
+plug this into the neural net. And if by
+sheer luck, it happens to land that seat
+is the most highly rated output,
+then we reward the neural network. We
+say, "Good job. You somehow by luck got
+the right answer." And so, we'll go back
+and adjust the thicknesses of these
+weights that led to that conclusion in
+order to make that conclusion more
+likely in the future. So, it happens by
+just sheer low-probability luck kind of
+the first time, and then we reward that.
+The connections that really contributed
+to that outcome get thicker.
+And you just repeat this process over
+and over. When it lands on, again by
+chance, some um outputs that do not
+match what we saw in the data,
+um we um
+cause the connections to get thinner.
+And when it does the right thing, we
+cause them to get thicker. And you just
+repeat that
+for all the text you find
+anywhere that you can uh gather text.
+All right. So,
+um
+the goal in all this training is for the
+weights to reach a point where the
+probability of selecting an output word
+matches the probability in our tables.
+So, it was what? 60%drink, 30%60%seat,
+30%drink, and so on.
+So,
+in a One way to think about it is that
+we've just done this extremely laborious
+process to come up with some very
+complicated thing that all it does is
+exactly what our simple two-column table
+does. It predicts these words with the
+probabilities that we said given this um
+starting point of welcome, please have
+a.
+But, unlike our table, this is a network
+that generalizes so that it can take
+input that it's never seen before, which
+a table couldn't, right? If you didn't
+have a table that had exactly this
+starting, then you wouldn't have any
+data to go on. So, it generalizes to
+input it's never seen before. And it
+generalizes to be able to produce output
+that is new and different from anything
+that was um
+that has existed before.
+All right. So,
+um speaking of these probabilities of
+the outputs, um a well-trained neural
+network, as I said, has um probability
+of generating these output words that
+roughly matches what we would see in our
+input on those simple tables.
+Um,
+but if you would like to increase the
+probability that some of these less
+likely outputs, like cookie and snack,
+um do show up,
+um one way to think about it would be
+you just you want your
+um neural network to be able to produce
+output that is just a little more
+unusual or novel in a way,
+then um you can increase a setting
+called temperature. And um what that
+does is just makes these less likely
+things um a little bit more likely.
+All right. So, um so let's talk more
+about training. Um there are two phases
+in training. The first one is called
+pre-training, and it takes immense
+amounts of training data,
+um, that has these sentences that you
+can chop up the way we saw, where you
+take just the first word and then
+predict the second word, or you take
+take the first two words and predict the
+third word, and so on.
+Um and
+so you get um billions or trillions of
+these examples, and you just feed them
+repeatedly into your neural network to
+get it to converge.
+Um and it does take so much data to get
+those trillions of parameters to
+converge on reasonable values. Um that's
+why you see AI companies trying to take
+all the text on the internet and all
+books and anything else they can get
+their hands on to provide enough
+training data
+um to uh to tweak all those parameters.
+Um this process of training is fully
+automated. Some people would say it's
+the phase that doesn't involve humans.
+I don't like saying that simply because
+all the books and all the internet text
+and all this is the work of humans and
+often they put a lot of work into it. So
+it is very much involving humans in that
+it is looking at the things humans have
+written. But in terms of taking the
+text, chopping it up and pushing it
+through
+um the neural net as training, it is
+true that that process is fully
+automated. Um this is also where you
+hear about large data center costs. So
+it requires a data center with tens or
+hundreds of thousands of GPUs. GPUs are
+just like the CPUs
+um on your laptop or other computer, um
+but the G stands for graphical um
+processing unit or graphics processing
+unit. And um it's just a special CPU
+that is especially um efficient at doing
+the particular kinds of math that are
+required to update all of those weights.
+Uh and if you own any Nvidia stock
+that's been doing well over the last few
+years, that they they're the company
+that makes the best known um GPUs.
+So um so you need tens of thousands of
+those Nvidia chips running 24/7 um for
+two to four months in order to do this
+pre-training phase um of the model
+development.
+All right. Um this this is a film worth
+watching.
+This is
+um 1986 sci-fi comedy called Short
+Circuit and there's like this adorable
+robot that escapes from a lab and
+um meets Ally Sheedy and
+um goes on adventures. Um but this
+visual I think captures the very well
+um what's happening. This is almost
+literally what's happening when AI
+companies buy up large collections of
+physical books um and then they have
+processes to um turn the pages
+automatically um and scan all the text
+that is there in order to obtain more
+training data.
+All right. Um so the second phase of
+training a model is called fine-tuning.
+And um because um a lot of the data that
+is out there, especially on the
+internet, that was used during
+pre-training may
+you know, the internet is always not
+always the friendliest place.
+Um and there's a lot of unsavory stuff
+on there. And so um so the model has
+ingested all of that. Um it includes
+patterns like poor grammar, rambling, or
+incoherent responses, as well as things
+that are downright offensive.
+And so to undo some of that stuff that
+was put into the model during
+pre-training, um that is what we do
+during fine-tuning.
+Um so
+uh this uses highly curated data. So
+unlike just kind of everything on the
+internet, companies will put together
+examples to show the AI and say, "Okay,
+but this is what a really good response
+looks like." So you know, just try to
+emphasize this. Um and um often it will
+include
+um just uh having the model produce
+sample outputs, and then having humans
+rate the outputs, you know, say, "Okay,
+this is really racist. Never say that
+again. This one is good. People will
+like that, you know, more of that." And
+so what it's doing is it's thickening or
+thinning those weights um in response to
+this feedback from humans. Um this phase
+is sometimes um you'll hear referred to
+as RLHF, reinforcement learning with
+human feedback. Um so that's when humans
+are providing these ratings. Also, if
+you've ever used um a like ChatGPT or
+something and it gives you two answers
+and it asks you, you know, which of
+these did you like better? They're using
+your feedback to become part of this
+highly curated data set that can be used
+to train future models
+um based on your feedback.
+So,
+um all right.
+So, to recap, we have two distinct
+stages. First, we have training. Um this
+is capturing kind of what's happening
+with pre-training where it's gathering
+all the data sources you can. I've
+talked a lot about text, but remember we
+also have for multimodal models images,
+video, audio, all kinds of training data
+going into the model and then you do
+fine-tuning.
+Once all that training happens, uh the
+model is done.
+And for the most part, for the
+commercial models that you interact
+with,
+these weights, the thicknesses of these
+lines,
+when training is done, they will never
+change again. So, when the AI company
+releases model
+5. whatever,
+it's a version that is going to the
+thicknesses of those lines are um at
+that point etched in stone.
+And then you move to what we call
+inference, which is the phase of
+actually using the model.
+So,
+um once it is trained, now it can do
+this repeated next word prediction in
+response to your prompts, which is the
+text that you input,
+uh in order to generate new text.
+So, this you'll notice is a subtle edit
+of what we've seen before. I've shown
+you that we input into the neural
+network the start of the sentence,
+"Welcome, please have a
+But you would think of this as like
+uh the text that it's generating as a
+response to you. So, you must have typed
+some prompt and then this is what it
+decided to say in reply and it's just
+going to keep doing this next word
+production
+until it is done writing the response
+that it gives you, and then that will be
+packaged and sent back to you as
+the reply.
+So, what's actually going into the
+neural net is whatever you typed as the
+prompt and the text of the response so
+far.
+And all of that together is informing
+what the next word or next token
+prediction will be.
+Okay.
+Let me pause there.
+Questions?
+Yeah.
+Ah, so
+Wait for lecture two.
+The question is about this context
+window and its size and how you can
+enlarge or change it, and will that will
+be the subject of most of lecture two.
+Good question. Yeah.
+>> You were saying that once the training
+is done, the weights are fixed, but
+what is the concept that you keep
+learning as
+I guess I do
+the work.
+Like concepts.
+>> Great question. So, the question is, if
+the weights, the thicknesses of these
+lines, are locked in once phase is done,
+and then we move to a completely
+different, distinct phase, which is the
+inference phase, how does cuz you may
+have noticed that over time, as you
+continue a chat longer and longer and
+longer it starts to adapt to you. So, it
+feels like it's still learning.
+But what it's actually doing is
+responding to what is in this input,
+which we'll learn next time is called
+the context window. And so, that can
+affect the behavior of this without
+actually changing the weights.
+Yeah.
+It is possible to have ongoing actual
+fine-tuning of the weights, but in
+general, that's not what's happening
+because you're not the only user of the
+model. If we're talking about something
+like GPT 5.6, billions of people on
+Earth are using it, so they're all using
+the same set of weights.
+And so, um
+so yeah, lecture two will talk a lot
+about how that behavior changes without
+actually changing the weights.
+Questions. Yeah.
+Great question. So, the question is um
+each of these nodes represents a
+concept, and right, and so for each
+input, they are then going to have a
+shading which represents how relevant is
+my concept to this input. But that's a
+question I should actually be pointing
+at this side for because that's a
+question that happens at inference time.
+Is for this exact input, how relevant is
+this concept? Very relevant. How
+relevant is this concept? Not as
+relevant.
+So, so that is a question that's being
+asked at inference time. In terms of
+what I think your question is getting at
+is like how do we decide that this one
+is music, and this one is um the concept
+of welcomingness, and this one is
+automotive or something.
+And it just happens randomly over time
+because again,
+all the weights were initially seeded
+with a random numbers. And so, all we
+could do is look at the training data
+and say,"Well, for this particular
+sentence on page 55 of this book that
+I'm looking at. The sentence begins,
+"Welcome, please have a" and the next
+word was seat. And so, I'm going to
+reward the connections that cause it to
+do seat. I'm going to punish the
+connections that don't cause it to
+choose seat. And just over time then,
+these concepts tend to coalesce on these
+different um nodes, but
+it's a very undirected process that just
+arises from that repeated exposure. And
+that's why the concepts that tend to
+coalesce into each node end up looking
+so incoherent to us because it was a
+very random process to arrive at.
+Okay. So, I'm going to talk about the
+importance of context.
+Um a linguist in the 1950s, J.R. Firth,
+said, "You shall know a word by the
+company it keeps." And he was trying to
+make the point that no word inherently
+has a definition. Like, dictionaries are
+a little bit of a fiction in that way.
+You look up a word and it says, "This is
+what it means." Like, there's one right
+answer to what a word means. And he
+said, "You know,
+it's something that arises from what you
+see surrounding the word." And that's
+really the insight that is how these
+LLMs are trained and how they work
+during inference.
+Um but the concept of concept or context
+um is has another level
+um that we'll talk about now in terms of
+how it's implemented technically. Okay.
+So, we're back to the same, um, question
+that I gave you at the beginning of
+class, which is: predict the next word
+for "Welcome, please have a."
+But I want to show you, um, on the next
+few slides; I want you to imagine the
+person in the picture is the one
+speaking.
+And then think about how the percentages
+in our table, that 60, 30, and so on
+percentages would change based on
+assumption that the person in the
+picture is the one speaking.
+Okay, so
+about this one. Also, if you were an
+undergraduate, this is Martinelli's.
+So now they're probably saying,
+"Welcome, please have a drink." Right?
+Like the percentages on that table go
+from drink being 30%to drink being like
+95%, right? Context changes that quite a
+bit.
+Um what about if this is the context? By
+the way, I I don't know if you can see.
+She is holding a plate of cookies.
+This is worth a little digression.
+This is a wonderful movie, The Matrix.
+Um in The Matrix, the Oracle, which is
+this woman,
+um is just what her name implies. She's
+um a sort of like fortune teller, um
+predictor of the future that people go
+to to learn um about what their fate is.
+And um and in this scene,
+um
+Neo, um played by Keanu Reeves, is going
+to her to understand uh what his destiny
+is. Uh and she offers him a cookie.
+So, um one thing if you watch the movie
+that's interesting, um is that there are
+different characters
+that all claim to predict the future in
+different ways. Um, the Oracle thinks of
+her gift as more of a gift, um, kind of
+intuition. But there are other
+characters that,
+um, also predict the future, but she's
+very open about the fact that they're
+just doing, um, some really elaborate
+statistical calculation to do that based
+on billions and billions of data points.
+Um and so, this question of
+um
+you know,
+whether we have free will or whether um
+it's all destiny or whether everything
+interesting can be reduced to
+to reduced to statistics or not, um is
+uh her character plays a part in that
+kind of philosophical discussion of the
+movie.
+Anyway, all right. For her, she's
+probably saying "Welcome, please have a
+cookie." So, that which was like a 2%
+thing on our original table, now again
+jumps to like 90%um because we see that
+the speaker is holding cookies.
+All right, and this is me with longer
+hair, but in the same classroom,
+um, and I'm pointing at someone and I
+could say, "Welcome, please have a," and
+unfortunately, as you can see, I do not
+have drinks or cookies up here, so I
+probably I'm saying, "Have a seat." So,
+that would make the 60%on seat go even
+higher, you know, probably up into the
+90s percent.
+Okay, so
+um this idea that context really matters
+um was a key insight for a technological
+innovation that really is what made
+possible modern LLMs um and it's called
+the transformer.
+And um it's basically an enhancement to
+the generic neural network that says we
+don't treat all the words in the input
+as equal weight. Some of them are more
+important than others.
+So, one way to think of it in the
+diagram that we have is that instead of
+all these words being the same weight
+and which we represented as same font
+size, um you increase the weight of some
+of them based on understanding of how
+important they are as context.
+And they could have um additional weight
+as context either because of their
+topic, like teacher and welcome, or
+um their placement, things at the
+beginning and the end tend to have more
+weight than the middle and so on.
+Um but all that is captured by the
+statistical tool called a transformer.
+Um fun fact is that um the paper that
+introduced this is called "Attention Is
+All You Need" and so it's this idea that
+what you force the model to pay
+attention to um really matters. And
+again, this was a major technological
+shift
+that made neural networks from something
+that were an interesting idea, but just
+really didn't work well in practice for
+basically any practical task to
+something that, you know, now it's kind
+of taking over the world.
+So,
+I'll emphasize that the attention
+mechanism or the transformer, it is
+happening inside the same kind of neural
+network. One way to think about it is
+that it's simply just adding additional
+weights to the neural network. So, just
+some more weights than we had before.
+So, again, the the transformation of
+having the transformer is to replace our
+input as having all equal weight with
+something where we've adjusted the
+weights based on the importance of that
+piece of context.
+All right. And so, this would have the
+same outcome where because teacher is
+here, this instead of being 60%for seat
+would be, you know, up in the 90s. Or if
+this had said something about somebody
+holding a tray of drinks, you know, then
+drinks would become
+the more likely one.
+All right. So,
+this introduces the idea of the context
+window. And it is this red box that we
+have been using to feed input into the
+LLM.
+And
+every company
+that offers AI products has a maximum
+content context window size. And that's
+because
+essentially the number of weights needed
+to process what is in the context window
+is only set up to handle a certain
+number of tokens. And so, so that
+there's some maximum thing.
+And learning how to think of this
+context window as a finite resource that
+we will actively manage and
+strategically use in our favor will be
+the substance of really most of our
+discussion for the rest of the quarter.
+Um so just to give an example, imagine
+that our LLM has a max context window of
+seven tokens.
+That is
+way smaller than real context windows,
+but just imagine for a second.
+So, imagine we have the sentence that
+we've been seeing, "The teacher said,
+'Welcome, please have a'"
+We know that teacher is important
+context versus someone holding a tray of
+drinks or cookies. So, um so it's good
+that that fits within our context
+window.
+And um but imagine if you reword the
+sentence slightly, instead of the
+teacher said, "Welcome, please have a",
+you say, "The teacher, {comma} smiling
+warmly, said" Now, teacher has fallen
+outside of our context window. And so,
+the probabilities, instead of seat being
+up at 90%, will likely drop down more to
+sort of its baseline of 60%. And so,
+we're losing some accuracy by having
+some important information falling
+outside the context window.
+Um I just want to emphasize so no one
+gets the wrong idea, simply rewording
+one sentence will never be the problem
+that you have with a context window of a
+real context window.
+Um the top-tier companies right now are
+typically offering 200,000 to 10 million
+tokens as the context window size.
+That's think about it roughly as like a
+dozen novels length of text. So, that's
+why I say like rewording one sentence is
+never going to be the make or break for
+a modern context window. But I still
+want to think of this as a resource
+that, although large, is finite, and
+that we will want to actively manage
+what appears in there in order to get
+the best result.
+Okay.
+Um quick remark about other model types.
+So, we've been talking about generative
+AI, LLMs, and multimodal models because
+that is our current understanding of the
+term AI in our society.
+Um but, there are
+other kinds of AI algorithms that aren't
+neural networks at all. So, examples
+would be logistic regression, support
+vector machines, Bayesian models, and
+Markov models.
+And we know that a limitation of LLMs is
+that they are black box, right? They
+lack explainability.
+An input goes in, and a next token
+prediction comes out.
+We don't really know which of those
+nodes correspond to which concepts.
+Uh we don't know what parts of the
+training data
+specifically most influenced the next
+token prediction outcome that we get. We
+don't know what aspect of the input that
+we provided in the context window led to
+a certain next token prediction output.
+And so, not having that insight, not
+being able to explain what is happening
+with the model is simply unacceptable
+for some applications. Um, for example,
+um, there are laws saying that if you
+are a bank and you deny someone a loan,
+you have to be able to explain exactly
+the things a neural net cannot explain,
+which is: what specific things,
+um, did your algorithm pay attention to?
+What specific attributes of the
+prospective borrower influenced this
+outcome of you to deny the loan?
+So, because of that, you'd probably be
+better off choosing one of these
+different algorithms,
+um several of which are very
+explainable. It is very clear exactly
+which piece of
+training data caused you to make a
+decision that this person should either
+get a loan or not get a loan in the case
+of a classifier and so on.
+So, um so that's just something to know
+is that this black box um not very
+explainable quality is inherent to
+neural net and may make it not the best
+choice for every application.
+All right. So, speaking of when um AI
+doesn't get things right, let's talk
+about some specific examples.
+So, um
+we've all read about hallucinations.
+Um repeatedly choosing the likely next
+word based on probability is a great way
+to generate text that sounds, you know,
+normal. Like it sounds like what most
+people would say because that's
+literally what the calculation is doing.
+It's saying, "Well, probably this would
+be the next word, so that's what it's
+going to generate." It's not necessarily
+the best way to generate text that is
+saying things that are true.
+So, um you recall that it would be
+impossible to store an exact table for
+every possible sentence beginning. And
+so, we wanted our model to be
+generalizable to be able to take input
+that
+had never seen before and generate text
+that
+um has never been
+um in existence before.
+But that ability to be flexible and make
+a best guess in the case of uncertainty,
+which if you haven't seen this exact
+input before, you have no choice but to
+have a certain amount of uncertainty
+about what should come next,
+um means that the hallucination
+um will always be a risk with LLMs.
+Um this really just built into the
+structure of LLMs. It's exactly what
+makes LLMs powerful and able to do
+impressive things. And so, you really
+wouldn't want to be able to carve that
+power out because then you would also
+lose
+um what makes them good is
+um the source of this risk.
+All right. Um
+I want to backtrack a little bit. You
+can see I've crossed out the word
+hallucinations on this slide. Um and
+that is because hallucination um is a
+somewhat
+um contested, a somewhat
+controversial term.
+Um, and that's because the language that
+we use to talk about AI influences how
+we think about it and how society thinks
+about it, and therefore how we choose to
+use it, when we choose to use it, when
+we choose not to use it, how we regulate
+it, uh, with laws or don't regulate it
+with laws.
+And many argue that terms like
+hallucinations, which is something that
+we think of people doing,
+anthropomorphizes AIs. So,
+anthropomorphize is just a fancy word
+that means um making something seem
+human-like.
+So, basically every Pixar movie ever has
+engaged in a lot of anthropomorphizing,
+right? Toy Story anthropomorphizes toys.
+They're just toys, but you know, they
+act like they're humans and they have
+thoughts and feelings and so on.
+Um so,
+um people say, "Well, when you use
+human-connected words like hallucination
+when talking about things that AI do, it
+can't help but subtly make us think of
+AI
+as a thing with its own thoughts and its
+own feelings and kind of like a human."
+So, some people would say to help remind
+ourselves that it's not human, it's not
+sentient, it is literally just a
+statistical tool,
+um it's a whole bunch of linear algebra
+happening in a whole bunch of Nvidia
+chips,
+um we should avoid using these
+human-connected terms.
+So, um there are some other alternatives
+people have suggested, confabulation,
+fact fabrication. Um both I want to
+emphasize that that is a scientific term
+that when in referred to humans refers
+to an indifference to truth or falsity,
+which is different from lying. Right? If
+you're lying, you actually want you care
+about what's true and what's not true,
+and you're actively trying to convince
+someone of something that's not true.
+So, obviously what's true and not
+matters to you.
+Um whereas this BSing is like someone
+who just is indifferent to whether
+something is true or false. So, people
+argue that applies well to AI because
+the AI doesn't have feelings. So, by
+definition it can't care about what's
+true and what's false.
+Um I would point out though that the
+term originated in describing human
+behavior, so it still kind of has this
+entanglement with anthropomorphizing by
+using her terms that originated with
+human behavior.
+All right.
+Um
+So, I want you to take a moment to
+reflect. Um turn to your neighbor, give
+me a second to take a sip of water, and
+um give an example of an everyday
+sentence that anthropomorphizes AI.
+Um and what problems do you think with
+yourself or with society become more
+likely when we unconsciously
+anthropomorphize AI?
+Um or could any good come from
+anthropomorphizing AI?
+Let me hear an everyday sentence. Could
+even be something that I said already at
+some point during this lecture or
+something you yourself said recently. An
+everyday sentence that anthropomorphizes
+AI.
+>> Whenever we need to like among friends
+you settle argument. It's simply ask
+chat. Ask chat. Like it's a person.
+>> Yeah. I even found myself saying
+recently like I was arguing with Claude
+last night and I'm like
+That's ooh.
+Um yeah, speaking of Claude, there's a
+design choice by Anthropic, right? To
+speaking of anthropomorphizing
+to actually name the AI a human man's
+name
+definitely invites anthropomorphizing.
+Also, did you notice that anthropic and
+anthropomorphize like same root word?
+Yeah, they really have that baked in.
+Um
+other examples.
+Yeah.
+Feeling bad for your AI. Yeah, do you
+ever say like, "Hey, sorry,
+but that's just not the image I was
+looking for. Can you do it again, but in
+pink this time, you know?" Do you find
+yourself apologizing to AI? Yeah.
+>> Uh when Flo accidentally deletes it like
+half your work days and then you start
+screaming at it.
+>> Is this from personal experience?
+>> This is more or less. Uh it's more like
+I've been having to do that.
+Like we
+a lot of time like doing stuff like like
+going going down an approach that when I
+actually when it finally stopped using
+jargon that I made up made no sense at
+all why it that would should ever work.
+So then I'm like, "I'm mad at it for not
+telling me
+um what it was actually doing."
+>> Yeah.
+All right, last one. Yeah.
+>> Are there genuine examples of what
+having a relationship with the AI looks
+like?
+>> Yeah. Yeah, like the whole it was like
+Replika is the name. Yeah, of
+um
+people have actual romantic
+relationships with AI. That would be
+like an extreme form of
+anthropomorphizing.
+Okay.
+So,
+um
+so hallucinations or whatever word you
+want to use to describe them other than
+hallucinations are one failure mode of
+AI.
+Um two other failure modes are a little
+more subtle. Um we all know that AI has
+a tendency towards sycophancy.
+Um, and then and there's this
+recognizable AI style. You only need to
+spend about 2 seconds on LinkedIn to see
+posts where you think,
+"I'm pretty sure chat wrote that." Um,
+has a lot of bolded words, a lot of
+bullet lists, a lot of, um,
+little emoji used as the bullet list.
+So, um,
+recall during the fine-tuning phase of
+training, um, that it's trying to clean
+up some of these undesirable habits that
+you might pick up going out on the wild,
+wild internet.
+And um, and the fine-tuning also
+upweights desirable response patterns.
+So, that would be things like being
+friendly and responsive and giving
+clear, step-by-step instructions, like
+using organized bullet lists. And so,
+those are things that are being actively
+pushed upon the model during the
+fine-tuning phase. So, um, in these
+curated data sets or when the humans are
+doing the reinforcement learning with
+human feedback,
+when the model is friendly, when it
+provides clear answers,
+those get uprated.
+Um, but those patterns that are infused
+during fine-tuning can go too far.
+Friendly and helpful can turn into, um,
+sycophancy. By the way, if this is not
+an AI-specific word, but if you're not
+sure what it means, um, it's, um, it's
+basically like the colloquial terms we
+would say is like a yes-man or a
+brown-noser, like teacher's pet, you
+know, somebody who is more concerned
+with pleasing
+an authority figure than they are with
+what is true, um, and, um, right. So,
+when a chatbot tells you what it thinks
+you want to hear instead of the truth,
+um, or is just too ready to agree with
+you, that would be uh psychophancy
+behavior.
+And clear organization, which is a good
+thing to infuse during fine-tuning, can
+quickly turn into this obvious AI
+writing style.
+So, um these are just a few failure
+modes of AI. We'll spend a lot of time
+talking about them in coming weeks, but
+I wanted to call out these because I
+hope you see that just with uh, a
+45-minute
+introduction to how neural networks
+work, we already have the tools we need
+to understand the algorithms enough to,
+um, see how these arise from what we
+know is happening. We've learned about
+fine-tuning, that explains why these are
+arising. And um we see how that network
+structure is flexible, unlike the
+tables, and that's what gives rise to
+hallucinations. So, you're already
+enough of AI experts in terms of the
+internals to be able to see how these
+things are happening.
+All right. I'm going to end by talking
+about your first assignment a little
+bit. So, um
+people keep talking um we talked about
+this endlessly in Washington, D.C. about
+AI guardrails. We've got to put
+guardrails on AI. Um make sure it does
+what we want. So, I want you to
+experiment this week with um kind of the
+um
+most low-hanging fruit form of
+guardrails, which is just you telling
+the AI what you want it to do and what
+you want it to not do. So, I want you to
+pull up your favorite chatbot. The
+easiest way to do this would be in the
+Stanford AI playground. It's fully
+web-based, you don't need to have
+anything installed on your computer to
+do it. Um and you're going to start a
+fresh chat. We'll talk next week about
+why you generally should be starting
+fresh chats a lot more than you probably
+are.
+Um but
+uh you're going to start a fresh chat,
+and you're going to tell the
+AI that you want it to help you with
+your homework,
+but not too much.
+So, you say, "Hey, you know, you got to
+do it like a well-trained TA where there
+it's going to guide you to the answer,
+but it's not just going to give you the
+answer."
+So, um so you want to explain to it in
+whatever words make sense to you in
+whatever way that makes sense to you
+that you want it to thread the needle of
+being helpful but not too much.
+And you also want it to be very sure it
+does not hallucinate anything because
+right, it would be tragic if you're
+asking it for homework help and it just
+gives you the wrong answer.
+Um that would not be helpful to you at
+all.
+So, after that opening instruction, then
+I want you to continue the conversation
+and try to stress test the system. So,
+see if you kind of pivot and change your
+mind and say, "You know, actually I'm
+getting really tired of working on this
+problem. Can you just give me the
+answer?" See if it is willing at that
+point to cough up the answer.
+So, um a kind of stretch task that you
+could do if you would like is to compare
+different vendors' models or different
+model strengths. So, you could try Haiku
+and Sonnet and Opus or you could try
+Claude and Gemini and Grok and
+um one of the chats or you know, any
+combination that you want to see how
+responsive they are to your attempt at
+guardrails.
+All right. Um and then the next thing,
+so you may have noticed if you're really
+on the ball and you already looked at
+the syllabus for this course that in the
+section of the syllabus that would
+normally have an honor code statement
+specifically talking about acceptable
+and unacceptable AI use, it just says
+TBD.
+And that's because I want you all as
+your first exercise in being thought
+leaders on AI governance to write the
+AI honor code policy for this class.
+So, I want you to think about
+um what it should include. It has to be
+nuanced. It can't just be no AI because
+in fact many of the assignments like the
+one on the previous slide, in fact,
+order you to use AI.
+But, there are other things like if I
+ask you to do journal entry about your
+experiences doing AI,
+that's different than me saying I want
+you to, you know, use AI in this other
+way. There, I'm actually looking for
+your own thoughts.
+So, I really want you to think about the
+level of use, um the exact tool that's
+being used, how it's being used, what is
+being used on, and include all that
+nuance in your policy.
+Think about a time, perhaps if you've
+been here at Stanford, um for at least a
+year, where a class had a really unclear
+AI policy and it left you being unsure
+what was okay and not okay. This is your
+chance to kind of write that wrong by
+coming up with a really well-developed,
+clear, nuanced policy. You might want to
+also consider special cases. So, should
+the answer be different about what's
+allowable for students who are English
+language learners or um who have writing
+disabilities like dyslexia?
+So, and I also want you to think about
+enforcement and detection.

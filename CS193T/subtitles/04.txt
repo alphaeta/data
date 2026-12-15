@@ -1,0 +1,1869 @@
+I'm just going to go ahead and introduce
+our guest speakers and I'm very excited
+to have talk about their use of AI as
+part of their academic research.
+First, we're going to hear from Mark. He
+is a professor of English and I won't
+read his whole bio, but just look at the
+size of it. We should all be very
+impressed. And this will be true for all
+our speakers. Uh Megan is joining us
+from
+uh Frontiers Technology Lab in the Law
+School. So, um the whole focus of their
+work is on using AI in the furtherance
+of practice of law.
+And Marcus joins us from the depart-
+department of bioengineering and he uses
+uh models as part of his um work in
+understanding the cell and
+bioengineering.
+Uh so, without further ado, I will hand
+things off to our first speaker, Mark.
+>> Thank you all so much for um I guess
+coming to your class. Thank you more for
+having me and giving me the opportunity
+to talk to you a little bit about what I
+do.
+Um so, I am a professor in the English
+department, although technically I'm a
+professor of digital humanities. Um, I
+also run a research center called the
+Center for Spatial and Textual Analysis
+over on the top floor of Wallenberg, um,
+which has a very robust internship
+program, uh, starting, uh, I, I, about
+25 undergraduates that we hire per year
+to work on our projects, um, as well as
+the associate director of data science
+for artistic and cultural analysis. So,
+all of that's a long way of saying that
+if anything I say today resonates, there
+are plenty and plenty and plenty of
+opportunities um for you to do this for
+yourself and I would be thrilled to talk
+to all of you about that.
+Um so, what kind of work do I do? Well,
+I think of it as the um meeting of data
+science and humanities. A kind of
+reading at scale, um particularly in my
+work where I think about large analyses
+of corpora. Um and that looks like a
+number of different things. It can look
+like the analysis of thousands and
+thousands of texts, looking for machine
+recognized patterns uh that we've
+trained uh the different kinds of models
+to find for us. Or it can look like the
+in-depth analysis of a very specific
+text, in this case just one novel, but
+along the axes that are just
+unaccessible to a human reader. Here the
+result uh of a model that was changed to
+recognize all of the different genres
+except for the one that that book is
+actually written in. Um this looks
+different in a number of different
+hands. There are there are mapping
+projects that use GIS data um to think,
+for example, about geographical
+investment in a corpus of novels, or
+even things that look at early uh
+modern, in this case, correspondence
+networks uh trying to find patterns. Um
+but overall, since the subject of today
+is artificial intelligence, um this
+obviously comes into play in my world uh
+a lot both as a method but also as an
+object of analysis. And the project that
+I'm going to share with you very quickly
+um will talk about uh how we how we
+think about it. Um
+and so what I really want to sort of
+hammer home is that for us, artificial
+intelligence has a place within the
+pipeline. Certainly, machine learning
+has a big place in the pipeline. But
+actual generative models have a weird um
+relationship, particularly with
+humanities research. Um and so I want to
+think about this carefully, right? We
+need to deploy it, but as a kind of
+middle layer between a strong
+statistical foundation for what we do
+with corpora, and a human-led
+understanding, um in my case, of
+literature, but a human interpretation
+of both the underlying data and what the
+model is doing. Um and so the project
+that I I wanted to kind of show to you
+as an example of the kind of work that I
+do um is called Style in the Age of AI.
+It really takes a hard look at what we
+think of as AI Style. And as you can
+see, this is the subject of a lot of
+think pieces recently. Um, people
+arguing that AI Style is ruining us, um,
+that we're all adopting it, that it's
+making our writing bad. Uh, but what I
+want to
+think about with this project is that
+it's not just the case of Style as
+Style. Um, what we can think about in
+the humanities is the relationship
+between Style and meaning. And so this
+project, um, really takes a hard look at
+what happens when, uh, generative AI
+Style, uh, infiltrates the way in which
+we make meaning. And for humanities,
+this is particularly important because
+in the sciences, we can think about
+meaning being made with numbers, right?
+It's the the material of research is the
+data. Uh, but in the humanities, we make
+meaning with words. If you read like a
+traditional English paper, not one of my
+papers, but a traditional English paper,
+um, what you find is a lot of words and
+meaning emerging from that. So what does
+that mean when we think about using
+generative AI to communicate it? Um, so
+in this particular project, we're
+asking, "Do disciplines have style?"
+That is, "Do historians write like a
+historian? Do psychologists write like a
+computer scientist computer scientist
+write like a computer scientist?"
+Regardless of what they're writing
+about. And so for this particular
+project, we got a big corpus. This is
+just a pilot version of the larger
+project I'm currently running. So this
+is about 2,000 articles. We're currently
+working on a 10,000 article sample
+across 18 disciplines.
+Um, and we wanted to compare style and
+meaning. So a a really simple way to
+sort of access aboutness is a topic
+model. Here, each dot represents an
+article in our corpus.
+Um, it's placed within this TSNE graph
+shows roughly what it's similar to, uh,
+topic wise in terms of its topical
+composition. And the disciplines come
+out really nicely. In particular, I want
+you to take a look at these two, uh,
+philosophy and computer science. Nothing
+quite so far apart.
+Now we want to compare this to how these
+two disciplines, not just what they
+write about, but what they actually
+how they write. So not what they write
+about, but how they write. And so we can
+also take the same corpus of 2,000
+articles and we can classify using only
+what I'm calling stylistic features.
+This is just grammar along with things
+like sentence length, number of named
+entities, etc. etc. So no information on
+what the articles are about, just how
+they're written, and we get to about a
+43%success rate. That doesn't sound
+great and in fact we're working on
+improving it, but when you consider
+that, you know, at chance we'd be at 5%,
+this isn't that bad. It turns out that
+even at a rough level, anthropologists
+write like anthropologists.
+So what does this mean in terms of AI?
+What we decided to do is test an
+LLM model, which are particularly noted
+for doing interesting stylistic things,
+by doing what we're calling a style
+transfer. That is by carefully prompting
+here a local model, we said, "Okay, take
+those two farthest apart fields, right?
+What happens when you get an LLM to
+write a philosophy article, which you
+see on the left, as if it were a
+computer science article, which you see
+on the right?" So that is a philosophy
+article written like a computer
+scientist.
+In our initial experiments using this
+local model, it turned out quite well.
+It's not perfect yet. If we reclassify
+it using the same model, most of what
+used to be philosophy is now classified
+as computer science, but but there's
+still a long tail there that's that
+we're still working on. The more
+important bit, interrogating style and
+meaning, is if we go back to a different
+topic model. Again, same corpus of 2,000
+articles except this time we included
+all of the
+philosophy articles that we rewrote as
+computer science. And so just to
+reorient you, there is in gray our
+philosophy, in green our computer
+science. We suddenly have that new
+group, which is our philosophy written
+as computer science. And again, this is
+not based on grammar at all. This is
+purely content words. And what it
+suggests is that the original philosophy
+articles that we rewrote using LLM's,
+probing deeply into what they do with
+style, actually moves the content from
+philosophy just a smidge but noticeably
+and meaningfully towards computer
+science, suggesting there is, in fact, a
+relationship between style and meaning,
+at least as we can find computationally.
+And so this is just a a rough overview,
+a very quick overview of the kind of
+project that we do, the way we
+interrogate how LLM's are working, how
+we use them, but how we think about the
+kind of work they do in making meaning
+particularly in the humanities. Thank
+you very much.
+>> Hello everyone. So I'm Megan. I'm the
+executive director of a research lab at
+the law school. We're called the Legal
+Innovation Through Frontier Technology
+Lab. And so since it's quite the
+mouthful, we call it Lift Lab. And part
+of what we do is we think about applied
+AI in the legal domain, in particular in
+private practice. So in large law firms
+as well as corporate legal departments.
+How many of you are familiar with what
+lawyers actually do?
+Oh, quite some hands. Well, actually our
+lab basically asks this question, how do
+you define quality in the legal space?
+And largely it's because there is a
+sense of kind of alchemy behind what
+attorneys do. Um in economics terms it's
+kind of a credence good. You're not
+always sure exactly what you are
+purchasing.
+Um our lab kind of looks at a couple of
+pillars including evaluation, uh
+delivery of legal services, as well as
+legal education and training, and
+finally kind of what we call advanced
+methods. In evaluation, we're not only
+thinking about, you know, how closely
+does AI do legal work, but actually what
+exactly is important about evaluation in
+a domain where ground truth quality is
+not really there.
+How many of you, you know, are more
+familiar with the fact that benchmarks
+kind of look into say rubrics for
+example?
+I assume those that have technical
+backgrounds. Yeah, so in legal what we
+call a judgment rich domain, this is
+incredibly difficult because the model
+of the firm is that it indexes heavily
+on the individual. I will choose to work
+with Megan, I will choose to work with
+Mark, and we build sort of these
+long-time relationships. So how do we
+actually understand what exactly is the
+value that this profession has to offer?
+And so some of the research that we
+recently released known as judgment
+bench reckons with how we should think
+about evaluation. And so there's
+comparison between rubrics versus using
+preference ranking. So if you have two
+versions of something, which one is
+better? And it turns out in our paper
+that um
+preference rankings had far outperformed
+rubrics because the lawyer intuition,
+something about that was incredibly
+powerful. So some of the work that we're
+thinking about is if you have a large
+preference data set, can we actually
+inductively gather a rubric from it for
+post training? The second kind of pillar
+that we look at is the delivery of legal
+services. So this is kind of a domain
+where many of the
+the sort of primary business model that
+they work with is the billable hour. And
+as you know, the billable hour kind of
+runs into tension when you have AI that
+is vastly improving productivity. And so
+when you have, you know, lawyers that
+typically charge say 10 hours for this
+particular work product, and AI could
+make it simplified to about 2 hours,
+what does that necessarily mean for
+their margins? And of course, nobody is
+crying tears for big law departments
+that are already earning a ton of money,
+but at least I think it allows us to get
+a sense, you know, when it comes to high
+demand knowledge work, are we thinking
+about where these revenue models are
+going? And more importantly, what is the
+AI exposure in the work all together?
+And so some of the projects that we're
+thinking about here is we're doing an
+observational study. How many of you're
+familiar with any of the legal AI
+providers like Harvey or Legora?
+Great. Great to know that they're
+somewhat popular. Um
+basically, we're going to be working
+with some of these legal AI providers to
+get an inside look exactly at how law
+firms are using these providers. So,
+what are sort of the edit histories we
+can go into, how much of certain work is
+being edited on top of or intervened
+with humans, and how much of it is
+actually never intervened at all.
+Through this, we're going to try to
+understand is there no intervention
+because agents have gotten to a place
+where they are perfectly fine with
+executing legal work, or is it that this
+work is simply not that important and
+that we actually have to push uh up the
+high-value work further up the pipeline.
+Our third pillar is actually something
+that I'm most sort of passionate about,
+which is the legal education and
+training aspect. So, in the legal
+profession, a lot of what you learn in
+law school, there tends to be a bit of a
+disconnect into practice.
+Um a lot of lawyers become the amazing
+lawyers that they are because they
+learned by doing. Um and a lot of this
+experiential learning is coming into
+tension because the traditional sort of
+everyday day-to-day work is going away.
+So, what happens when the work that you
+had a lot of muscle reps into and you
+dedicated a lot of young attorneys to
+help support kind of naturally
+vaporizes. How do you train in that
+regard? So, we're working on a lot of
+AI-based simulation training. We have in
+particular a couple of platforms. So, we
+built a multi-agent negotiation
+simulator. We also built a deposition
+simulator. How many of you have seen
+Suits? I feel like your generation likes
+Suits.
+Um
+basically, if you've ever seen them do a
+deposition poorly, I think, um you get
+to practice. And actually, this tool is
+open source. So, in case you're curious,
+you can all uh try it on our labs
+website. Um, the idea is is that in a
+profession like the legal space, because
+you're spending all this time in a
+high-stakes environment, you often can't
+afford to lose. There are a lot of
+senior attorneys right now that still
+are kept up at night by those small
+mistakes that they made when they were
+juniors. And so we are trying to kind of
+not only help support kind of the
+training in areas that might go away,
+but we're also kind of creating new
+environments. So you can imagine, um,
+you can actually do a deposition as many
+times as you like. Basically our
+platform is you can upload any discovery
+document or any witness statement. It
+creates an AI witness on the fly, and
+then you can actually adjust their
+personalities. We work with some senior
+litigators here where, um, there's 14
+typical archetypes that they've
+imagined, combative, evasive, forgetful,
+and you can play on any of these
+particular sort of configurations. It
+dials the personality all the way up or
+down, and so you can get the most
+caricatured version of a combative
+witness. And the goal is that through
+your line of questioning that you're
+able to steer and get the responses that
+you need. Um, as we were building this
+out, one of the uh, attorneys that we
+actually worked with, they told us this
+kind of funny anecdote that continues to
+haunt them, which was a deposition that
+they had done as a young attorney. And
+it turns out that they could not
+actually get a single impeachment. So in
+the legal context that means sort of
+locking in that particular fact you want
+for your case. Um, they couldn't get a
+single impeachment because the opposing
+counsel was incredibly distracting. So
+the opposing counsel with every question
+that this attorney said did a weird
+laugh like
+And because of that, um, he was
+incredibly distracted and then he had a
+dramatic failure in being able to
+complete the deposition. We want to
+actually use simulation as an
+opportunity not only for as a
+pedagogical tool for rehearsal, we also
+want to simulate what should not happen
+and what we want to avoid happening. And
+so, that's kind of one aspect that we've
+been thinking about. And the last pillar
+is what we call the advanced methods.
+This is kind of a hodgepodge, it's a
+grab bag, it's really kind of in short
+what's made available for the legal
+profession in light of generative AI.
+So, one example is that we've been
+working on something called partner
+personas or legal personas, and this is
+basically the personalization of an LLM
+to behave like the specific individual.
+For those of you who are in CS, maybe
+you're familiar with Simile
+from Michael Bernstein and their lab
+that's since become a company.
+Here, what we're really fascinated by is
+can we create almost AI twins of senior
+partners.
+So far in some of our research, what we
+discovered was that AI is very good at
+role-playing, but it really kind of
+lends itself into stereotyping and
+caricatures really quite quickly. How do
+you actually steer at a granular level
+an LLM to become exactly like the
+individual. So, if I was a negotiator
+and you say that I'm an aggressive
+negotiator, it doesn't mean that I'm so
+aggressive that I will haunt your
+dreams. It means that actually I tend to
+lean more aggressive, and it could be
+circumstantial depending on, you know,
+what type of specific where I am in the
+pipeline of the negotiation, and what I
+want to do to represent my clients. So,
+here we kind of think a lot about can
+you actually use numerical steering to
+get that level of granularity. So, all
+in all, if there is any interest in kind
+of working in sort of a knowledge-rich
+space, or you have more questions, feel
+free to reach out.
+>> I wouldn't say like well, quick
+introduction. So, I'm a
+I'm the chair of the bioengineering
+department, which is just over here. Um
+let me see real quick.
+And
+you know, just like a lot of us at SOE,
+we're doing plenty of plenty of AI stuff
+here. It was great. It's actually I love
+that I'm kind of together with other
+corners of campus, because that's where
+you get to get to really generate ideas
+and think of new things. But, um
+I've got kind of I can I'm going to tell
+you kind of my background and how I'm
+thinking about it and then really
+instead of saying what I'm currently
+doing too much, I'm going to talk more
+about questions I have and what I'm
+thinking about. Um
+So, I think a lot about disease and I
+think you know, it can be really easy if
+you read the papers, you know, you'll
+always read about a cancer gene or an
+Alzheimer's gene or this or that gene.
+And yet, when it comes to the cures for
+all those things, they aren't there,
+right? So, you might wonder why. And the
+reason is that they're not you know,
+cancer's not a one gene problem. Right?
+It's like a hundred or a thousand of
+genetic, but also epigenetic and other
+environmental factors and they all come
+together in these non-intuitive ways.
+And so, you'll never be able to combat
+like a complex disease like that unless
+you learn to embrace its multi-factorial
+complexity. So, that's what I'm all
+about.
+And for this reason, people have pointed
+to whole-cell simulation
+uh and just trying to simulate things
+like a tumor or or different kind of
+cells as a grand challenge of this
+century. And my lab's been working in
+this for years. We actually built the
+first computer model of a cell that
+takes all the gene content into account
+and uses it to make predictions about
+phenotype. I'll show you kind of a
+kind of like a cartoon, but this is
+based on real simulation data where we
+can have in this case a bacterial cell
+that's growing out and it's replicating
+its DNA and it's dividing at a regular
+rate. One simulation of one cell
+generating one time gives us about a gig
+of data, right? And so, now we can throw
+the cell into another environment. A
+bunch of sensors are going to get
+triggered. Uh the gene expression will
+all change. Metabolism will reroute
+itself to this new change and the the
+net effect of it all is that the cells
+will grow faster and bigger and and uh
+start even parallel processing their
+DNA. All this cool stuff happens.
+And uh I wouldn't call this AI per se,
+more like artificial life, which people
+don't talk about as much, right? Like
+but but that's kind of the space I see
+myself in, artificial life
+and
+and also how AI interacts with
+artificial life. So we got involved in
+deep learning
+over a decade ago now, where we were
+kind of amongst the pioneers of trying
+to automatically look at a microscopy
+image stack and be able to give you all
+of the cells that are in there, and be
+able to track them over time, so that we
+can see the individuality of cells how
+they interact with each other.
+And this was a lot of fun
+and at the same time I was actually at
+Google X as a consultant. And working on
+a project that now is now is known,
+right, A-life. And at the time that I
+was sitting next to this guy who only
+went by Hash. I now know his name is
+Jonathan Ross. He works at Nvidia. But
+he had made these first TPUs, Tensor
+Processing Units, maybe you've heard of
+those. They ran at about a thousand
+times the speed of the fastest GPUs and
+they were the secret of how AlphaGo was
+able to beat Lee Sedol. It wasn't known
+that these TPUs existed but without them
+each turn at that Go table would have
+taken about a year for the computer to
+process. And so just watching all this,
+I'd spend my lunch breaks like with
+those guys talking about AlphaGo and it
+gave me this first question that I just
+want to pose to you, right, as the
+future of our world, right? What
+audacious human aspirations are only now
+conceivable with this new technology?
+That's something I think about a lot.
+Not just about this technology, by the
+way, right? I've had these exact same
+feelings
+when we first learned that we could take
+regular cells and dedifferentiate them
+to induce induce pluripotent stem cells,
+right? I've had these same feelings when
+I heard about gene editing
+with CRISPR, right? So these big
+technologies, I think it's an important
+question to ask, like what now is
+possible? Not just at a low level but at
+like the highest level. No one could
+ever do this and now they can.
+Then the next thing is education, you
+know, that's been really fascinating to
+watch. I'm sure for you guys, too, for
+better or for worse, right? Um
+I don't know if you saw this recent
+report by MIT talking about education
+and AI. Uh I love these principles. I
+think the whole thing is really
+fascinating, but it's fun. We uh you
+know, this summer my TAs and I worked on
+creating, you know, an AI tool that
+would help students to learn my class.
+Like
+I wrote the textbook, so it seemed like
+we could just put everything that I had
+ever generated into this into this
+helper. And then, of course, only to
+find from this MIT report that students
+who uh who used tools like that not only
+had worse learning outcomes and learned
+less,
+but actually were more depressed, felt
+more isolated, and felt more anxiety,
+right? So, then we we actually had a
+vote on this and decided not to give
+this beautiful tool out uh just for
+those very reasons. We didn't want to do
+more harm than good. But, I would ask
+based on that, like
+and again, maybe a little bit
+independent from AI, but AI is right in
+the center of it, right? How can we
+ensure
+that you receive the best possible
+education that anyone could ever give,
+right? In the history of the world, cuz
+that's really what where we are and what
+you deserve.
+The third question kind of relates to
+this fun thing. I've I've been really
+interested in what these faith and other
+like ancient traditions have been how
+they've been reacting to AI. Some of you
+might know that the first letter that
+that this new Pope wrote
+was a long treatise on AI. And in
+particular, AI in terms of safeguarding
+the human person, which is a fascinating
+uh phrase.
+And then, I was uh honored to be
+recently in a in a brief uh in a in an
+interaction with uh Father Michael
+Baggott representing the Vatican, who
+had just come to meet with Anthropic
+leaders. Some of you might have seen the
+article in the New York Times talking
+about AI and transhumanism and how how
+they are thinking about things at the
+Vatican. I would love to hear how others
+uh both faith and non-faith but
+traditions are thinking about these
+things. But, I guess the question there
+that they are asking, as far as I can
+tell, is what can we do to promote human
+flourishing and the highest ideals of
+civilization using this technology?
+Okay, also a very, very interesting
+question and again, I probably think of
+each of these multiple times a day.
+Final one and then I'll be done.
+Uh this is an article I found in nature
+a couple years ago and the headline just
+grabbed me. Scientists need more time to
+think. I was like, yes, I need more time
+to think. Uh my my kids would probably
+say I need to any time A time to sound
+like I'm thinking. My even my mom
+sometimes talks about superficial
+intelligence, which is kind of what
+she's talking about here. So, uh
+artificial superficial, I still feel
+good about it. But, um
+scientists need more time to think and
+the big thing here that that the point
+they make is that people have become
+more and more productive with
+productivity tools. Email has made us
+more productive.
+But, it's actually given us less time to
+think.
+It's given us less time to internalize,
+to reconcile seemingly opposing
+evidence. It's given us less time to do
+all of that stuff and so the final
+question that I
+would love to hear about here or think
+about is, you know, how can we give
+scientists more time to think?
+How can we give doctors more time to
+care?
+How can we give students more time to
+explore?
+Right? How can we give humans more time
+to connect? So, those are my obsessions
+surrounding AI and I can just leave it
+there.
+>> All right, that was an exciting
+introduction to what um
+expertise we're getting from our
+panelists. I'd like to invite them up
+now to take uh these seats in the front
+and I will ask some questions, we'll do
+some Q&A and um then we'll open it up
+for audience Q&A.
+All right, so the first question that,
+uh, I would like to put to each of you
+is: when you're thinking about applying
+AI,
+how do you balance thinking about what
+the capabilities and limitations of the
+technology are today
+with
+trying to
+predict out into the future a little
+bit, where the technology might be 5
+years down? So, if you're, you know,
+building a tool or starting kind of
+research agenda that might involve AI,
+how do you balance
+the present versus
+um possible improvements or change in
+the future.
+>> Uh I can take a stab.
+Um, one thing that happened for me when
+I started at Google X way back when, um,
+I was just thinking, you know, being
+academic, I was wondering if I wanted to
+do that. But one thing that they said to
+me that I thought was really fascinating
+was, "Um,
+you should just assume here that your
+compute and memory are infinite, and you
+should not develop based on any
+consideration of what today's capacity
+is."
+Um
+that was a huge uh mind shift for me
+because I think very often I I do feel
+limited by the technology. I'm thinking,
+oh, could we actually do this, right?
+But, I think it really gave me
+permission to think
+much bigger, just kind of feeling like
+uh you know, okay, things will be in
+play. If I create this, at some point
+the right the right situation will be in
+place where we could actually use it for
+something.
+And uh and it was, right? So, I think in
+this case just the fact of kind of
+opening your mind to the to this idea
+that somewhere out there somebody's
+invented something that runs a thousand
+times faster or something like that is a
+is a pretty big impetus to to go big, I
+think.
+>> I will say from my perspective, um if
+the last 5 years have shown us anything,
+it's that
+this is this is largely unpredictable,
+right? Like, if you...if it's
+fascinating to watch the discourse
+evolve around, uh, large language models
+since 2001, when we thought, "Oh, well,
+these are okay writing and if they can
+string together a sentence, but they're
+never going to...
+no one's ever going to fool the, or
+mistake this for, a human."
+And just the leaps that have happened
+in ways that we still don't really
+completely understand,
+I think make
+projecting out, especially 5 years, a
+kind of a kind of fool's game. But,
+there are things that are constant,
+right? And that's that's us. We don't
+know how eventually we'll change in
+response to the in response to the
+technology, but we don't change quite as
+fast as as LLMs do, right? The human
+remains a kind of constant in the room.
+And the way in which we interact with
+them, there are going to be some stable
+aspects to that. So, certainly in my
+teaching and in my research, when we
+think about this, we tend to center the
+human experience in interacting with the
+models
+and looking at how that that has
+changed. But, but that's a kind of
+change that I think we can we can
+actually grasp and and do something
+with, regardless of what happens in the
+next 5 years.
+>> I think I really resonate with both of
+your points. In particular, Mark, your
+discussion about the human experience.
+At least in the legal domain, I think
+we've barely even scratched the surface.
+So, legal tech, which now has evolved
+into legal AI, has for many, many years
+focused on a question around
+standardization and trying to look for
+what is the golden standard. And so, a
+lot of the work that's been done
+historically was about sort of labeling
+what would be the best quality or best
+markers of a particular contract or a
+particular legal document. And the issue
+is is that, as I mentioned, so much of
+the business model indexes so heavily on
+the individual. And that a lot of it is
+thriving in the space of what lawyer
+intuition and the process behind it is.
+And we actually haven't even been able
+to really unpack when an attorney says,
+"I know it when I see it." what that
+necessarily entails. And so, when it
+comes to kind of the technological
+advancement, what we're seeing actually
+is largely a cultural disconnect between
+how things are operating internal to the
+profession, internal to a law firm or a
+corporate legal department, and actually
+how the technology's interfacing with
+these people.
+And so, some of the things that we've
+built so far, for example, in the
+education space, like the simulations,
+really we're thinking about how do you
+act how do lawyers train and impart
+wisdom from one person to another? How
+do we actually extract tacit knowledge?
+And what's been really interesting is
+that as the models get better, we
+actually are able to have a better sense
+of collaboration. Um just as an example,
+we built this tool called the Socratic
+Mentor, and it really is meant to
+reflect, for example, uh that process
+between PhD advisers and their PhD
+students. And it's really questioning,
+breaking down your research problems. We
+actually experimented with some senior
+attorneys on using this tool. And
+basically what it does is they throw
+out, you know, why they make certain
+decisions, and then this tool is
+quizzing and quizzing and breaking down
+actually one senior attorney had said
+that they felt like they were being
+picked apart like a Costco chicken. Um
+but and the result is that as these
+models just got better and better, they
+felt like they were really being drilled
+and asked to distill down, "Why is it
+exactly that I do this? How do I tether
+the quality of my work to specific
+experiences that I've had?" And so, I
+think it's pretty exciting that, you
+know, it's not necessarily a direct
+correlation like this technology is
+going to answer to this work. I think
+it's about that is really the large
+focus of the industry, where it's about
+AI executing on legal work, but I think
+where the sort of magic in research is
+going is how can AI help attorneys
+better understand why they do the things
+the way they do.
+>> I think that's a great segue to the next
+question I wanted to ask, which is, um,
+so something we spend a lot of time in
+this class doing is trying to cultivate
+within each person a a well-developed
+moral compass about what kinds of things
+is appropriate to use AI for and what
+should really be handled by the human
+person.
+And, um, something that we will, in the
+second half of the class, be reaching
+into a little bit that I'm hoping I can
+invite you to reach into is,
+um, beyond one's own moral compass,
+there are expectations of others:
+co-workers, clients, bosses, community
+members, who, however much we may have,
+you know, put effort into being
+thoughtful and responsible and ethical
+in our own choices about AI's, others
+may have different conclusions and
+different expectations. And so, that
+kind of mismatch could come up, for
+example, between a student and an
+instructor where a student thinks I you
+know that they have made a responsible
+choice to
+only have very limited participation of
+AI in editing an essay that they wrote
+for homework, for example, but maybe the
+instructor feels like even that much is
+inappropriate or something. So,
+um, another, you know, example of that
+that came up, um, as I was doing
+research from this class, was in a
+conversation with someone who's, um, a
+leader of a a major global faith, or
+and, um, was talking about how
+they're putting a lot of thought into
+what things that is appropriate as terms
+of sort of office efficiencies that
+could be achieved by AI.
+And what do what does the flock
+consider, you know, things that they
+expect that their leaders are doing
+through
+divine inspiration or personal uh touch.
+And if there's a mismatch there in
+expectation and that is discovered, it
+could be catastrophic for someone's, you
+know, faith. So,
+um how do you think about that within
+the
+the human circles that you operate, how
+to um govern yourself and manage
+expectations with others?
+>> Can I pull the class on something?
+So,
+uh
+you know, probably all of you have asked
+a professor for a letter of
+recommendation.
+How would you feel? How many of you
+would be in favor of them using AI to
+write that?
+Yeah, right. Can I see How many of you
+would really be troubled and probably
+choose someone else if you knew that
+this professor was going to be using AI?
+Yeah. Right. That's interesting, right?
+I think that's really interesting.
+Uh I think communication's really
+important, but this is this is a good
+example for me because I have made the
+decision that I am not going to
+write letters using AI, right? Like I
+I will use it I will not use it to
+write, right? I will use it to basically
+hold information and I can ask it
+questions. It'll remind me, you know,
+remind me where they did that
+internship, you know, something like
+that, but not um
+not in a way that I lose my voice and my
+personal connection to the to the
+student. So, then
+to me, at least, the question becomes,
+okay,
+how can I use AI not to save time with
+this letter because I think that's what
+most professors might be thinking when
+they're using AI. How can I save time?
+Instead, it's: How can I write a higher
+quality letter that gives this, gives a
+better
+view of this student, and really
+showcases how I know them and what my
+experience is with them, so that someone
+else can read it and really know
+that student and my care and concern for
+that that student and our relationship?
+That's a very different question to ask
+AI, right? Or a very different approach
+to take, but I think that's kind of goes
+to what you were saying. Like are we
+just using it to save time? Like write
+me 100 student like I'm writing them all
+right now. So I'm thinking about it a
+lot.
+Uh
+I've been tempted.
+But um but I think this idea of saying
+no, what I want and I I tell this to
+Claude all the time. What I want is
+quality. I do not care as much about
+saving my time. I want higher quality
+and I want my the way I define quality
+is is humans first. So um
+or let's say planet first. Real entities
+first. Sometimes it's also animals
+first. But um but that idea I think is
+is important. So maybe I'll just throw
+that out as kind of a fun way to pull
+the class on how they feel. It might
+also change how you think about, you
+know,
+what you are presenting to a professor,
+you know, how how we might all feel in
+terms of what that means about our
+relationship.
+>> Can I actually ask a follow-on question
+to that? Um to poll everybody, how many
+of you have had professors
+respond to you, you can write whatever
+you want in this recommendation letter
+and I'll sign it.
+Would you prefer that approach or
+knowing sort of transparently that your
+professor that's writing your
+recommendation letter has had some
+support from AI?
+>> You have to ask who prefer Who Who
+prefers
+you writing
+>> writing it.
+>> Would you use AI to write it?
+>> I think that these questions are
+starting to get kind of quite difficult
+at least from our standpoint. Um we
+recently hear in the legal profession
+that a lot of young attorneys are
+really, really scared about using AI in
+practice. And because they could be a
+breath away from being the headline of a
+very salacious newspaper title like
+Sullivan Cromwell attorney like has
+these, you know, hallucinated citations
+in their legal briefs. And so,
+incidentally, I spoke to actually the
+Sullivan Cromwell team about that
+specific incident. And there were
+actually seven attorneys eyes on that
+particular brief, and it still slipped
+their radar. Um, and so now I think
+there's been kind of this tension where
+a lot of partners and they're looking at
+a lot of usage internally in AI,
+especially on Legora or Harvey or any of
+the legal AI providers. Um,
+the highest usage comes from leadership
+and partnership.
+And actually the lowest usage is from
+the young attorneys. And what's been
+interesting is like how do we get
+actually the partnership to encourage
+back some of the younger attorneys to
+use these platforms in a responsible
+way. Um, and some partners have started
+to write documentation of exactly how
+they've been using AI and kind of using
+that as a way to kind of soft guide a
+lot of the younger attorneys. I think
+it's really our responsibility kind of
+with familiarity with using AI that we
+show that direction um, a lot to our
+students uh, in the legal space, to the
+younger attorneys. Because honestly, it
+is really incredibly unclear sometimes
+to only uh, rely solely on your
+independent kind of moral compass
+because the models are just moving so
+quickly. And even our conception of the
+work that has to be done is going to
+look so different. And so, I think there
+is this kind of balance where um, you
+know, is it the educator that will just
+use the exact same exam, exact same
+material over and over again? Or is it
+that it's our responsibility to think
+through like how we should be teaching
+the class entirely differently?
+>> I would I think I'd echo both of what
+you just said because for me
+I remember learning as a young computer
+science student before I found my way
+into to to literature.
+Um,
+remember learning about the Turing test,
+right? The gold standard for half a
+century or more actually in how to, you
+know, judge when we have achieved some
+kind of artificial intelligence. The
+thing I remember thinking about it at
+the time is that this is a test based on
+deception, right? Like the gold standard
+test for years and years. We're more
+complicated now, but as we're thinking
+about how we've trained these models,
+what we're what what the ideal has
+always been is that we want them to fool
+humans into thinking that they're
+humans. Now, again, we've moved beyond
+that ethically, but still somewhere at
+the core is is is the kind of factoid,
+the kind of nugget, the kind of ethical
+quandary that these are machines, these
+are machines trained to deceive us. Um,
+and how we use them obviously can can
+can have positive or negative ethical
+ramifications, but the way to get around
+I think all of the moral quandaries that
+that you've posed is radical
+transparency, right? Like in that case,
+I don't have to depend on my own morals
+covering what I do with AI in my
+classroom, in my lab, etc. Because if I
+am 100%transparent about how I'm using
+it and where I'm using it, other people
+can make up their own minds and we can
+have a conversation about that. I think
+where ethically we run into trouble is
+when, you know, we have a professor that
+writes 100 recommendation letters using
+AI, but pretends that they've written
+them themselves or or vice versa, the
+student who, you know, hands in a paper
+um generated that that they say they've
+done. So, I think I mean again, it sort
+of comes back to the human. I think
+transparency allows us to have these
+conversations in a way that opens up
+these ethical questions to a larger to a
+larger audience.
+>> Another perfect segue. The next thing I
+wanted to talk about is transparency and
+developing cultural community norms as
+well as
+just very specific infrastructure
+supporting
+transparency and disclosure around AI
+use. So, if each of you could share if
+you observed any
+of that kind of work happening in your
+fields either in how
+research conferences are incorporating
+opportunities for
+places for people to disclose exactly
+how they've used AI
+or if you have any thoughts about, you
+know, what we should expect, say, from
+political advertisements that use AI
+videos,
+and should they have a little,
+you know,
+thing at the bottom of the screen saying
+that? What should we expect from media,
+and what should we expect from each
+other?
+Is you know a future recommendation
+letter submission form web page going to
+have a little box that
+says describe your AI use here? What
+what kind of infrastructure and societal
+adjustments do we need to make to
+support transparency?
+>> I guess I would say and here I'm going
+to get here I'm going to get heretical.
+This is something I would say in this
+classroom but I would never say in my
+own department. Or any of my own
+conferences.
+I think one of the places interestingly
+where we run into problems is like the
+outright ban on AI. The kind of blanket
+across the board this should never be
+used for any reason.
+And I think there are situations in
+which its use is deeply a problem.
+And and I say this again coming from a
+from a field that has a tendency to to
+do those bands. That's it's sort of
+going back to blue books as a way to to
+get out from under it. But when we do
+that, what we're doing is we're
+incentivizing people to still use it,
+but not say anything about it, right?
+Um, and I think it comes the best work
+I've seen in my field um, around its use
+in a in a I think ethical and open way
+that that really incentivizes
+transparency is just is to figure out
+what we care about and and what we care
+less about. So, for example, in my
+field, in my very specific like digital
+humanities computational literary
+studies, we care very much about writing
+as a thought process and writing as a
+human um,
+uh, created object. Um, and so it would
+be a problem if people started
+submitting, you know, AI-written um,
+articles to journals because as I said,
+that's where the meaning sort of
+happens.
+But on the coding side, a lot of the
+people in my field came to doing this
+kind of computational work from a
+humanities background, not from a CS
+background. And so AI has given um, a
+large number of people access to really
+complicated coding techniques that they
+didn't have before. And so, for example,
+in uh, a number of the journals in my
+field, um, you're expected to disclose
+your use of AI. But in the in the sort
+of fine print, um, it says where that
+use is acceptable and where it's not,
+right? Don't write the paper with AI.
+If you did use AI, you know, Claude code
+to help develop the the software behind
+it, you reveal that, credit it, cite it,
+um, and then move on. The blanket ban
+encourages, I think, a kind of bad
+acting. Sort of drawing the lines around
+here's where it's okay gives people the
+freedom, I think, to be transparent
+about it.
+>> I mean, I can't really speak in the
+broader context, but I'd say internal to
+our lab, we do have an AI policy,
+and some of the things that the faculty
+director, Julian Nyarko, and I have
+thought about as we put it into writing
+was, "We do very much want them to be
+using the state of the art,
+but we do want to know why you use it
+and how you're using it." And
+importantly, we just want them to answer
+one single question, which is can you
+explain to us the design and the
+specific critical choices that you had
+to make as you were using this
+technology at every juncture.
+I think a lot of what we were seeing
+before we put the AI policy into place
+was that, you know, it's very quick for
+you to just throw it into, you know,
+Codex, Claude Code, whatever it might
+be, and for you to produce
+everything and kind of just submit it
+during our research meetings. But when
+we actually drilled in on what the
+impact was to the research, why you made
+specific design choices, all of that
+kind of fell apart. And so again, a lot
+of what we think is the responsibility
+of the researcher going forward is this
+design question, is the architecture
+questions. The execution: We are going
+to be well aware that that's going to be
+handled much better and much faster and
+much more productively using these
+tools. But again, like, you have to
+really wrestle with the much harder
+problem, which is: Can you build that
+foresight into why you're doing these,
+why you're making these decisions?
+>> Yeah.
+It's the
+I mean, there's a lot of interesting
+These are great questions, Cynthia. Um
+And what Mark was saying about the
+Turing test is being fundamentally
+deceptive, I've just kind of still been
+turning this one over my head. It's very
+interesting. I think, you know, when I
+think about my biggest worry for for
+like your generation right now
+educationally and what we're trying to
+provide, it's kind of related to this
+because the Turing test performance is
+strong through college. Like I think you
+could probably ask, you know, you can
+ask for help solving integrals and you
+can ask for all these anything where
+there's been a lot of homework problems
+made or whatever, probably you can get
+those answers. And so it's possible for
+some people, you know. And I actually
+have a kid who's at Stanford right now,
+and someone told him once over dinner,
+or something, like, "I'm going to cheat
+basically on every everything for the
+rest of my time at Stanford, and I'm
+never going to do a problem again." And
+which is kind of crazy, right? But the
+the damage there is that that person
+doesn't realize that that basically that
+means they'll leave Stanford with
+nothing nothing internal to show for it.
+And then they'll go out into a world
+where we're actually super bad at the
+Turing test. Like none of the problems
+that I am working on right now could you
+just like
+ask Claude to solve them, right? So it's
+it's interesting. I feel like there's
+this weird cliff where it's like AI
+could be ridiculously helpful to get you
+through school without thinking at all.
+And then it will become increasingly
+unreliable as soon as you walk off of
+this campus and try to do something new.
+So that is a really crazy thing that we
+have to figure out and I think
+to your points like you have to you
+definitely have to learn how to use it.
+I mean it would be crazy not to do that.
+But at the same time you have to learn
+everything else that you still
+that you came here for, right? That you
+came here for. Not just not just the
+badges and plus five and whatever the
+video game version of what Stanford the
+Stanford experience is. Not just you
+know, these these these little awards.
+In my lab we talk a lot about so we
+could talk about several places where
+this is problematic. The whole journal
+publishing system. Right now, one of the
+biggest problems with AI is that you can
+just generate like, it's like the most
+incredible, like, garbage generator
+in the history of civilization. And
+people can you, know I heard somebody
+just recently say, who very, very high
+place, "Oh, now in five minutes I can
+just write a 50 page report and I send
+it to all my staff." It doesn't feel
+like they appreciate it though and I was
+like no, they don't
+because they're not idiots. But the
+but this idea of being able to generate
+so much. So I tell my lab again, I feel
+like transparency, quality, like really
+engaging deeply and kind of thinking
+about what your thought process is.
+Those are all really important. Uh in my
+lab we've established some things that I
+consider to be rules. I think we're
+still kind of getting there, but one is
+uh if you save all this time with AI,
+you have to give some back. And I say
+this is where I want you to give it
+back. Like if you save 90%of your time,
+I want to give 20%back to correct
+checking and checking yours and other
+people's work in this lab because there
+is such a high chance of error uh that
+arises, right? So just checking,
+double-checking,
+uh you making sure that we all agree
+that what goes out is still the highest
+quality. And I also say that they should
+be spending 20%
+I call it walking in the redwoods, just
+going out and thinking, thinking deeply
+about big problems. Like what's the most
+important thing you could possibly be
+doing right now with this time you're
+saving? It is not Wordle.
+It is not Sudoku.
+Not even the hard Sudoku.
+Um so those are interesting uh and
+important to recognize. And then the
+other thing that I think they should be
+giving back time to is just
+talking with other brilliant people who
+want to think about the deepest things.
+I was at a um
+I had the great opportunity to be at uh
+after-hours at the Museum of Modern Art
+in New York uh listening to a docent
+there talk about scientific revolutions.
+Like how do major revolutions happen in
+thought?
+And she talked about Picasso. It was
+amazing. Like I guess he he painted the
+first abstract art, and it was so crazy
+that nobody his agent wouldn't sell it,
+nobody liked it, so he retreated to
+Cubism. Isn't it crazy to think that
+Cubism was like a retreat? A retreat
+from what he wanted to do, right? So she
+talked about these revolutions and
+what's required, and there's one part I
+will never forget because she talked
+about how important it was. While there
+are people of extraordinary talent who
+can come up with things,
+By and large, it's people interacting uh
+who are bright and excited mostly in
+social terms. And she said if they
+continue meeting socially, and this is
+like a direct quote, eventually
+the constraints of civilization begin to
+break down and radicalism can emerge.
+Like literally my wife, you can ask her.
+Like in the middle of the night I'd wake
+up and be like, "Radicalism can emerge."
+Like that's what I want, right? I want
+us to be breaking paradigms and doing
+new stuff. And so I think if we achieve
+those things, then AI will have done
+hopefully what we created it for, not to
+deceive ourselves or anyone else, but to
+enable us to do something that benefits
+others including ourselves that
+inspires, right? That brings something
+new, that creates connection, and where
+radicalism in thought and brand new
+paradigms can emerge that no one has
+even imagined right now because they
+didn't have the tools to do it.
+>> Okay, I feel like that's a good applause
+line, everyone.
+And I will run this mic over to you now
+if you would like to raise your hand and
+ask a question. All right, that's the
+first one I saw.
+>> Gosh, did you really make run?
+>> So something that we're asked often in
+this class every week is to reflect on a
+skill that we have that we
+that we don't want to lose um due to AI
+and how we're going to kind of foster
+that skill moving forward. And you know,
+hindsight 20/20, we can't really see in
+the future and know what we need, but
+all of you guys work with people our age
+and undergrads and grad students. What
+skills do you see um that you think are
+really important for us not to let
+degrade throughout these years in
+college and grad school?
+>> I there's like the easy answer and then
+there's like I'm trying to think of a
+much more clever but I mean obviously,
+critical thinking, right? Like in my
+field, um
+regardless of what you think that is, um
+the ability to interpret for yourself,
+um relying on your own mind, your own
+experiences, your own ideas, and
+bringing that to an object, that can get
+you not just far, that can get you just
+about anywhere. And that's kind of the
+seductive promise, right? Um even if you
+treat something like Claude as just a
+chatbot conversationalist, you start
+asking it questions, you're outsourcing,
+you're doing that cognitive outsourcing
+of exactly that faculty onto it. And
+that's That's fine if you've spent, you
+know, 40 years of your life honing that.
+But if you haven't, that's That's
+dangerous.
+>> So, in the legal space, a big thing that
+is being discussed right now is
+acquiring judgment. Uh and I'm sure that
+this is across every single vertical,
+um but a lot of people don't really
+narrowly define what is judgment and
+what that entails. And so, some of the
+things I've been thinking a lot is
+creating a necessary reference library
+of experiences. And so, I often share a
+lot with the students that work very
+closely with us is
+it's incredibly fine for you to go out
+and
+I don't know if your generation says
+this often, but it's like touch grass is
+something we often see.
+I think that's going to be really,
+really important. Um so, law school
+actually in the US is a second sort of
+post-grad degree. In other
+jurisdictions, people learn law like
+from bachelor's and onward.
+I think what's really fascinating about
+learning law in the US is a lot of
+people come with mixed experiences. And
+I hope that, you know, your experience
+is not just speed-running through school
+with all the cheat codes; it's that you
+are going to be present and bringing
+kind of even the wildest personal
+adventures. That's really going to make
+and start allowing you to create these
+good analogies, good references.
+And so maybe the ultimate thing is
+storytelling and building the right
+narratives.
+Yeah.
+>> I mean, I I think you're
+what you've been doing Megan to try to
+encode like expertise and intuition and
+judgment is really interesting. One of
+my students was asked this question who
+I consider to be really great with
+cloud code etc. She's fantastic. Um
+And she said scientific taste is going
+to be one of the most important things.
+Just like what do you solve and what
+don't you solve, right? What do you
+decide to work on? How do you make your
+mark?
+I was I was at MIT giving a talk once
+and one of the students said, "It sounds
+like all you're talking about is solving
+unsolvable problems."
+And I said, "Yeah, that's all I'm ever
+going to talk about from now on because
+we live in the greatest age in history
+for solving unsolvable problems." And I
+could name them across the board like
+across basically every discipline.
+Things that people never ever thought
+had a chance. You know, the physical
+limit of light microscopy, right? Solved
+here, right? Like there there are many
+things.
+You know, optogenetics where our
+department has just been celebrating all
+last week cuz of cuz of Karl Deisseroth
+and the Nobel Prize. Like these things
+that nobody thought had a chance.
+Uh
+that's where I would expect a large
+portion of this group to be working,
+right? I I hope you will. I hope you
+will choose unsolvable problems to
+break. And that's going to
+require
+you know, some courage like an
+intellectual courage. It's definitely
+going to require having learned a lot of
+stuff, right? I I would say intellectual
+ambidexterity, the ability to take this
+field and this field and kind of know
+enough about both that you can you can
+pit them against each other or bring
+them together. Um
+I think the ability to work as part of
+an excited team that's it's huge. These
+habits of mind and they'll matter more
+than than the exact ideas. Like I I
+I used to teach this thing about
+engineering in medical like
+physiological systems and one year
+literally I said to the students, "Look,
+if you know anyone from last year, could
+you just go tell them that everything I
+taught them
+about stem cells turned out to be
+wrong."
+Like just in one year it changed that
+fast, right? AI is like that, right? So,
+you'll you'll want to learn to just be a
+a continually curious learner who's
+engaged and, you know, just trying stuff
+out.
+>> All right, the way in the front.
+>> So, I'm aware that AI has definitely led
+to kind of the quality of education
+among students and how students are like
+allocating the time for education. And
+but I also recognize that is very
+efficient when you are working on
+something that maybe you don't have the
+skills to do. So, what do you think is
+the boundary between using AI as a tool
+for, like, building knowledge and just,
+for example, you might prompt it like,
+"Can you teach me how to build, like, a
+code that does a certain kind of task?"
+—versus just telling the AI and
+prompting it to do that task.
+>> I have I have a couple thoughts. It's a
+It's a great question and I love it cuz
+it's really like, you know, directly
+focused to this group. Um
+kind of similar to the the
+recommendation letter question. Here's
+another example that might be
+interesting. Let's say that we we all
+signed up for like a rec class, right?
+We're going to go to the weight room and
+learn how to lift weights. And so, we
+went to the rec room and for 1 hour we
+just were watch robots lifting the
+weights.
+Right? So, what would that accomplish?
+Right? What would that accomplish?
+Uh I think it's important to recognize
+that you're lifting those weights for a
+reason. It's not because we we live
+somewhere where people have to be moving
+weights, right? We're we're lucky. We're
+just doing it for our own personal
+health, our own personal benefit. And
+hopefully it's it's obvious from that
+example that having a robot do it is
+absurd, right? It's completely absurd.
+Uh, I think in the same way we will have
+to figure out ways to work with AI that
+that aren't basically having a robot
+lift our weights.
+Um,
+I'll say, like I was very reluctant to
+write anything with AI and especially to
+edit anything generated with AI. Like I
+see recommendations letters written with
+AI, for sure. I also see, um,
+whole papers written, people send me
+stuff, and I always, if I can detect it,
+which is probably 100%using this neural
+network, all of you have it. It's still
+the best one for now.
+Uh, so, um,
+then I just absolutely won't won't edit
+or read it, especially if it's like 100
+pages, which is typically one of the
+tells. Um,
+but I did start writing I did decide,
+exactly to your question, um, I decided
+I wanted to learn how I could write
+better, like higher quality. And so I
+did, uh, over a couple weeks ago I
+started writing one of our papers, and I
+told AI I don't want, like I told
+Claude, I don't want you to write this
+for me. It's all going to be my voice,
+but I do want you to help me.
+And so I gave it the flow of the paper
+that I was considering. And then I
+started as I as I was trying this more
+and more, I realized something, and I'll
+just share with you what I did.
+I wrote a paragraph, and then what I
+said was, "Okay, I want for each
+sentence in this paragraph, I want you
+to tell me
+the three things that I should be citing
+that I haven't thought about. I want you
+to tell me the three things that would
+most destroy this argument. And I want
+you to tell me three things, like an
+analogy to another field that I've never
+thought about before."
+And so we just went through like that.
+Like and I would we had a running total
+of papers. I said, "I don't trust you
+with papers. I'm just going to read
+these and I'm going to tell you if
+they're wrong." And so, it started
+looking them up and paying paying a
+little more attention. And so, long
+story short, after 2 days, I had written
+four paragraphs
+with AI. And
+um
+probably the best paragraphs I have ever
+written. Right? All written by me, but
+with a lot of just thinking back and
+forth and reading new papers.
+To this point about a professor asking
+you to write your own letter, I could
+have written those four paragraphs
+probably in an hour because I know what
+I knew what I had in my head, and I
+basically know all the citations that I
+would consider to be normal for my
+field.
+But having this like foil that's really
+pushing me to go harder was was
+powerful, and I think it's a it's almost
+like an inside-out approach of what what
+I often see in the AI space, right?
+Really, what happened was I was just
+having guided deep thinking for two for
+2 days, right? And I came up with these
+four paragraphs that were
+were very meaningful and intense. So, so
+maybe that's a thought. Like, if if
+there's a way for students to almost
+think of the AI is like,
+"Okay, now we've got the weights, but I
+somehow I'm going to be able to develop
+even, instead of lift higher weights,
+develop stronger muscles because of my
+use," then that's a really good news.
+>> For me, it goes back to something I said
+earlier, which is that deciding what you
+care about, right? You can't No one can
+do everything all the time. Um you know,
+some of us are STEM majors, some of us
+are other kinds of majors. Um I can
+appreciate organic chemistry, but I'm
+not going to sit and solve, you know, a
+bunch of problems.
+Um and so, for example, I'm designing
+So, in Cesto, we have a critical gaming
+lab, and I'm working with um a colleague
+to design uh a class uh that uh that
+critically thinks about video games. And
+one of the activities that we really
+want the students in this class to do um
+is to design their own game according to
+you know, the principles that we're
+talking about thinking narratively
+thinking
+gameplay wise etc.
+But it's not a CS class, right? Like we
+do not want to teach them the code to
+create that but we want the experience
+them to experience having created it and
+then actually playing through it. And
+that's where
+AI can really really help because there
+is a dedicated AI model for creating
+fairly simple games
+and the emphasis in the classes is on
+the creation process and something that
+thoughtful creation process not on the
+coding. So in that particular instance
+offloading
+the actual mechanical creation of the
+game to an engine which is not something
+that we're teaching or testing in the
+class. That has enabled us to do so much
+more than we would have been able to do
+otherwise with the things that we
+actually care about.
+Whereas I can imagine in, in a very
+different class, you could have almost
+the opposite. But in all cases it it, if
+we use it, I think cleverly, and and are
+really clear about what we want to do in
+a, like, a class or in a research
+context, it can expand rather than
+contract what we can do.
+>> I I think that YouTube Coursera has
+basically democratized education in a
+lot of ways that AI is basically
+accelerating or furthering.
+Something that, Marcus, you mentioned
+earlier is at the end of the day it
+boils down in my mind to curiosity, and
+in this case, it's not just about the
+first step of learning how to do
+something that is outside of
+your typical sort of skill set, but it's
+what you want to do afterwards with it.
+It could be very simple like I just need
+to figure out how to fix my toilet and
+become a plumber for the day if I don't
+have you know access to that. But I
+think if it's something where you want
+to tap into a neighboring field maybe it
+encourages you to actually speak with
+colleagues that are more well-versed in
+this space because you took that step
+and started sort of the beginner
+foundational skills in that realm. So, I
+think it's, you know, a two-step
+process.
+I wouldn't treat it as, you know, a
+one-and-done.
+>> Yeah, and I think we have time for one
+more.
+All right. I'll go ahead and pass.
+>> Hi. Thank you all for coming. I have a
+specific question for Dr. Covert. Is
+that correct? Yeah. Um it's uh on like
+one of the points on one of of your AI's
+obsessions like regarding like AI in
+education. Um I'm very curious about the
+educational tools and like particularly
+which features or design choices like
+may have contributed to the negative
+outcomes and your thoughts on AI for
+learning in general. And like, what
+features or design choices could have
+been implemented so students could like,
+quote,
+like "lift their own weights"? Because I
+know, like, I'm in a CS class right now,
+and, um, the way that we're allowed to
+use AI for our learning is that they
+give us a agents.md file, which we're
+allowed to put in whatever, like, AI we
+want to use, that put, like, guardrails
+on our learning. So, I'm just curious
+about your thoughts on like educational
+AI tools in general.
+>> Yeah, that's a great. Well, wait. Wait.
+Give her back the mic. What's your name?
+Nice to meet you and feel free to call
+me Marcus. No one calls me Dr. Covert.
+Um okay, great. Like, I think this is
+such an interesting question, and it
+just gives me kind of a chance to do a
+little bit of a raw raw moment for
+Stanford in the sense that I mean, what
+you're hearing here are, you know, some
+incredible minds in English and in law
+and. And I happen to know, like, Cynthia
+and others are so dedicated to making
+sure that you get the most out of, out
+of AI and your education, you know,
+which is the more important thing in
+this rapidly developing field. So, I
+think it's it's pretty exciting to be
+here at a time where things are in flux
+and you have a chance to just be right
+here watching it. So,
+I grew up here. I grew up a mile away
+from here, right? So, right by Midtown,
+if any of you know that um
+So, and I remember when I was young, uh
+web search was like a big thing, right?
+And one thing that was really
+interesting is
+you would never even know this, but
+there was like Lycos and WebCrawler and
+Ask Jeeves. There were like a million
+and then Google showed up with the new
+PageRank algorithm and they all just
+disappeared, right?
+So, I do I can easily imagine that what
+we're seeing right now is just like a a
+pre-shock of kind of the the the
+earthquake, let's say, that's going to
+happen in AI.
+And watching everybody kind of test and
+having people who
+who have innovated as far as you can in
+this space, who are not only doing that
+in their labs, but also in the
+classroom, is something very unique that
+you have at Stanford.
+When I first got here and got a speech
+about teaching from the provost, they
+said, you know, "We want you to be a
+great teacher, but we also want to make
+sure you never forget that you have the
+power to give Stanford students the
+ability to know what happened this
+morning in the cutting edge of the
+field, and you should share it with
+them." And so, that's that's my
+recommendation to you is go take those
+classes where people are literally just
+leaning in so hard creating this new
+frontier and that's going to be the best
+way to just be engaged and energized and
+it's something you can only get really
+on this campus in many ways. So,
+>> All right. Well, can we get a round of
+applause for everyone?

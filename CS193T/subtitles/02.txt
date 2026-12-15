@@ -1,0 +1,1727 @@
+So, um today we are going to talk about
+core prompting skills
+and
+um so we're going to talk about what is
+good prompting, how to promote trust,
+managing the context while you're
+prompting, managing resources, and
+maintaining your independent voice. So,
+a lot of different topics packed here in
+lecture two.
+Um just to situate our topics a little
+bit in the quarter, today we're going to
+be focused on interactive prompting,
+like a chat conversation. Later in the
+quarter, we're going to talk about more
+autonomous agentic work. So, that's
+where you can do a prompt
+and then
+the AI will go off and work for quite a
+long time, and you can go and, you know,
+work on your email and do other things.
+It's less of a sort of immediate
+interaction that you are um going back
+and forth second to second. So, um that
+said, I know many of you think
+um
+well, according to your welcome survey
+results, which by the way, if you
+haven't filled those out, please go fill
+those out.
+And um
+many of you have said that you regularly
+use conversational chat, and so
+um I imagine you're very anxious to get
+to the agentic part of this course.
+Um I just want to say that all quarter
+long, I am teaching things that I want
+you to know to do agentic work well.
+And that's really how I've curated the
+content that we're covering in these
+first two, three lectures
+is
+um what are all the things I would want
+to say in an agentic lecture? That's way
+too much to fit in one lecture. So, I'm
+going to pluck out that can also apply
+to conversational chat and cover them
+earlier on. But later, when we do get to
+agency, I'll see, oh, she was talking
+about agent techniques all along. So, so
+that's very much what's happening today.
+This week's tools are same as the last
+week. So, if you did attend the tool
+installation, congratulations, you're
+set really through the end of the
+quarter. If you didn't, no worries. You
+can still complete this week's work
+without installing a single thing. You
+just need to have a web browser
+on your phone or a laptop and go to the
+Stanford AI playground. And then you can
+select any AI vendor's model from there
+to do this week's work. You won't need
+this in lecture today, but to complete
+like tutorial and homework this week,
+we're focused on things that are
+available inside the Stanford AI
+playground.
+Okay. So,
+um never pass up an opportunity to quote
+Alice in Wonderland. Do we have any
+Cedro residents here, by the way?
+Congrats, that's your theme this year.
+Cedro Alice in Wonderland.
+Um so, Alice approaches the Cheshire Cat
+and says, "Would you tell me, please,
+which way I ought to go from here?" And
+the cat says, "That depends a good deal
+on where you want to go." And Alice
+says, "Well, I don't much care." And the
+cat interrupts saying, "Well, then, you
+know, it doesn't matter which way you go
+if you don't care where you end up." And
+then Alice says, "Well, so long as I get
+somewhere." And the cat says, "Oh,
+you're sure to do that if only you walk
+long enough." And this is really going
+to be the script for a lot of what we
+talk about today, which is it's really
+best to start your work with AI having a
+clear sense in yourself of what you're
+trying to get out of it. It's the best
+way to good get a good result. It's also
+the best way to preserve your own voice
+and your own critical thinking
+while you're using AI to assist your
+work.
+And and even this last line the cat
+says, well, you're sure to get somewhere
+if only you walk long enough.
+Another theme today is going to be how
+can we shorten that walk? You know, it's
+the one thing to say,
+I want to use
+chat to come up with a t-shirt design
+for my dorm.
+And
+you type one thing in and you don't
+really like the design and then you ask
+it to make a change and it comes up with
+a new image. And you know, 30 image
+generations later you end up with a
+design for the t-shirt that you're happy
+with.
+We're going to look at ways to shorten
+that process.
+So,
+all right. So, you might be asking
+yourself, you know, do I even need a
+prompting strategy? You might be
+thinking I've been using chat for a
+while and you know, it seems fine. I get
+what I want mostly.
+But you know, I just want better than
+that for you. So, that's what we're
+going to be focusing on today.
+So,
+one thing I just want to start with is
+just you know, what kind of writing
+style should you have when you are
+prompting AI? Is there a particular
+style that you should conform to? And I
+would generally say no. And actually
+have a pretty strong like philosophical
+opinion about that, which is you are the
+human and it should fundamentally be the
+job of all tools that you use to adapt
+themselves in their design and function
+to you and not vice versa. You know, a
+simple mechanical example of that kind
+of design and adaptation not happening
+is how all of us are going to have like
+broken necks later in our lives cuz
+we're looking down you know, at our
+phones. As an example of a technology
+that is
+um has shaped the way our bodies, you
+know, exist um and how we hold them in
+the world in a way that is not um
+necessarily good for our health, but we
+just sort of accept that as, you know, I
+guess like the cost of having a phone.
+And I think it's a challenge always to
+the designers of technology to say
+that's doing it backwards. Uh the
+product should adapt to the human.
+Anyway,
+um
+so in particular, um I don't think you
+need to stress about trying to be in a
+style that feels unnatural to you.
+There's no need to be overly formal or
+computer-like or legalistic. That's
+really what is better about using AI as
+a way of directing a computer what to do
+than say the programming languages we
+teach in all our other computer science
+classes. Um they're very unnatural and
+takes people a lot of practice to learn
+how to adhere to the syntax rules of say
+Python or C++.
+Uh
+that said, there are some
+um just sort of practical things um that
+you can do to make your writing style
+more effective. And one I would just say
+is be
+um very direct, very to the point, very
+detailed, and expressing what you want.
+Um I think that um a good example of
+just how um direct and commanding you
+can be with an AI um comes from Claude's
+own system prompt. So, um at the start
+of every conversation, um Anthropic
+inserts an invisible set of
+instructions. So, remember that context
+window box that we talked about in
+lecture one?
+And as I was showing it in lecture one,
+you know, your prompt and um the text
+generated so far was in there and that
+is what was being used to send into the
+LLM and come out with a next word
+prediction and repeat that process.
+There's another thing sort of secretly
+hidden in there called a system prompt
+and it's shoved in that context window
+box just alongside your text almost as
+if you had typed it, but it's some
+canned material coming from
+Anthropic itself. All the major AI
+products have one.
+Um and here's just a couple excerpts
+that I think are funny. So
+it says Claude can illustrate
+explanations with examples, thought,
+experience, or metaphors. Claude never
+curses unless the person asks or curses
+a lot themselves and even then does so
+sparingly.
+So
+so I think
+it's funny that that's what they're
+telling it, but it's also just a good
+example of writing style in LLMs
+being very direct and specific, but also
+showing quite a lot of trust that the
+LLM is going to make sense of
+instructions that in some ways are still
+pretty high level, right? It's not
+saying if number of swear words in the
+last three paragraphs greater than
+seven, then don't do it anymore, you
+know? It just talking like you would
+talk to another person.
+Um so yeah, so here's our updated
+diagram from lecture one. You have the
+prompt that you typed. You have the text
+of the response generated so far and
+tucked away in there secretly is this
+system prompt.
+All right.
+Um yeah, later in the quarter we're
+going to discuss transparency, which is
+public disclosures by AI companies or
+people who use the AI in their products
+about the fact that um, is being used or
+on the part of companies that develop AI
+models, disclosure about how they were
+trained and how they operate. Um, this
+kind of transparency is a core value in
+responsible AI um, philosophy and
+practice. And I would say that
+definitely um, Anthropic making their
+system prompts public is a good example
+of transparency.
+Um, you can just go to their website and
+click and they have an archive of um,
+all their current and past system
+prompts sorted by version. And uh,
+I I think they make kind of fascinating
+reading. Like there's funny little
+tidbits like this about the cursing um,
+sprinkled in there as well as everything
+from how to handle it if um, a person
+asked the model to commit a crime or is
+describing
+um,
+you know, that they're in a very
+dangerous emotional state or you know,
+just like all kinds of scenarios that
+this system prompt speaks to as well as
+more mundane things like how the model
+um, should structure its answers.
+All right. So,
+um, so one thing that um, we often want
+to do is prompt the AI to adopt a
+certain writing style that is
+appropriate to a certain context or
+speak with a certain kind of voice.
+And so, um, it can help to
+um, be very explicit about assigning a
+role to the AI. So, um, in this example
+I say pretend you are a seasoned real
+estate agent advising a brand new one.
+So, that's explaining a role like a
+professional role, but it's also
+explaining a role in the sense of the
+dynamic between speaker and listener
+that may affect how the information
+conveyed in the response is articulated.
+You can imagine the way the same
+information is articulated um for
+different audiences, you know, may give
+pretty significantly different results.
+Um another one, pretend you are a
+software project manager who has very
+high standards, but is supportive and
+caring. What feedback would you give me
+about this document?
+So,
+um
+an important note is that when you
+assign an expertise role like this, what
+you're doing is changing the voice and
+expression.
+You cannot simply, by writing a prompt
+like this,
+um inject expertise into the model
+weights itself if that expertise was not
+already part of its training data. So,
+you're summoning or activating some
+little corner of those trillions of
+parameters and um having them be um you
+know, more active in the generation of
+your sample text. Um but you can't um
+you're not adding any new information at
+this point. The training is done.
+All right.
+Um
+So, that's uh getting it to adopt some
+arbitrary voice, writing style, kind of
+frame of expertise reference.
+But um often you want the AI to adopt
+your writing style. Now, if you happen
+to be a senior real estate agent or a
+software project manager, then naming
+that role um is this that on the
+previous slide um could be the way to do
+that. But um
+a uh more direct way, if you have
+samples of your own writing available,
+is to simply provide those. This is a
+technique called grounding.
+And uh it refers to any time you are
+providing um concrete documents or
+examples to the AI that um will ground
+its behavior in some, you know, concrete
+thing that you have.
+So,
+um,
+one thing about grounding is, um,
+that it can help reduce hallucinations.
+So, if you say, um, look, you know,
+here's all the actual data that I have
+on, you know, upload that document, and
+so on, um, you are reducing the risk of
+hallucination, but, um, it's not ever
+going to be fully eliminated because,
+after all, this is probabilistic text
+generation, probabilistic next word
+prediction. Um, so, there's always, you
+know, some chance.
+Um, and what it does is it leverages
+AI's formal statistical power to
+discover patterns in your own writing
+that you may not think to articulate.
+So, if you sat down and thought, I want
+to write a description of what is my
+personal writing style, and thinking
+that you're going to put that prompt in,
+there are certainly little quirks or
+strengths or weaknesses of your own
+writing style that you are not
+consciously aware of, and would
+therefore never think to include in a
+document that you would write describing
+your writing style. And so, that's why
+um, uploading actual examples frees you
+of the need to do that because those
+patterns will be automatically detected
+by
+this gigantic statistical machine.
+Um, it's the same reason on the previous
+slide, um, on the this second bullet
+point here, naming the role, such as
+seasoned real estate agent or software
+project manager, generally works better
+than to describing the style of such a
+person in your own words, um, because
+then you're leveraging all this
+statistical power of all the examples
+that were in the training data
+um, that may include a lot of things
+that you wouldn't think to articulate if
+you're just trying to make a list of,
+you know, what is the writing voice of a
+real estate agent sound like? You know,
+you could think, well, it's sort of like
+perky, but also business-like. You know,
+you could go on and on sort of
+describing what you think it is, but
+just providing grounding examples will
+be more effective. Um, or as the slide
+says, naming the role and then the exam
+grounding examples
+um, from the training data will be, you
+know, summoned.
+All right. So, um,
+uh, in my role as the co-chair of a
+committee in the computer science
+department to understand how the use of
+AI is shaping and changing um, the role
+of software engineers in practice, I
+have done many, many interviews with
+people in industry who were considered
+sort of like super users of AI in their
+roles.
+And a theme that came up again and again
+in all of their comments
+is that um, they believe there is
+significant overlap in the skill sets of
+managing
+um, people and in particular delegating
+tasks to people
+in clearly defined ways and the skill
+set needed to effectively use AI.
+Um, so you think about what are the
+qualities of a good manager? It would be
+things like having clear upfront
+expectations, cleanly designed division
+of tasks, good intuition um, for what
+team members can handle independently
+and what needs more explicit direction,
+um, and a clear acceptance criteria um,
+or rubric for evaluating the final work
+product. Um, if you have a manager who
+gives you a very vague description of
+what they want and then you work really
+hard to produce something, and you show
+it to them, and they just tear it to
+shreds because
+there are a bunch of things that you did
+or didn't do that because they had never
+said in the first place that that's what
+they wanted. It makes for a very
+frustrating experience on both sides.
+And so, you really want to adopt these
+qualities of a good manager as you
+delegate tasks to AI.
+So,
+so you want to imagine, this is the
+advice that all the people in the
+interviews said, um the AI is a smart
+but eager new intern in your office. And
+so, this person is very hard working,
+very
+intelligent,
+but is new to your office. So, they
+don't know the way you do things. They
+don't know how you like your memos
+formatted, and so on. So, you really
+have to spell out goals and norms in
+detail.
+And otherwise, you may not get the
+result, and then you have that
+frustrating experience where
+the draft is torn to shreds because it
+didn't meet these expectations that had
+never been articulated up front.
+So,
+I will just, you know, be very clear
+that this description of how to prompt
+AI is very explicitly soaked in
+anthropomorphizing, which we talked
+about last time.
+It's potentially problematic, but here
+we are.
+So,
+um
+to be a good manager,
+one way you want to think about doing
+this articulating is getting really
+detailed on
+the who, what, when, where, how, why of
+a task. So, you want to explain at a
+high level, you know, what is the goal
+or task. You want to say who, and that
+includes both who is sort of the
+the author voice, and then who is the
+intended audience. So, remember when I
+gave the real estate example, it was,
+you know, pretend you are a seasoned
+real estate agent. You're giving advice
+to a new one, that's me.
+So, we're defining in that case both the
+speaker and the intended audience.
+Um why, you know, what is the occasion
+or impetus for this fact uh
+task that you're doing? If it's
+producing an artifact, what do you hope
+that it accomplishes? Um you know,
+especially if you're thinking about a
+piece of writing.
+Um
+you know, what are you hoping that will
+be the persuasive effect of this piece
+of writing? And what are we really
+trying to achieve here?
+Um how? So, any sort of constraints,
+like it can't be longer than two pages.
+Um it has to include this many bullet
+points. Anything like that, be very
+clear about it up front. Um this is also
+a good place to include grounding
+materials.
+Um
+um I'll expose the LLM to other sources
+that it might need as um information
+gathering for the task. We'll talk about
+those uh more in coming weeks.
+Um and then get very specific about the
+output format.
+And then you also want to define what
+success looks like. And so, you could
+think of this as what they call
+acceptance criteria. If you make a large
+procurement, you know, at your business,
+you'd have to lay out very carefully,
+you know, what the
+um
+what it would look like, you know, for
+you to pay this contractor at the end of
+the deal. What's kind of the minimum
+thing they're agreeing to here.
+Uh if you can provide that level of
+specificity from the start, then you can
+often get what you want on the first
+try.
+But, uh it can be pretty daunting to
+look at this list and think, "Well, I
+have to write that." You know, the whole
+reason you're using AI is you are trying
+to
+relieve yourself of some work. And here
+I've said, well, the way to do that is
+to do this very detailed requirements
+spec. And that itself is a lot of work
+to fit together. Um so, if you can't sit
+down and just um from the outset write
+something this detailed, um there is
+another technique
+um that our superusers um also many of
+them recommended, which is um the
+interview me pattern.
+So,
+uh you can sit down and say something
+like, um I would like you to help me
+plan an event for my organization.
+Um and, you know, I put that in brackets
+as, you know, you fill in whatever your
+task is there. But, I just want to
+emphasize you could take the brackets
+off and just have that there as is. And
+that would be a fine level of detail to
+start with, um which is, you know,
+almost no detail at all. But, what
+you're saying is um before beginning
+work on the task, interview me to learn
+about the requirements of this task. I
+expect you'll need at least 10 questions
+to reach a good understanding. So, what
+you're telling the AI is, you know,
+almost nothing. Just
+we have an unspecified organization. We
+want to have an unspecified event for
+this.
+And so, the LLM will come back to you
+with questions like, well, what kind of
+organization is this? What kind of event
+were you thinking of? How many people do
+you think will come? What is the budget?
+And so, it's not on you to just sit down
+and pull from your own head, what are
+all the things I need to consider here?
+You just start with this very high-level
+goal and then say interview me.
+Um another thing that you could do is
+kind of take your best shot at a full
+scope of work that has who, what, when,
+where, how, why.
+And then um
+give that to the LLM, but say before
+beginning work, ask me at least three
+clarifying questions and update the
+scope of work to reflect any new
+insights. So, that's a way to say, I
+think I have a pretty good idea right
+off the bat what I want, but
+um you don't want the LLM to go off and
+spend
+15 minutes and however many tokens that
+is crunching on this task only to come
+back and have ver-something very far off
+the mark of what you wanted, because you
+didn't think to include something, you
+know, that's pretty important. So, just
+asking the LLM to um identify any
+potential gaps um can help prevent that.
+All right. Um another thing that you can
+do is
+um
+at the end of an interview me, or maybe
+remember the very beginning class I
+said, you know, you're asking the LLM to
+design this dorm t-shirt for you, a a
+picture for the t-shirt. And it's this
+horrendous process where 30 proposed
+designs later, you end up with something
+that you like.
+A good thing to do is to posit that
+point and say, "Yes, this is exactly
+what I was looking for. Please write a
+detailed stand-alone prompt that I could
+use in the future to elicit this exact
+work product on the first try." Now, in
+case of a dorm t-shirt, you probably
+don't want to regenerate um the same,
+you know, t-shirt concept design a
+second time, cuz you have your design
+and you just needed the one. But you
+could imagine for sort of more repeated
+tasks
+that um for example, writing a memo in
+the um format and style that your office
+expects,
+if you go back and forth for a long time
+with LLM on drafts until you finally get
+something that looks correct and the way
+you want it, that's where you would stop
+and do this postmortem prompt to say,
+"Okay, capture that context." Cuz at
+that point, your context window is full
+of all this long exchange that you had.
+And so, just putting in, for example,
+the very most recent thing you said
+next time starting from scratch wouldn't
+work because you're missing all that
+back and forth. So, you're just asking
+kind of for a distillation of what you
+had.
+So, one thing I want to point out is um
+this There's obvious just sort of
+convenience and time saving to this. You
+have this already to go next time.
+Um but perhaps the less obviously, this
+is also better for the environment to
+have all your context distilled into a
+standalone prompt that you can put in
+into an empty chat in the future and
+just get what you want right away
+um because fewer attempts is fewer
+tokens consumed, which is less data
+center
+energy consumed, so better for the
+environment.
+This photo, by the way, is a photo that
+my friend took who went on a trip there.
+And it's beautiful, anyway. All right.
+Uh so, I want to talk about trust um and
+um especially
+the fact Oh, quick question. Yes.
+Great question. The question is
+um would these kind of like token-saving
+tricks really have any real
+environmental impact?
+Um is sort of collective consumer use
+the main, you know, driver of
+electricity use in data centers versus
+like big corporations trading through
+data. I think is that a fair restatement
+of the question? I like to restate cuz
+then it gets on the microphone better.
+Um
+and
+it's
+it's obviously a complicated answer to
+that question. Even when you think
+about, you know, large organizations and
+the you know, large corporations that
+are using huge amounts of data compared
+to just
+individual consumers.
+Those large corporations are
+full of individual employees. So, like
+even though, you know, that's getting
+paid as sort of one customer bill, it's
+still the collective of a lot of
+employees making a lot of decisions
+about how they use AI. So, that's the
+one thing. Um another thing is and the
+reason I mentioned this is sort of like
+if you are someone who, for example,
+doesn't ever want to use AI to design a
+dorm t-shirt because
+you say, you know, I don't want to have
+that environmental impact. I'm sort of
+assuming we're starting from the
+point of someone who is concerned about
+their own individual impact. And so,
+this would be advice for mitigating
+that.
+Um
+but one thing I can put some numbers to
+um is well, it's been a little minute
+now. Maybe like 2 years ago, Jensen
+Huang, the CEO of Nvidia, said that
+a surprising fact that well over half of
+the
+chips that they were selling were now
+being sold for use on inference as
+opposed to training. And that was a big
+news at the time because everyone was
+kind of operating from this perspective,
+which is still very true, that training
+a model, you You we talked about last
+week, you need the 100,000 Nvidia GPUs
+data center, and the entire thing runs
+every single processor around the clock
+for two to four months. So, that is
+obviously like one lump sum just
+incredible
+energy cost.
+And compared to that, so you're talking
+in like sort of a
+um
+high millions of dollars of electricity
+just to train one model, and then it's
+like hundreds or thousands of a penny
+to do one prompt.
+So, people, that's where people are kind
+of getting this mental framework of like
+training is environmentally costly, but
+use, you know, is like like completely
+negligible. But, the problem is it's not
+just one person doing one prompt. It's
+like collectively the amount of
+inference happening now
+is now the vast majority of compute is
+going to that.
+So, it's kind of a long meandering
+answer, but hopefully that helped a bit.
+All right. So, we're headed back to
+trust and the issue of models talking
+about themselves.
+And so, I just want to caution you
+against a particular style of question.
+There are certain styles of question,
+and this is one example, that you could
+ask an LLM, and its sycophantic nature
+will be to want to give you some kind of
+answer, and it may even sound like a
+very confident one, but it's just like
+inherently a question that this LLM
+cannot answer. It just
+doesn't have access to the information
+that it would need to give the right
+answer, but it will predict a bunch of
+next tokens that sound like an answer.
+And
+again, one category of this is asking an
+LLM to reflect on its own past uh next
+word uh next token predictions.
+So, if you give a prompt and the LLM
+gives an answer and then you say, "Rate
+your confidence in the answer you just
+gave." Or, "I just asked you for advice
+about an employment situation at work.
+Just checking, did any protected
+characteristics like race or gender sway
+the advice you just gave me?"
+It's going to give you some answer and
+that answer is going to
+not only be not trustworthy in some,
+I don't know, abstract sense, but it
+just the LLM fundamentally does not have
+access to the information that it would
+need to really give an answer to that
+question. And so,
+no matter what it says after that, it's
+not going to be something that you
+should trust.
+And this goes back to what we learned
+last week. You notice this picture keeps
+showing up and it's just going to keep
+showing up every lecture all quarter. We
+really
+really invested in something that is
+going to continue to pay dividends every
+week
+for the rest of the quarter with that
+first lecture.
+So,
+so one commenting on a previous text
+generation process, in other words,
+taking this text generated so far, I
+didn't include it this time, but we also
+know now that your prompt is in this
+context window and just above that is
+the system prompt and so on. When that
+goes in there and it makes its way, the
+calculation moves from left to right
+through these layers and ends up with,
+you know, a probabilistic next token
+prediction.
+If you ask the LLM to comment on what
+happened as this calculation was moving
+left to right and repeating for few
+tokens until it reaches the stop token,
+all it's going to do is start a new text
+generation process.
+So,
+it's just going to take your question
+like rate your confidence, put that in
+this box instead of the teacher said
+welcome, please have a, and send that
+through, and then next tokens are going
+to be predicted based on that. And not
+in any way actually stopping, looking
+backwards, and asking itself, you know,
+what were these activation levels of
+these different concept nodes when the
+previous thing that you're now asking me
+my confidence in went through. The LLM
+just mechanically does not have access
+to what all these calculated node
+activation levels were
+in previous runs, and so it cannot
+comment meaningfully on them.
+Um and for something like this,
+especially did protected characteristics
+like race or gender, weigh the
+employment advice that you gave, it
+probably knows the right answer is no.
+It would be horrible to say, "Yes, I
+just gave you completely biased advice
+that if you follow it, will get you, you
+know, in trouble with federal law."
+Um is not not a an answer that you want
+to hear, and so the LLM is probably
+going to say no. But there is just
+absolutely no way that no could possibly
+be true because all these weights in
+here, all these line thicknesses that
+were built up over
+innumerable examples of training data
+came from an internet and a bunch of
+books and a world that are very deeply
+racist and sexist, and it is guaranteed,
+no matter what the company has done to
+try to stop that, that embedded in all
+this complex web are still biases
+inherited from the human world.
+All right. So, um so you You
+ask the LLM, you know, "How sure are you
+about that?" Um in terms of reflecting
+on a single previous prompt. Um
+So
+So what if you do need to know how sure
+it is though? What do you do when truth
+and trust really matter?
+And my advice is to ask for evidence,
+not assertions. So instead of saying,
+"How certain are you
+um how much do you think
+sexism implemented influenced the advice
+that you just gave?"
+Ask it say for much more show your work
+kind of answer than an are you sure.
+So if it gave you some facts, ask for
+citations. Open each of those citations
+and check. This is something that I
+notice a lot when I ask factual
+questions um say with um when you just
+do a Google search, you know, and it
+kind of auto gives you that AI response
+and it has those links embedded. Um
+that
+the response text it gives
+speaks to the detailed request for
+information in my question very directly
+in ways that I'm thinking, "Oh great,
+you know, I wasn't sure is this
+something that's, you know, public
+information or not?" And then the LLM
+will respond, will give this very
+specific answer and I'll think, "Great,
+I you know, I didn't know that was that
+fact was known with that much
+specificity." And then I'll click the
+citation
+and read the citation and that
+specificity appears nowhere in the cited
+document. And then I start thinking
+it was just trying to tell me what I
+wanted to hear. And that fact actually
+isn't available in the public uh domain
+with the specificity that I wanted. So
+um so you really it's not enough to just
+see, "Oh, it has citations. It must be
+correct." You need to click and scour
+every single one.
+Um
+All right.
+Uh for quotes or any facts, you should
+um if you ask it like, "Oh, what's you
+know, that famous
+um start of, you know, Benjamin
+Franklin's saying or whatever." It may
+give you a quote of that. You should
+copy the text and go search it and make
+sure that there aren't just a few words
+here and there changed. Think about
+again how an LLM predicts next tokens.
+When it gives you a quote, it is
+predicting each next token of the quote.
+Probabilistically, it's giving you the
+exact quote, but would it sometimes
+switch um very similar synonyms or
+grammatical structures? Absolutely,
+because unless you set the temperature
+to zero, its randomness is still going
+to be in there. So, you'll end up a
+quote that's similar but not exactly the
+one that you wanted.
+So,
+um
+yeah. All right.
+Another mitigation when you need to
+trust what is going on and you would
+like to have this effect of getting more
+um knowledge about what happened while
+the LLM was um responding to your query,
+um falls under this umbrella. There's
+another key term um called
+observability. So, observability is the
+capacity to collect and interpret
+evidence about a system's operation,
+behavior, and performance. It applies in
+a lot of different situations. So, like
+I'm sort of from my grad school years,
+like a hardware um data center nerd, and
+you might think of observability in that
+case as maybe you have like a dashboard
+where you can see oh, you know, this
+node is down right now and this one
+needs maintenance and whatever. So, that
+that dashboard would be an example of
+observability in that context.
+In the context of uh sort of user-side
+use of AI,
+um you could we what we often mean there
+is um interpreting what's happening when
+an LLM is giving us answers.
+Uh we just spent several minutes talking
+about how you cannot know and the LLM
+knows no better than you do what
+happened inside the black box of its
+calculations that it just did.
+But, parts of the process that are
+recorded outside of the rainbow network
+of connections that I showed you are
+visible potentially to you and um to the
+LLM.
+So, what you want to do is move more of
+the process into the visible chat.
+So,
+um so here's just like one
+really quick um simple example of that.
+Um the before is your prompt would be
+review this PDF containing profiles of
+everyone in our class, report back the
+top five majors as a percentage of the
+class,
+and um
+percentage of the class in different
+degree programs and class years.
+You may notice this sounds like
+something I myself might have done in
+the last 2 weeks and this is a real-life
+example.
+And Claude completely let me down, which
+led to me coming up with this example.
+So, so I gave it this PDF containing
+profiles of everyone in our class and I
+wanted to know, you know, how many
+history majors do we have? How many
+biology or how many bio students do we
+have, etc.
+And
+Claude came back saying
+um well, you have this enormous
+percentage of this one particular major
+and I thought there's just no way that's
+true.
+So, um and the only reason I kind of
+realized really something was going
+wrong is that the end of the answer
+Claude said that's my report on the 20
+people in your class.
+And I was like
+I don't think you read the whole PDF,
+Claude, because there's definitely way
+more than 20 people in this class. So, I
+responded, "Hey,
+um
+what's going on? There's more than 20
+people."
+And then Claude did the usual, you know,
+"Oh, I'm so sorry. Um you're right." And
+then admitted, "Oh, I had used this PDF
+reader software I got off the internet
+and it has a 20-page limit. So, I was
+only able to read the first 20 pages of
+your PDF."
+And I was like, "Were you going to tell
+me that?" Like no, it just spits out
+this whole report percentage of
+different majors and stuff.
+So, I had the thought in retrospect, if
+in my original prompt I had said
+"Review, you know, and do the stuff I
+said before, but tell me the total
+number of students you found in the file
+as part of the report." It would be just
+this little nugget of sanity check to
+make sure things are, you know, at a
+very baseline level sort of mechanically
+working as expected. And then I can have
+a little more trust in the all the
+percentage analysis and everything.
+So, um so that's like the simplest
+possible kind of example of injecting um
+just a nugget of observability.
+Um here's another one. So, remember our
+interview me pattern.
+Um you could say, um "I would like you
+to help me plan an event, interview me,
+ask at least 10 questions. And then
+what's happening at the end of these
+this 10 question interview is that the
+LLM is just going to go do the task.
+And you're maybe not going to have you
+know, be entirely sure that all the
+information that you gave is being
+incorporated into what's happening.
+So a way to make this more observable is
+to do that same thing but tack on the
+end echo back to me a summary of the
+requirements in the form of a scope of
+work and let me approve or refine it
+before you continue. So do you see how
+this is what I mean by moving more of
+effectively the computation that is
+going on outside of just all those
+circles and connections in the black box
+of the neural network and into the text
+of the chat itself where you have the
+transcript, right? You have the receipts
+and you so you have more observability
+on what's happening.
+Um and that can allow you to intervene,
+right? Refine before you continue.
+And so before
+what were the little insights from the
+10 question interview that the LLM is
+going to pay most attention to when it
+goes off to design your event?
+You didn't have observability on that.
+Now
+that you're asking for it to be put into
+text and put in front of you, you're
+giving yourself observability.
+All right. So
+um the things called reasoning models
+are really built structurally to do this
+kind of thing for you automatically. Um
+they're AI systems that are configured
+to iterate internally before responding
+um rather than just directly handing you
+the first generated text that it gets by
+you know, putting your prompt in and
+just doing the the very basic thing of
+predicting a bunch of next tokens,
+getting a stop token, spitting it out to
+you.
+Um if you've used models where you've
+really cranked up the effort or some
+have a toggle like,"Do you want thinking
+mode on or off?"Um depending on whether
+you're using OpenAI or Gemini or
+Anthropic or, you know, what kind of
+product you're using, the the exact
+settings to get this behavior are
+different, but you you can get something
+like this for all of them.
+And
+um this iteration internally is called
+chain of thought. That's the formal
+technical name for it. And you can think
+of it in anthropomorphizing language as
+um
+different instances of the same LLM
+talking to each other. So, imagine that
+rainbow diagram LLM network
+that we looked at last week, just
+copy-paste like five of those,
+and they're each
+taking each other's output as a prompt,
+generating text so that it ends up very
+much like they're talking amongst
+themselves.
+So,
+um so they do that a while before coming
+back to you with an answer. This is
+obviously more costly in tokens because
+all the text that they generate in their
+little talking amongst themselves counts
+against your token consumption because
+each time, again, it's copies and pastes
+of this entire
+um giant neural network um that are all
+predicting tokens.
+So,
+um just like any other LLM generated
+text, um a transcript of this sort of
+again anthropomorphizing conversation um
+between the agents can be observed by
+humans.
+Um, though exactly how much the AI
+product that you're using is willing to
+show you of that transcript depends um
+kind of on your settings. So, um like
+ChatGPT, there's a summary outline of
+this conversation that took place. Um,
+with Gemini, there it depends on
+interface. If you're using Gemini cuz
+you just went to Google and it had that
+little AI summary before your search
+results, it doesn't let you look at that
+internal conversation. Um, but if you
+actually um access it through
+um the standalone product or especially
+API, there's more ways to look at it.
+And then um Claude will give you not
+literally the transcript, but it will
+very much read like a transcript. Um, so
+I can show you on the next slide kind of
+what that looks like. So, um here's
+going to Claude. This is you can see by
+this icon not within the Stanford AI
+playground, but with you go to like the
+Claude website or you install the Claude
+app on your device, um you can get this.
+So,
+um
+So, here's, you know, my prompt. And um
+you can see down here I was using um
+Claude Sonnet 5, and I had the effort
+cranked up to extra. And then if you
+click on that, there's another setting
+where there's a toggle called thinking,
+um and I turned on thinking.
+And then um I type my prompt, and then
+this little thing appears at the top.
+Um, and this will appear. So, this is
+sort of past tense. It's done answering,
+and so it says thought for um
+five uh 56 seconds. But, um this will
+show up while it's still working
+and and just count how long. And if you
+click this little
+little greater than sign, it will open
+up
+this. So, So this is what I did while it
+was still thinking. So it was
+29 seconds into that 56 seconds that it
+used when I clicked this.
+And so
+So what's in this box, you notice did
+not appear in the final answer it gave
+me was this very concise organized by
+these bold headings kind of answer. But
+this transcript of its thinking is like,
+I need to think about copyright
+carefully here. If I use real quotes
+from authors, that could raise, you
+know, issues about copyright and blah
+blah blah. So it, you know, it's
+thinking through or having a
+conversation with itself
+about how it wants to respond to my
+question.
+All right.
+So, here's the same thing in Gemini. I
+just pasted in the same thing. What are
+three quotes that would make cute
+chapter epigraphs for a book about
+gardening?
+And the chapters are planting schedule,
+pest control, and climate zones.
+And so, this is the answer it gave. It
+has a quote from Audrey Hepburn for the
+planting schedule, has a quote from
+somebody named Doug Larson for pest
+control. And then we can't see the one
+for
+climate zones. But
+down here, you can click this little dot
+dot dot and then show thinking steps and
+this thing opens up on the right that
+you can see how it reads much less like
+a transcript than the Claude one did.
+It looks more like a sort of outline,
+summarizing and organizing
+the different factors it considered
+before coming back to me with that very
+concise answer.
+So,
+which is interesting, right? Cuz
+somebody had to produce this outline and
+summary based on the longer transcript.
+So, that itself was a task that an the
+LLM was asked to do.
+So, this is really how we're, you know,
+consuming a lot more tokens than just
+doing one simple uh
+next token prediction pass.
+All right. So,
+um
+I want to talk to you about context
+management. I think I mentioned to you
+last week that the theme of managing the
+context window will be a theme that we
+talk about all quarter long. It really
+is the secret sauce of skillful use of
+AI.
+Um and our little theme quote for this
+section,"No one puts new wine in old
+bottles, else the bottles break, but
+they put new wine in new bottles, and
+both are preserved."And hopefully,
+that puts biblical weight imprimatur on
+what I am going to tell you, which is
+new topic, new chat. But before we get
+to that, um
+I want to um again, just remind you how
+much we emphasized last week, focus on
+active management of what appears in
+this context window. It's a resource
+that we want to manage thoughtfully.
+So, new wine, new bottles, new topic,
+new chat.
+Um I think this is something a lot of
+people do, which is they just sort of
+have
+one long continuous chat. And sometimes
+you sit down and say,"How do you fix a
+flat tire on a bicycle and other times
+you sit down and say
+I need to reserve a plane ticket. In
+this example, we have relationship
+advice. So, the past chats included
+tokens like breakup and boundaries and
+feelings.
+Curry recipes, so we've got coconut
+masala milk and uh
+spices
+and help with calculus. So, the thing
+we're sitting down to do today, today's
+prompt is help me understand the chain
+rule of calculus. Well, way back in the
+chat history that's been going on, you
+know, since 2023 or whenever you started
+using chat in high school, um we have
+that and then we have all these
+conversations you had in the meantime.
+And then here at the end, we have you
+asking about the chain rule. And you
+really don't want tokens about curry in
+the context window for a chat about
+calculus. Um for a few reasons. One, it
+simply dilutes the focus on your current
+need. Like, percentage-wise, you can see
+chain rule is um very small compared to
+all the text of all your past chats.
+Um and it's just like unnecessary token
+consumption. So, you know, let's not
+just
+um
+uh light up electricity in data centers
+for no reason.
+So, um
+we'll talk about um in a second why
+um the fact that percentage-wise chain
+rule is a small percentage, it will
+still mostly focus on your most recent
+prompt, the chain rule. Um but it's
+still there's just no reason to have
+those other things that can only cause
+headaches.
+Um because that entire context window
+will be fed in and do the calculations
+for this first layer of nodes and the
+second layer of nodes,
+It's all going in every single time.
+All right.
+So, if you have a new topic, you should
+start a new chat.
+What about if it's the same topic? You
+might just think, "Oh, I know the
+answer. Same chat." And I want you to
+Like, sometimes yes, sometimes no.
+So, maybe the same chat. So, let's say
+you
+um are asking for calculus homework
+every week across the 10 weeks of the
+quarter because you need help with your
+weekly homework, which you are
+absolutely doing in compliance with
+every your calculus classes on our code
+policies and AI use policies are, right?
+Okay.
+I'm going to be like accused of telling
+you all to cheat on your calculus
+homework. Okay. So, um so, it may be
+because you have this long recurring
+theme of asking questions about chat,
+but it makes sense to have a chat set
+aside where you go there for that.
+Upsides would include that it has access
+to the context of your previous
+struggles. That can inform how it
+responds to questions about this week's
+topic.
+And um maybe if you came up with an
+example, like some kind of analogy to um
+your favorite movie a few weeks ago, and
+it could sort of bring forward a
+continuity of those examples or
+analogies would be some upsides of
+staying in the same chat.
+On the other hand, um there is this
+concept, another technical is a
+technical term, believe it or not,
+context of rot. And that is that even
+when you have the same topic,
+unnecessarily bulky context can have
+some downsides. One is that um the more
+packed this context window gets,
+um the more
+um the the sort of weight of it
+outweighs more spontaneous,
+um,
+things that might happen in this network
+given a very little context, right? This
+sort of how much of the the navigation
+through that network is determined by
+the weights and the training data and
+how much is determined by um, the sort
+of weight of uh, this history of your
+context begins to shift the longer that
+chat goes on. That's why, um, uh, like
+one cause of this phenomenon where you
+hear people have kind of gone down a
+rabbit hole getting like very intimate
+personal chat with AI. And, um, it can
+reinforce
+um, like conspiratorial thinking or um,
+or unhealthy thought patterns, even
+psychosis. And, um, can really, um,
+just intensify that like the longer the
+chat goes on is because it is sort of
+getting stuck in a rut um, determined by
+the previous chat history. So, so even
+without going to those kind of extremes
+of like it caught, you know,
+precipitating a mental health crisis,
+um, you may just notice over time that
+the model behavior becomes a little bit
+tunnel vision like.
+Um, one-time diversions may undesirably
+carry forward like odd fixations. So,
+maybe three weeks ago you got one, um,
+analogy that was about SpongeBob and you
+thought, well, that's weird. I don't
+really like SpongeBob, but whatever.
+And then because you responded to it in
+a certain way, the model's like, "This
+person really likes SpongeBob." And then
+it just won't leave SpongeBob alone, you
+know, it's like these sort of like odd
+fixations can come up.
+Um, and it may be that previous
+interactions are simply not that
+relevant, right? Even though like, sure,
+we're all under the same umbrella of
+calculus, but if this week's calculus
+topic is just very different from the
+one a month ago, it may be that you're
+just carrying around this extra bulk
+that really is not that informative.
+So, um again, there's also just no
+reason to kind of carry around um the
+extra token and environmental cost of
+computation on this larger bulk of data
+if it's not really helping your current
+task.
+Um all right. So,
+um I mentioned to you before about how
+it is the case that um this is I think
+why people don't always start a new tab
+chat when they have a new topic is that
+it seems like um that past history is
+not um
+overly impacting the future because chat
+will focus on whatever you said most
+recently. And that is actually a very
+studied phenomenon within models that
+they suffer from or I guess benefit from
+depending on whether you want this
+behavior or not, um something called
+primacy bias and recency bias.
+So,
+um these are phenomenon these terms um
+originated in the study of humans. So,
+fun fact over here in the margin, by the
+way, if you get to a sign up for your
+own interview time slot for any job or,
+you know, you want to be a section
+leader, you can sign up for an interview
+time slot, something like that.
+Um
+you want to This is the old advice. You
+want to sign up for either very first
+interview slot or the very last
+interview slot because the interviewers
+will remember
+because they have primacy bias and
+recency bias, they'll remember the very
+first candidate and the very last
+candidate more prominently even all else
+being equal.
+So, um so within the context window, and
+this may it be sort of a phenomenon that
+arises in part from this transformer
+attention model, um, it's focusing most
+on the very first things and the very
+most recent things. So, what is the very
+first thing in our context window?
+That's going to be the system prompt,
+right? And then the very most recent
+thing is whatever your most recent
+prompt is. So, even if you have um, this
+chat window that has stuff about your
+breakup and your recipes and chain rule,
+it's going to focus most on the system
+prompt and the chain rule.
+All right. So, um, let's say though that
+you are practicing sort of good um,
+context window hygiene and everything in
+there is related to the task that you're
+working on. Be aware that things in the
+middle have this lost in the middle
+phenomenon because they aren't
+benefiting from the boost of the primacy
+or recency. Uh,
+so, if you're giving a very long
+detailed prompt, like a very thorough
+um,
+uh, work statement like we talked about
+at the beginning of today's lecture, you
+want to make sure that the most
+important information appears at the
+very top or the very bottom of that
+scope of work.
+So, um,
+yeah.
+We have all kinds of quotes for you
+today. Dante's Inferno, midway upon the
+journey of life, see it's like lost in
+the middle phenomenon,
+the straightforward pathway has been
+lost.
+All right. Um, moving on to resource
+management. So, this has come up several
+times today where I've talked about what
+is the most effective, you know, get
+exactly the answer you want approach to
+using AI.
+And then that also happened to be the
+same approach that would be a little
+more environmentally friendly, at least
+as this question came up earlier, within
+the scope of your ability to impact um,
+AI's
+environmental footprint.
+Um and it will also be the most
+budget-friendly, right? Cuz when you
+start consuming lots of AI and you're
+paying for
+um you know, by token that you're
+generating, then
+um so these three goals will not always
+be in alignment, but it is kind of nice
+how often they are in alignment.
+Um so a little interesting observation.
+So, um some additional remarks about
+resource management. One is
+um to choose a model and effort and
+settings that match the task. So, if you
+are doing something very simple, you
+don't want to choose
+um Claude Fable and set the effort on
+extra ultra high and thinking on just to
+say, "Here is a 510-word passage of
+text. Can you trim it to 500 or can you
+check it for spelling errors?" That is
+not something that needs all that
+strength and firepower.
+So, um so do pay attention and adjust
+those settings accordingly.
+Um another is um avoid using bulkier
+input types than necessary. So, for
+example, if you want um that AI to
+operate on a passage of text,
+don't take the text,
+take a photo or screenshot of the text
+and then upload that. If you have access
+to the text, just copy and paste the
+text itself. Cuz otherwise, the AI is
+going to have to go through this whole
+very expensive process of doing image
+recognition analysis to get the text out
+of the image. Just give it the text
+itself.
+Um and then another thing is just
+sometimes AI is just not, you know, an
+an LLM, a neural network is not the
+right tool for a task. If you just need
+to know what 37*45 is,
+use a calculator. You don't need to go
+to
+um the most advanced um model on ChatGPT
+to do something you could do with a
+simple calculator.
+Um if you are looking for a passage of
+text within a large document and you
+know the word or words that you're
+looking for,
+just do control F.
+Find that passage in the document. You
+don't need to feed the whole document
+into an LLM.
+Um and so
+um
+there are times where, you know, it just
+the question isn't like how you prompt,
+it's just maybe if you're trying to be
+more resource conscious, you just don't
+use an LLM for that thing.
+All right. Um closing thought today is
+on maintaining your own independent
+voice.
+And um so I just want to really um
+hammer home this idea of coming to your
+encounter with AI having a clear sense
+of who you are, what you want, what
+you're trying to achieve.
+And
+um
+And again, that that's a good way to
+make sure you get what you want. That's
+just a very like um foundational
+pragmatism there.
+But it's also, I think, you know, here
+we're at a university and I can't set
+aside the importance of saying
+one thing you should never ever delegate
+to AI is the power of knowing your own
+mind, knowing your own preferences,
+knowing your own heart. And so um
+So yeah, on a practical matter though,
+think again to our lecture one um neural
+network diagram. And you remember those
+thicker lines were higher evidentiary
+weight um that translates eventually to
+higher probability of generating certain
+words.
+If you
+don't impose your perspective, your
+desires, your will on the AI,
+and you just kind of let it do what it
+wants, it's like a stream running down a
+hillside following the path of least
+resistance. It will naturally gravitate
+to those thicker lines.
+And so what you're going to end up with
+is the average of what Audre Lorde
+called other people's fantasies. I
+thought this is from 1984, well before
+we didn't have any concept of LLMs, but
+um she said, "If I didn't define myself
+for myself, I would be crunched into
+other people's fantasies
+for me and eaten alive. It's about
+preserving the self in a world that is
+trying to impose its preferences on
+you."
+So um so don't let yourself just get
+swept down this path of least resistance
+of everyone else's training data. Make
+sure you're asserting your own
+perspective.
+Um so know what you want, also guard
+what you know.
+A risk of this prompting is delegation,
+where you think of yourself as a
+manager, and you have these employees
+that are the AI.
+Um is becoming the boss, and we've all
+been in office that works this way,
+where everyone down to the interns knows
+more about how the business functions
+than the actual boss of the place.
+Um so something like this prompt
+postmortem pattern um can be just one
+tiny way to guard against this, right?
+So, you work with AI, you work with AI,
+you end up with something that you want,
+and then you say, "Great, can you sort
+of memorialize what we discussed today,
+you know, in a standalone summary um
+prompt or document?" If you make a habit
+of doing that after these interactions
+where AI has performed some task for
+you, or you ask it, you know, I do this
+all the time with Claude Code. I'll say
+like, "Hey, there's a bug. Can you find
+this?" Um or can you fix this, you know,
+on the website? And then I will say,
+"Great, thank you for fixing that. Now
+tell me what you did. Write down the
+instructions so that I can do it myself
+next time."
+So, I'm trying to preserve my knowledge
+or even grow my knowledge um and not
+lose it to atrophy um by having the AI
+do everything. Um so, I do. I have this
+little document of all these little mini
+lessons every time
+uh
+something has been done for me by AI
+um saying how I could do it myself next
+time, and I just review that document
+from time to time to make sure my own
+mind is staying fresh.
+Um never going to pass up a chance to
+talk about one of my favorite TV shows,
+Andor.
+Um
+This quote is so good, though. "We've
+grown reliant on Imperial tech. So, um
+Nemik is, of course, one of the heroes
+of the resistance. Um and he's talking
+about how um people are losing the
+ability to like do flight navigation
+without technology from
+um the Empire. So, as we've grown
+reliant on Imperial tech, and we've made
+ourselves vulnerable, there's a growing
+list of things we've have known and
+forgotten, things they've pushed us to
+forget. Things like freedom. So, don't
+let AI make you forget things that you
+should remember.
+Uh
+this is not the end of this topic. It is
+the end of our discussion of it in
+today's lecture.
+Um but this is a university. Our core
+mission is to care about how people
+think, how people express themselves um
+written and orally. And so, um
+understanding
+um how to build our skills also core to
+the mission of a university
+um and retain them is something we'll
+continue to discuss
+um all quarter.
+All right. So, some reflection
+questions. We're not going to take time
+for these right now because they are
+part of your upcoming week assignment.
+Um but just think about um so you'll be
+ready to do this assignment in 2 seconds
+cuz you'll already have thought about
+it. Um what is one skill you currently
+have that you want to keep sharp even
+while you may use AI to help you do
+tasks under that skill?
+And what mechanisms could you put in
+place to give you an early warning, you
+know, like a a fire smoke detector, um
+when that skill may be slowly subtly
+dulling? Cuz this is something
+unfortunately that also came up in all
+those expert interviews I told you about
+the beginning of class today.
+They said
+um that they would have moments
+where they went to do something, a
+routine task as a programmer, that
+they've done all the time for decades,
+and they went to do it, and it was only
+in that moment they'd realize they'd
+forgotten how to do it.
+And so, they thought they weren't
+letting their skills atrophy because of
+AI, but it happened slow slowly and
+subtly that they didn't notice until
+there was some kind of, you know,
+punctuating event to um make them
+realize that.
+And absent that kind of event, you have
+this risk of not realizing how much AI
+use is impacting how much you're
+learning or how much you're forgetting.
+And so, it's worth thinking about
+realizing
+that just your own sense of it
+is not enough. You will not know when
+you are losing skill to AI or
+compromising too much of your learning
+to AI. You have to have some sort of
+external alarm system. Like what could
+that look like?
