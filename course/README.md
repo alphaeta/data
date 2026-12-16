@@ -1,0 +1,9 @@
+# 秦晖：我看马克思
+## topics
+- [1.马克思的自由观](subtitles/01.txt)
+- [2.自由“异化”：从反专制到反市场](subtitles/02.txt)
+- [3.批判市场的四个进路](subtitles/03.txt)
+- [4.马克思笔下的“原始积累”“殖民”与“美国道路”](subtitles/04.txt)
+- [5.马克思的政治理论：关于阶级与专政](subtitles/05.txt)
+- [6.关于先锋党和专政：“列宁主义”的由来](subtitles/06.txt)
+- [7.“我看馬克思”課後答問](subtitles/07.txt)
