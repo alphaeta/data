@@ -1,0 +1,3966 @@
+citrini.com
+
+
+
+
+
+27 Trades For 2027
+
+New Trades for a New Year
+
+
+
+20 December 2026
+
+CITRINI
+
+
+
+
+
+Table of Contents
+
+
+
+
+Introduction
+
+Welcome to our fourth annual installment of our year-end trades. Every year it gets predictably longer. Linear growth is nice for a change.
+
+One of the biggest challenges in writing investment research is the question of duration. Many of the “biggest risks” often don’t matter today. Our sun, eventually, will explode – but what’s the trade?
+
+We try to suspend multiple timeframes in parallel in our minds, even when they lead to diverging implications – treading a tightrope of random walks and long arcs. How well we actually achieve this balance is a harder question. When the scorecard is tallied daily, the market’s loss-minimization function tends to optimize for the next token rather than the tome.
+
+When Citrini Research is at its best, it identifies the moment these two perspectives align and compound: coherence. When we err, it’s often because the two are out of step: dissonance. Getting caught by perky price action and a story two years too early.
+
+
+
+
+
+Part of this is trying to recognize cycles. If you look back at our early writings on the AI infra boom, we saw an extraordinary technology in its infancy and the potential for an overshoot in investment and market expectations – fiber, railroads and all that. Still, when you see a party forming, you should head for the punchbowl. Our first major call and source of outperformance was a concentrated bet on the AI infrastructure cycle beginning at our index’s inception mid-2023.
+
+
+
+Since 2023, our stance has remained pretty bullish and optimistic at its core, even as the exact expression has shifted. It is ironic that our thought-piece
+
+2028 Global Intelligence Crisis earned us headlines as AI doomers. In reality, we’ve made our reputation as AI bulls. For roughly three years, this was a “rising tide lifts all boats” trade…but it feels like something changed.
+
+Early this year we grew more and more wary of excess enthusiasm and began to shift exposure. We cut exposure to things like memory and
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+semiconductors (too) early, then began shifting from semiconductors and
+
+supply chains to infrastructure software and Agentic Utilities in March.
+
+Of course we’re far from perfect – we’ve both stepped in bear traps and gotten burned on momentum turns. Despite our reallocation, we remained heavily exposed to the "AI factor," leading to underperformance vs. the index from June to September.
+
+In our November State of the Themes, we made some waves calling for “The End of the Trade (as we know it)”. The TLDR was that the market likely passed peak growth expectations for AI infrastructure but the broader economy was showing expansionary, potentially late-cycle dynamics. Under the market’s hood, the breakdown in momentum and beta seemed to be more than a flash in the pan, and our portfolio response was to effectively short beta in the AI complex and rotate into some low-vol and lower valuation names as well as into new hardware expressions with stronger tailwinds, like the PQC hardware refresh cycle.
+
+
+
+
+
+At a very minimum, this approach shielded us from the November volatility. Still, there’s a long way to go to sort this all out, and there’s a possibility that we might have dodged a bullet (last month’s wipeout) by stepping in front of a bullet train (next month’s ripper). The next coding-esque token incinerator could drop tomorrow and lead to another step-change surge in lab revenue –
+
+
+
+Cyber? Biotech? Archaeology? Who knows.
+
+The market has a way of gradually ignoring fundamentals before rapidly repricing them – we just witnessed a textbook case.
+
+Today’s environment demands a healthy dose of humility and dynamism. Humility in understanding that today’s unrealized gains can be ruthlessly clawed back tomorrow. Dynamism in recognizing that the novel narratives of a month ago are now consensus. No one is immune to reflexivity.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+From our view, the “AI buildout” question remains a real risk, even after the repricing that’s already occurred. In the year ahead, the uncertain path of this investment cycle will go beyond first-order players, and reach into debt markets, labor markets, the broader economy, and policy.
+
+At the same time, “rotation” feels long in the tooth, and “defensives” may have the most risk going forward. We will continue to refine the Citrindex. But that’s not our goal today.
+
+The purpose of 27 Trades for 2027 is to suppress immediate gratification and market noise.
+
+We want to expand our creativity and explore the art of the possible in the year ahead. What does AI diffusion really mean? What cyclical inflections are on the horizon? Should I be buying real estate in Stockholm? These are the important questions that 27 Trades for 2027 answers.
+
+
+
+A Lookback at 2026
+
+To give you a sense of how this process works, here’s how our 26 Trades
+
+(actually 33) for 2026 have played out since we published last year.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+There’s a wide range of outcomes – fortunately most have landed in positive territory with the median result handily exceeding the index. Equally interesting is to look at when different baskets performed.
+
+Relative performance between baskets also shows us how the markets can shift preference and narratives. The clearest example is in two AI expressions: buildout (physical materials that go into chips) and efficiency (companies cutting headcounts). For the first half of the year, the market rewarded those building AI and punished the perceived “losers” – this dynamic reversed starkly in June.
+
+
+
+
+
+Our two baskets for major “event driven” trades hinging on the World Cup
+
+
+
+and GOP Loses House (on 2026 Midterms) peaked right as those events occurred. The World Cup basket hasn’t been that great a basket, but it was a good basket in the months leading up to the event. That is still useful.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Think of this as a menu for the year ahead.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Table of Contents
+
+
+Macro Outlook
+
+
+
+Artificial Intelligence
+
+1. Loading the Content Cannon
+
+2. Cheaper Memory
+
+3. Fading Scarcity Premiums
+
+4. Identity Verification
+
+5. Quiet Data Centers
+
+6. Sovereign AI
+
+7. Forgotten Marketplaces
+
+Cyclical Turns
+
+8. Death of the Trading Card
+
+9. Where's the Beef?
+
+10. Sun Belt Multifamily
+
+11. Buying in Aggregate
+
+Healthcare & Life Science
+
+12. Gene Editing
+
+13. Dental
+
+14. The Estrogen Economy
+
+Global Equities
+
+15. Europe's Conflict
+
+16. Swedish Real Estate
+
+17. Godzilla's Reboot
+
+Media & Entertainment
+
+18. Comcastaways
+
+19. On The Spectrum
+
+20. Relegated
+
+Consumer
+
+21. Online Dating
+
+22. Charlotte's Web
+
+Macro Trades
+
+23. BAAJA Blast
+
+24. Send Money, Guns, and Lawyers
+
+25. China Devaluation
+
+Special Situations
+
+26. Buffett STEW
+
+27. Governance Grab Bag
+
+
+
+Conclusion
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Macro Outlook
+
+“God sees to it that the trees do not grow into heaven.” The idiom emerged in Germany and first appeared in Martin Luther’s writings, warning about hubris, common in all eras, yet so easy to ignore. This cycle’s hubris is clear in the language chosen to describe the emergent technology: a new religion, building the god machine, Machines of Loving Grace.
+
+Now, there’s a lot of talk about an “AI bubble”, and most of it centers around the 2023-2026 bull run and the explosion in AI datacenter investment.
+
+But didn’t we just do a bubble? What about that alphabet-meme soup of COVID? GME, NFT, SPAC? With a graveyard of charts to its testament, there’s little doubt some kind of bubble occurred…
+
+
+
+
+
+Bubbles usually don’t actually happen back to back. Usually, it takes decades for people to stop licking wounds and forget the lessons of the aging curmudgeons. If we agree that some equity bubble deflation occurred just five years ago, it actually seems harder to argue that a current one exists.
+
+
+
+Are we overindexing on recency bias that is unlikely to repeat?
+
+Many COVID darlings have practically flatlined since, while other new memetic categories have come into vogue. The stay-at-home trades of ZMs and PTONs have flatlined while new shiny objects like quantum and drone enthusiasm took the helm beginning in late 2024. Still there are some striking examples that should give you an uncanny sense of déjà vu.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+This goes far beyond memestocks. When we survey the market, we find an extraordinarily large cohort of companies that participated in both the 2021 and 2026 hype cycles. They cross a range of industries, company quality, and idiosyncratic explanations. Of course, some of this is purely a reflection of the index’s performance, accentuated by high-beta factors. But there is probably something more fundamental at play.
+
+Let’s consider, for example, the role of Venture Capital in tech spending. In 2021, an upswing in funding provided real downstream tailwinds in advertising, software, and headcount. Fast forward to today, and it’s simply assumed that all token demand is organic and not driven by a fresh wave of VC investment.
+
+
+
+
+
+When the funding wells dried up in 2022, the impact extended far beyond unicorn valuations. Many “reacceleration” stories across advertising and software softened or rolled over – compressing multiples and slicing valuations in half even for very high quality (but highly valued) companies.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Even hyperscaler cloud revenue, which most people don’t think about as flighty fast money, saw a positive revenue inflection in 2021 off a long downward trend, only to peak and quickly fade over the next two years before the great AI build began in earnest.
+
+
+
+
+
+Are we seeing this again? OpenAI + Anthropic ARR seems to grow quite nicely when VCs are stuffing “AI Native” startups full of cash.
+
+
+
+
+
+That’s certainly not the whole story, but it’s worth considering! Private equity and VC funds being spent today were raised years ago. Meanwhile, new fundraising has consistently lagged with DPI and exits harder to come by.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+You get the point. It’s not strange that the market would repeat these same mistakes. What’s strange is the timing – seeing these two happen so close together and, in many cases, with the exact same tickers.
+
+If you put on your galaxy-brain thinking-cap (an admittedly dangerous thing to do), there is a story that combines this all into one single arc.
+
+
+
+The Big Cycle
+
+What if the COVID cycle never popped? What if the miraculous “soft landing” was just a premature monetary retreat, not victory? What if this “bull cycle” began all the way back with the reacceleration in tech earnings and multiples, when the cloud buildout began in the mid 2010s?
+
+Sure, the SPX sank 27% peak to trough in 2022 and the speculation-du-jour was annihilated. But even at the bottom, market-wide forward earnings multiples barely pushed toward 15x – roughly average over the long term.
+
+
+
+
+
+Our framework for earnings cycles: profit is the residual left after costs.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+It often rises to extremes because price surprises show up in revenue before slower-moving costs and wage pressures; those extreme profits need someone else's deficit; high returns attract capital; investment booms flatter earnings; credit expansions book profit before losses; and finally excess profits often draw higher taxes and wage demands.
+
+Since the end of 2019, value created by US nonfinancial companies is up 57% while their largest cost (pay) is up only 45%. That 12-point gap is one of the largest on record for a span this long, exceeded only in the run-up to 2008. Through the bottom line, this has translated into a 130% rise in pre-tax profit, the same pattern that has S&P 500 real earnings per share sitting 54% above their ten-year average.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Said simply, revenue reprices quickly while wages, inventory bought at old prices, and depreciation on assets bought at old prices all lag. In booms, the excess earnings surprise is often concentrated where capacity is short, and the sellers of that capacity initially capture nearly all of that as margin.
+
+
+
+
+
+In fact, numerous aspects of this cycle resemble more of a sugar high: future benefits are being pulled forward at an abnormal pace.
+
+
+
+Everyone can agree that fiscal and monetary stimulus was a major factor in the stock market rally in 2021. What about the past two years? Rates were lowered, quantitative tightening ended, OBBBA was enacted, and the government’s policy was “pro-business” often with obvious self-interest.
+
+The 2025 tax bill is one example: full expensing lets companies deduct equipment and capex up front, which lowers cash taxes now, and then of course raises them later.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Depreciation expenses and other costs often catch up. When we look at consensus spending expectations for Amazon, Alphabet, Meta, Microsoft and Oracle, we think the depreciation expense will approach $400 billion in 2028.
+
+What about inflation? Confident that the “fight was done” after CPI peaked, the Fed threw in the towel back in September 2022 as it began to project rate cuts in its forward guidance (even as it would continue hiking front rates for several months). But even at its absolute nadir, YoY Core PCE was still the highest it had been in roughly three decades pre-COVID. It’s only gone up since then.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+There’s always an excuse – stimmies, supply chains, tariffs, and Iran. Each has given reason for the central bank to abdicate its mandate until the “transitory” impact faded (or at least a new excuse has been granted). It’s ironic that people are just now calling it a “policy error” as the Fed begins to tighten the screws. As if we didn’t just witness a near decade-long policy error that funded excessive fiscal spending, compounded wealth concentration, sowed social discord by socializing risk at the slightest wobble.
+
+With his tenure and track record now complete, it seems more likely that Powell’s legacy won’t be a COVID triumph but the “Powell Put” and the return of inflation– accommodating fiscal dominance and a compounding deference to asset prices. Whether Warsh follows in these same exact footsteps remains an open question, which will have meaningful implications for whether this cycle can continue to expand.
+
+Long-term rates, though, have been unambiguous in their defiance and seem unlikely to yield without a “hard” landing – a true shock and definitive reset in inflation trajectory. Uncomfortably, 2020 does look more and more like the end of a multi-decade supercycle of deflation.
+
+
+
+
+
+What about credit? Financial conditions tightened in 2022 and there was plenty of handwringing about ZIRP-COVID underwriting blowing up banks and commercial real estate. But very little of that credit story actually played out. Silicon Valley Bank’s blowup in 2023 (yet another downstream impact of the VC funding cycle) got the regulators so puckered that they basically threw out the concept of the FDIC overnight. Shortly thereafter it was back to the races.
+
+
+
+To be clear, there was plenty of underwriting to be concerned about. But the amend, extend, pretend game was still in its early innings. Our favorite example is a company called Arbor Realty Trust (ABR US) that underwrote
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+billions of floating-rate bridge loans on C-class multifamily projects at zero rates to YouTube syndicators (yes, you read that right).
+
+
+
+
+
+The loan book was clearly underwater by 2023, making it a fair target of many short reports at the time. Yet, the stock mostly tread water as the company extended and investors hoped for rate relief. And ABR is not alone. The market has suddenly awoken to credit risks of the AI infrastructure game, but in some ways that’s distracted from these much longer-running sagas approaching their grand finales.
+
+
+
+And while COVID debts are coming due, a much larger source of credit is emerging in the landscape — the AI buildout debt.
+
+Consider:
+
+Roughly a trillion dollars of future obligations are backed by two labs with materially negative cumulative cash flows. One of the biggest new builders, SpaceX, is an “investment grade” player that has never made sustained positive cash flow, and yet received an extraordinarily unusual first-time rating of BBB/Baa1 despite projections of massive debt build and cash burn for four years. S&P's lead analyst called it "one of the more interesting committees I've had in my 20 years at S&P." Interesting indeed.
+
+There are two main takeaways from all of this.
+
+1. It’s been a long time since the market saw a true cyclical recession.
+
+The 2022 “bear market” may be giving false impressions about what a “bad” market feels like and how long it can last.
+
+2. The COVID cycle’s largess was never quite cleared. We never endured
+
+the brutality of a full credit cycle – instead, it was amended, extended, and pretended away. Risk cannot be destroyed, only transformed.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Artificial Intelligence
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+On Artificial Intelligence our view is (still) mostly techno-optimism. AI is going to get way cheaper and way better. Both positive and negative implications will spread out far beyond the narrow realm of infrastructure enablers.
+
+The “internet” has reshaped the world in the manner that its earliest prophets foresaw. It required a large buildout of infrastructure – physical connectivity and the shovels needed to lay them – and these players captured most of the early value. But if your investment thesis for “the internet” didn’t eventually move on from networking equipment and fiber optic cables, you had a bad time.
+
+Regardless of the ping-pong in sentiment, here are core trends we think will dominate the conversation in the year ahead.
+
+
+
+The Year of Efficiency
+
+The entire arc of computing is defined by the ability to do more with less. That comes from better hardware and better software. Rapid improvements in chip performance mean that tokens will be more efficiently processed. Rapid improvements in model architectures mean that fewer tokens will yield greater results.
+
+While most headlines on the token wars focus on list prices, most of the change is being driven by efficiency. Caching improvements alone
+
+contributed roughly 47 percentage points of OpenRouter’s 83% decline in token pricing and the shift to open-weight models roughly 30 points — with list-price cuts contributing under 1 point.
+
+
+
+
+
+The open-weight angle is as much a story around model scaffolding and inference capability as direct token price competition. (A bull case could be that the massive improvement in cache hit rates has been mostly realized, though it assumes this is the only form of efficiency left to find).
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+We could go in circles trying to model every lever of supply and demand, speculate on token sinks of unreleased products, and still not be able to come to a firm conclusion. What’s easier to model is incentives.
+
+For most of this cycle the leading US projects have operated in a world without constraints. Hyperscalers can direct more economic resources than most countries. OpenAI and Anthropic have been treated like blue chip stalwarts as they signed up hundreds of billions in future commitments. Until recently, the market rewarded spending as a signal of confidence and was eager to foot the bill as it has stretched far beyond organic cash flow generation. At the end of the day, it’s hard to get fit when you’re standing at the all-you-can-eat buffet.
+
+(The other side of the Pacific has benefitted from “subsidized” research (distillation) while stricter resource constraints have forced deflationary competition.)
+
+But that bill is getting too large for the capital markets to fund indefinitely, especially as price pressure grows. In such an environment operating efficiently transforms from “dreaming too small” to a key determinant of business success. Anthropic – the most successful monetization story in AI to date – owes a big part of its success to its conservatism and efficiency in compute obligations.
+
+Anthropic’s number one marketing statistic so far has been its gross
+
+margins. But…Anthropic doesn’t have “gross margins” (literally.) The company reports only GAAP operating margins and Non-GAAP Adjusted Operating Margins. That’s not a “gotcha” – it’s how the business works.
+
+Anthropic operates a fungible and mostly fixed pool of compute – made up of various chips in various datacenters and various contract terms. Together, it serves, balances, and prioritizes all workloads.
+
+
+
+
+
+An inference cluster could be serving API customers for 8 hours during “peak” demand in US working hours and switch to post-training RL for 16
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+hours in “off-peak” hours. From an accounting perspective, 33% of the day’s operating cost might go to COGS and 67% to R&D. But can you really separate those two?
+
+If you need the capacity to serve peak demand to avoid losing revenue or market share, then the lower-utilization off-hours aren’t discretionary, regardless of how they are allocated on the P&L. Compute is largely a fixed cost base with multi-month to multi-year commitments.
+
+The company’s massive SpaceX GPU rental explicitly allowed Anthropic to increase its API rate limits and remove peak-hour restrictions which were first put in place as a coding explosion outran capacity in early 2026. This is true even if those newly rented chips aren’t directly running inference workloads, but indirectly freeing up capacity across the pool.
+
+The SpaceX contract alone accounted for $5 billion of compute expense for Anthropic in 3Q, while the “cost of revenue” people are using to calculate gross margins was just $2.4 billion. The majority of this high-cost contract must sit outside of “cost of revenue.”
+
+The relevant bogey is (adjusted) operating margin. Anthropic is maybe the only pure-play lab to break into the green (for the first time this year), but those margins are already under pressure as “surge pricing” on a GW of capacity materially reduces overall business performance.
+
+(As for OpenAI, it hasn’t come close to breakeven, and its compute obligations are far steeper).
+
+
+
+Four Horsemen vs. the Long Tail of Demand
+
+One of the biggest points that gets missed is that the “compute” market is bifurcated and the vast majority isn’t reflected by any GPU rental index.
+
+The large majority of compute that’s being brought online is committed via long-term wholesale contracts from a handful of players.
+
+The Four Horsemen: OpenAI, Anthropic, Meta, and Google.
+
+OpenAI and Anthropic alone are behind ~50% of future cloud backlog. There’s some game-theory at play – if access to accelerators is a material advantage in the AI race, you don’t want anyone else to have it. So long as you can fund it, you can play bully-ball. The problem in a well-funded arms race, though, is that these four players are building for a winner-take-all market that, by definition, not all of them can win.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+The irony is that even with so much of the buildout being allocated to a handful of players, AI compute demand is broadening.
+
+It extends far beyond frontier labs and hyperscalers to native-AI startups, financial firms, major enterprises, open source models, advertisers, gamers, and content slop cannons. Today, most of this long tail of demand is fighting for leftovers. Spot GPU rates have been sticky due to this long tail of demand, combined with increasing cost of bringing compute online.
+
+
+
+
+
+How long that lasts largely depends on (1) how fast existing projects under construction can get online, (2) how long the Four Horsemen can maintain their arms-race and box out competitors, and (3) how fast the long-tail demand grows to absorb any excess.
+
+
+
+
+
+Reallocation, Really?
+
+The strongest bullish narrative that has emerged from the AI selloff is that of Recursive Self Improvement (RSI) and the now imminent age of exponential
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+AGI. It certainly seems consistent that all-out competition to open Pandora’s Box will keep the San Francisco spending machine alive longer than New York wallets wish. Even as capital markets get gun-shy, there are still ample resources (cash on balance sheet plus growing operating cash flow).
+
+Maybe that’s true today, but there is also evidence to the contrary. When all we hear about is “compute scarcity”, the idea that the leading players might be looking to offload capacity may sound insane, but we’ve already seen one major player flip.
+
+In May, xAI made an abrupt U-turn from compute buyer to seller. SpaceX/xAI didn’t build Colossus for the neocloud business – it was self-building compute for its own frontier aspirations and it still continues to roll out AI products in competition with the labs. So why did this company
+
+decide to flip its most valuable resource to a direct competitor? According to
+
+Elon, you can’t scale a negative gross margin business.
+
+Pick your narrative – Anthropic is reportedly telling folks it plans to drop SpaceX by middle of next year as cheaper compute comes online, while SpaceX contends it will re-lease its rare super clusters at an even higher rate next year. Recent reporting suggests that at least some of Anthropic’s H200 allocation has been declined for renewal and is being marketed at lower rates, while SpaceX is dropping prices on other GPU clusters, though the “colossal” question remains very open.
+
+Meanwhile, Meta and Google enjoy massive operating cashflows, but they are now spending beyond those limits with a murkier path on monetization.
+
+
+
+
+
+And, at least for Meta, the explicit backup plan is a SpaceX compute pivot.
+
+
+
+“If AI works overall, plenty of other people want all our compute […] So in the grand scheme of things, we were definitely building out this compute for inference ahead of knowing that the product was going to be ready.”
+
+- Mark Zuckerberg, Cheeky Pint podcast, October
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Which makes it all the more interesting to hear a change in tone on their most recent earnings call.
+
+“At the same time, we expect to improve compute cost-efficiency by more than tenfold over the next year, driven by better utilization of off-peak capacity, more efficient models, and inference optimization.”
+
+- Meta, 3Q26 earnings call
+
+
+
+
+
+The last time Meta talked about efficiency like this was on the cusp of massively slashing capex for the Metaverse (even recognizing that its AI investments have produced more fruit and future promise than the prior boondoggle).
+
+
+
+
+
+OpenAI is in a far more precarious position. It has never sniffed breakeven, even as it began aggressively pulling monetization levers. The company is burning cash at ~$40–50 billion a year and is struggling to raise equity. The
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+most obvious way to balance this market is less about massive defaults and more about the redistribution of resources.
+
+To be fair, the other players seem better positioned to fight through 12 rounds. Google has extraordinarily deep pockets and is facing existential risk to its cash cow, but its competitive strategy seems to be more around cutting the legs out of its competition rather than expanding the pie.
+
+Ironically, a key to Anthropic’s financial success has been its compute conservatism. It has cash on hand to handle its commitments for longer than its chief rival but also now faces quarterly wrath as a public company.
+
+
+
+The Lag
+
+It’s very possible to be tight on compute today but also past peak buildout expectations. Two years in the pace of AI might as well be an eternity. For the semiconductor and downstream industries, the most important factor isn’t current spending but new mega-project starts, which require both a demand signal and capital formation.
+
+Data from Cleanview shows rapid expansion of new datacenter construction for six quarters from 1Q 2025 – 2Q 2026, but 3Q saw a sharp reduction. There’s always variability in these time series, and the October total was near all-time highs.
+
+
+
+
+
+The semi stocks will follow order books, not revenue, and if new starts don’t keep pace, those orders will begin to fall even as capex on existing projects continues. Unless we see a return to growth on the pace of new construction, chasing the semiconductor trade seems more like a tactical trade on oversold rebounds.
+
+
+
+The most bullish compute builder left in the market is SpaceX (along with, maybe, the US government?), which is trying to bring a meaningful slug of uncontracted compute online as quickly as possible. If Musk is correct that he has Anthropic in a vice and can continue to see surge pricing on several more gigawatts, then it would be the best signal for a renewal of the semis
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+complex. If he’s wrong, SpaceX could be the swing supplier that begins to flood the market.
+
+Effective compute is set to surge in 2027/28 and beyond with committed and funded projects already under construction and nearing commercialization. The risks to semiconductors and infrastructure remain real, as an “airpocket” could form even if the ultimate capacity is absorbed by a wider set of participants over time.
+
+Ironically, this doesn’t preclude ongoing surge prices for live compute in the immediate future (and perhaps longer than many expect).
+
+
+
+Cyberpunk 2027
+
+The game came 50 years early… Welcome to Cyberpunk 2027.
+
+We’ve mostly focused on the beneficiaries of AI diffusion, and capability improvement has nearly always been a bull case. Is it possible that this paradigm flips?
+
+It’s clear that human written code is unsafe, and most of our software systems are outright insecure. The Y2K that was feared on 1/1/2000 has actually come true.
+
+
+
+
+
+Take this past week’s jobless claims as an example. Numbers were good, though it could be because cyberattacks made it impossible to claim unemployment insurance on many state and federal websites…it’s so bad that the macroeconomic data is now good!
+
+
+
+But as AI increasingly distorts what is real and what is fake, our reality feels more and more cyberpunk: everything is hackable, nothing is what it seems, and the seemingly exponential flood of vulnerabilities means that anything digital might be better off unplugged.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Yet, despite the desire to adopt the lifestyle of Uncle Ted, we must continue onwards.
+
+First, in the “positive” boat, this is effectively the biggest goldrush of our lives for cybersecurity firms. Yes, Palo Alto and CrowdStrike’s model might be at risk of disruption from those pesky token selling labs, but man, business is good. We are, however, concerned about the duration of the good.
+
+
+
+
+
+The overshoot risks are very real in cybersecurity stocks as one major bottleneck, once relieved, could cause a drastic overshoot in demand. AI attack risks are not something that can be solved by another copy of Norton Antivirus– it requires Incident Response teams and a hardware upgrade cycle so large and fast it could compress margins enough to induce a recession on its own.
+
+
+
+However, the die-off could happen rapidly as white-hat AI systems crawl over legacy code, open ports, and “solve cyber” for 80-90% of use cases. What happens to price if there’s no more demand?
+
+Instead, we’ll favor our Post-Quantum Cryptography basket that we wrote
+
+about recently, which forces multiple years of upgrades into a single year. It sure sounds like a boom time for this select part of the economy.
+
+Now, the negative. There is no way that this level of digital disruption doesn’t impact the economy in a “bad” way.
+
+The jobs data above is one example, but let’s say that 20% of the world’s economy is the digital economy, and sophisticated cyberattacks are moving from one day of downtime to five days of downtime. That itself is a 1% “headwind” on services.
+
+And while this is just a simple math equation, it's not hypothetical. The Jaguar Land Rover hack in 2025 took 0.17% off of the UK’s aggregate economic output in September that year. Broader global downtime,
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+according to Oxford Economics and Splunk, costs the Global 2000 roughly $600 billion a year. Now imagine we apply that downtime statistic to the parabolic chart above, and it’s not unrealistic to imagine a world in which AI models (especially open ones) impose a significant tax on GDP – call it 50-100bps of headwinds – as Cyberpunk 2027 blows out of control.
+
+This is a net productivity tax. Everyone is going to pay it because to not pay the tax is outright a productivity headwind, and it’s hard to say this is a good thing.
+
+
+
+Put it Together
+
+It’s going to get weird no matter what. For three years, the scarce input was compute, so the market rewarded those who built it. If effective compute gets cheaper (i.e. the cost per task performance) and reaches the long tail, its scarcity wanes. The massive investments of a few players seem poised to accelerate and subsidize the broader market.
+
+Scarcity stops being access to intelligence and instead becomes the ability to implement it. The next leg of the trade belongs to the operators who can optimally harness compute, not whoever builds it.
+
+Cheaper tokens turn up the heat on every company at once. What differs from firm to firm is everything else – friction, size, and the cost of starting. And while every CEO is obligated to talk about AI, actual mileage may vary…
+
+On its October earnings call, the CFO of JPMorgan (JPM US) had to tap-dance around questions related to AI spend and when the benefits are going to materialize.
+
+“I think you’re right to point out that the benefits aren’t observable in our current quarterly earnings. And I think that’s probably not that surprising, because as important and dramatic and exciting as this theme is, it takes a long time to really do things that are visible at an institution of our size.”
+
+- Jeremy Barnum, CFO, JPMorgan Earnings, October 2026
+
+That same month C.H. Robinson (CHRW US) got to puff out their chests as their 2023 Lean AI transformation is showing up in their results.
+
+“We have expanded our gross margins and optimized our portfolio and we have significantly increased the productivity and operating leverage of our business. We have achieved all of the things we said we would do.”
+
+- David Bozeman, CEO, C.H. Robinson Worldwide, October 2026
+
+But it’s not just a question of when – there have to be enough gains from Diffusion to move the needle relative to other factors. Where are we seeing gains? And who is on the losing end?
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+1. Loading the Content Cannon
+
+One of the clearest answers for “how AI is being used today” is in content generation.
+
+People will adamantly say they don’t care for AI-generated content. Their revealed preferences suggest the opposite. In China, AI short-form dramas have exploded in popularity, making TikTok look like linear TV. At the same time, “vibecoded” video games have multiplied with agentic abilities, with even the CIO of the US Treasury catching flak (and garnering vigorous defenders) for his autonomous Claude agents rebuilding a Civilization-style PC game.
+
+Our subscribers know that this area was one of the first places we jumped at during the selloff by adding a AI Gaming and AdTech basket to the Citrindex.
+
+
+
+
+
+If anyone can make content, the value accrues to whoever supplies the toolkit and owns the audience. In the case of gaming, that is Unity (U US) and Roblox (RBLX US).
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+In January, Google unveiled Project Genie (powered by Genie 3), a direct threat to the game engine model, which sent Unity stock tumbling 24% in a single session.
+
+But there is a large chasm between prompting a game and operating one. Physics, rendering, animation, networking, and cross-compatibility are paramount to today’s gaming audience. In October, Google inked a deal with Unity to democratize game development, pairing Unity’s Spark project with Google’s Playground.
+
+But we’d argue that discovery is the more exciting part of Unity’s model. Unity’s Strategic Create revenues grew 11% in Q3, while its Strategic Grow segment gained 90%. Grow now accounts for nearly 70% of group revenues. Its AI-powered advertising platform, Vector, grew 126% YoY and 40% sequentially.
+
+Vector’s proximity to the Unity Engine is an enormous advantage compared to competing ad networks. Competing networks see only a download or a purchase. Unity’s telemetry shows what players actually do in the game. Notably, management chalked up Vector’s growth to better customer outcomes and higher ad spending, rather than an expansion in take rate.
+
+Roblox, in a similar vein, is eyeing more favorable comparisons in 2027 just as the productive capacity of its creator ecosystem is multiplied. While bookings were down 12% YoY in Q3, they still remain roughly 50% higher on a two-year basis.
+
+Build, Roblox’s new prompt-to-game creation tool, attracted more than 500,000 users and facilitated the publication of over 70,000 games during its limited alpha rollout across just four markets. Two games developed almost entirely with AI broke into the platform’s top 20 by concurrent players during Q3.
+
+Of course, the ability to create a game via natural language is not unique to Roblox. The ability to immediately distribute that game to a network of 138 million daily users is substantially more difficult to replicate. Over 70% of Roblox’s top 100 games by Robux spent ran Sponsored Ads in Q3.
+
+Roblox, like Unity, is a fitting example of AI Diffusion in practice. It can monetize both the gamers themselves as well as the developers vying to get people to play their games.
+
+
+
+AdTech
+
+Cheaper content is attracting new audiences and drawing displaced ad budgets.
+
+Traditional search advertising is under pressure from both chatbot-driven search and the proliferation of non-human web traffic. Paid search
+
+impressions fell 3% in Q3 across Skai’s advertiser base, after a 6% drop in
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Q2, while cost per click rose 7%. Of course, that ad demand still needs to be met. The marginal ad dollar is finding its way onto new surfaces.
+
+Compute can be rented, recommendation architectures are increasingly open-sourced, and creative is much more accessible. Proprietary inventory, signal, and measurability are the ingredients necessary to build a prediction engine. Every impression therefore creates another opportunity to gather data, improve the model, and increase the value of the next impression.
+
+Zeta Global Holdings (ZETA US) released the Athena Inference Model (AIM) in October 2026 in partnership with Fireworks AI, utilizing Nvidia Nemotron open models. The Zeta Data Cloud is their proprietary data layer that has coverage of about 90% of adults in the United States.
+
+“Athena’s AIM achieved a 95% accuracy, exceeding frontier models at a 40% lower cost per request and 6x faster response time […]”
+
+- David Steinberg, ZETA CEO, Q3 2026 Earnings Call
+
+Lost in the mega-IPOs of 2026 is Liftoff Mobile (LFTO US) – a two-sided mobile advertising business. In between the demand-side and supply-side is Cortex, its neural network-based prediction engine. Cortex is intended to calculate the estimated lifetime value of the user being acquired. Management disclosed that, in a prior study, incorporating non-gaming purchase data improved its prediction accuracy for gaming by approximately 30%.
+
+AppLovin (APP US) is the closest comp to Meta’s flywheel beyond the walled gardens. The MAX mediation platform endows APP with an enormous pool of mobile ad inventory, while its attribution capabilities give its customers visibility into the economics of their products. Axon, APP’s artificial intelligence recommendation and bidding system, is intended to improve those economics.
+
+A new generation of advertising models drove a nearly 50% jump in gaming revenue in Q3. While sales jumped 55% in Q3, the volume of installations grew a mere 2%. Despite the incremental investment that went into these models, compute expense actually declined as a share of sales. AppLovin generated an 84% adjusted EBITDA margin.
+
+The market for attention is fixed, and therefore largely zero-sum. The monetization of attention, however, doesn’t have to be.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRCONT Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+2. Cheaper Memory
+
+Over the past two years, the Memory Tax became one of the costliest penalties for AI buildout as well as nearly everything else that requires chips to run (which is most things these days). If these constraints are beginning to ease, who benefits?
+
+If NAND prices fall in the first half of 2027 and DRAM follows in the second, vendors could cut prices and still earn more per device. The benefit depends on how quickly they sell through higher-cost inventory.
+
+512Gb TLC NAND wafer spot prices declined by close to 46% between
+
+October 19 and December 7. By mid-December, the average spot price for 32GB DDR5-4800/5600 RDIMMs was down close to 40% from its
+
+October peak. Server DRAM contract prices continued to increase slightly through early December.
+
+We are lumping three beneficiaries into a single basket: Edge AI, Server Memory, and Hardware Margins.
+
+Edge AI
+
+Cheaper memory and less time spent writing code lower the number of units a manufacturer must sell to recover its costs. More small production runs could lift orders for processors and boards.
+
+Suppose an industrial products company could sell only a few hundred units of a special-purpose vision system to detect one type of defect. A reduction in development time of just a few weeks could well determine whether the product was worth developing.
+
+
+
+
+
+Nordic Semiconductor (NOD NO)’s AI Project Starter allows the user to describe the target system in ordinary English. It then assembles the ‘skeleton’ of the project from existing code and templates.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Digi International (DGII US) appears to have absorbed part of the recent
+
+increase in component costs, so lower memory prices could improve margins on existing business as well as make new projects viable.
+
+Server Memory
+
+Server buyers can spend less on DRAM and still fill every memory channel. Suppliers of interface chips and circuit boards earn revenue on each module shipped.
+
+Rambus (RMBS US) has indicated that some customers are purchasing
+
+lower-capacity modules, while keeping the same number of modules per server. Purchasing 12 x 32GB modules instead of 12 x 64GB modules would reduce memory capacity per processor by 50%, from 768GB to 384GB. However, the number of PCBs and register clock drivers would be unchanged.
+
+
+
+
+
+Lower prices could also put more servers within budget. Each additional server would require a further set of modules.
+
+
+
+Some end-users may simply specify higher-capacity modules for the same number of slots when ordering new servers. This would increase overall consumption of DRAM, with no incremental requirement for clock drivers or associated PCBs. So the best rationale for increased module volumes is an increase in server purchases.
+
+Hardware Margins
+
+Memory and storage represented close to 40% of the total bill of materials for an average HP (HPQ US) PC at the end of FY 2026, versus around one-sixth at the beginning. If HP were able to improve its PC operating
+
+margin by 0.5 percentage points on FY 2026 PC revenues, this would increase annual operating income by around $220 million.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Zebra (ZBRA US)’s CFO commented that historically the company had been
+
+successful in maintaining most price increases following various input cost increases.
+
+Memory costs were $56 million higher for Sonos (SONO US) in FY 2026. Assume a 50% reversal of the 2026 increase in memory costs, with 50% of the saving retained by the producer. Hence, a benefit of $14 million would be
+
+nearly 8% of FY 2026 adjusted EBITDA.
+
+
+
+
+
+If purchases by hyperscalers remain strong, however, most DRAM contract
+
+
+
+prices could remain at or above current levels through the end of 2027.
+
+You can find our Cheaper Memory basket on the Citrindex portal here or on the Bloomberg terminal at MSCRHWMR Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+3. Fading Scarcity Premiums
+
+Delays in connecting data centers to the grid could push equipment orders into 2028, even as spending on construction and power rises.
+
+Most US projects due for completion in 2027 are already under construction. So there is very little headroom if any significant amount of capacity cannot be connected in time. Following a state audit of proposed grid connections,
+
+Rowan paused work on a 400 MW facility in December. Extra work to meet Microsoft (MSFT US)’s reliability requirements at another site in West Texas
+
+has pushed expected power delivery from 2027 to 2028.
+
+Should there be significant electricity shortfalls, some GPU deliveries could
+
+slip well into 2028. There would then likely be a reduction in follow-on orders for high-bandwidth memory (HBM) in 2027. It seems probable, however, that memory manufacturers would continue to have sufficient firm customer orders to fully utilize current plant capacity over 2027. So the first area where they might cut back would be purchases of additional bonding equipment.
+
+If current plants could produce 90% of the expected requirement, then a 5% reduction in that requirement would halve the deficit. So it is possible to have continued growth in HBM shipments but a substantial fall in the requirement for more bonders.
+
+
+
+
+
+Delays in GPU installations could also result in deferred requirements for transceivers. Transceiver manufacturers would be able to run down stocks of lasers and qualify additional sources. Qualification of an additional source could enable customers to obtain significant discounts.
+
+
+
+Vertiv scheduled its 800 V DC cabinets for release in 2H 2026, ahead of the
+
+racks that use them in 2H 2027. So a two-quarter deferral of rack installations would likely mean that much of the requirement for these cabinets would fall into 2028.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+At the closing prices on December 15, both LandMark and Hanmi would command P/E ratios in excess of 40 even if their profits doubled.
+
+
+
+
+
+You can find our Fading Scarcity Premiums basket on the Citrindex portal
+
+here.
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+4. Identity Verification
+
+In our new cyberpunk future, the ability to identify real humans is only becoming more critical, and CAPTCHAs aren’t going to cut it.
+
+Losses reported by consumers to the FTC rose 25% last year to a record $16
+
+billion. Legitimate agent volume rises too under diffusion, and even legitimate agent actions need authorization checks. But if agents already have access to our bank account, how does the bank determine whether the human actually authorized a $10,000 wire transfer?
+
+To be clear, this isn’t too novel an idea and, as the backtest shows, these stocks have already rallied on this trend. Yet, we think that the impetus has gone from theoretical to urgent in the past several months and fundamental inflections likely haven’t shown up in the numbers yet.
+
+OneSpan (OSPN US) provides authentication and transaction-signing software to banks. If the agent preps the payment, the bank can put the actual terms in front of the customer and provide evidence of precisely what they approved. In its Digital Agreements segment, 97% of its business is tied
+
+to e-signature transactions, per its Q1 2026 earnings call (30 April 2026).
+
+Mitek Systems (MITK US) sits on the bank’s side of the screen. MITK’s Fraud and Identity SaaS sales grew 24% to nearly $90 million in fiscal 2026, against
+
+group sales of roughly $201 million, per its FY2026 10-K. Its Check Fraud Defender product allows participating institutions to draw on a pool of check images and fraud signals from a consortium of banks. The more banks that join the consortium, the stronger MITK’s data is.
+
+Clear Secure (YOU US), known for the CLEAR+ biometric identity, is
+
+extending its digital identity into a B2B model. CLEAR1 is integrated into almost 10% of US healthcare systems today.
+
+Waystar (WAY US) embodies the “verifying an action” process necessary in the agentic era. Its cloud software helps inform hospitals whether a patient’s coverage is still active or if an insurer has authorized a procedure. An agent can fill out a request, though the answer has to come from the payer. In
+
+November, Waystar announced an integration with Google’s Gemini for healthcare, allowing providers to initiate eligibility checks within Gemini.
+
+Atlantic Health System, for instance, was able to cut authorization
+
+submission time in half by using Waystar. Waystar earns fees on transaction and payment volumes above contractual minimums. In Q3, volume-based revenue grew 8% to $142.9 million, comprising roughly 44% of total revenue,
+
+per its Q3 2026 earnings call on November 2.
+
+The risks to this basket would be that verification becomes more ubiquitous and gets bundled into platforms that institutions are already paying for, or that the price per check falls disproportionately as volumes rise.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+We’ll look for more protected customers at OneSpan, more paid verifications at Mitek and CLEAR, and more requests reaching Waystar through interfaces its customers already use.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRIDEN Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+5. Quiet Data Centers (STFU Trade)
+
+If community pushback is one of the biggest factors restraining new datacenter investment, builders must increasingly provide concessions to grease the skids. Residents who live close to them say it sounds like a jet that never lands. SpaceX has apparently already spent more than $20 million trying to quiet its Southaven power plant.
+
+Noise mitigation is potentially an interesting capex demand rebound play that could also grow on the existing installed base.
+
+Smith-Midland Corp (SMID US) is a concrete manufacturer with ~16% of revenue coming from sound walls. It’s already supplied acoustic barriers for data center power infrastructure in Ashburn, and licenses its “SoftSound” tech at a 4-6% royalty rate.
+
+CECO Environmental (CECO US) manufactures both acoustic barriers and turbine silencers for behind-the-meter power.
+
+SPX Technologies (SPXC US) has a cooling subsidiary whose Marley brand sells ultra-quiet cooling fans.
+
+The beauty of this trade is that it doesn’t actually require another upward revision to AI capex. It just requires the infrastructure already built to be sufficiently annoying.
+
+You can find our Quiet Data Centers basket on the Citrindex portal here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+6. Sovereign AI (or, the World’s Least
+
+
+
+Popular Bailout?)
+
+AI has advanced so quickly that it has kicked off a new arms race at the sovereign level, currently driven between America and China. In other words, the entire AI supply chain is now de facto dual-use technology. The markets are still coming to terms with the fact that chips (yes, all of them) are a national security concern on both sides. What that also means is that there is an embedded put option, a buyer of last resort, in the form of fiscal backstops that will be framed as defense spending.
+
+FORTRESS America is a new initiative from the Trump administration focusing on hardening US military capacity inside of CONUS. Part of the action is surrounding "Energy Independence," but it's not too far of a leap to conclude that compute will be a priority. A data center in every barracks,
+
+starting with a proposal for DCs at nine military installations – the deadline for proposals is January 18, 2027.
+
+This does not remove the possibility of a trainwreck in the semiconductor capital cycle. Instead, these catalysts reveal both a willing buyer and financier in Uncle Sam, who is more than happy to keep running the same playbook: price floors, offtake agreements, and a boatload of warrants.
+
+A major open question into the new year is who is going to get left hanging out to dry? What deals are the most vulnerable if commitments pull back, and which ones are going to hold out?
+
+Perhaps the answer is a function of the host government’s demand for sovereign AI capacity and control of its supply chain.
+
+As an example, Macquarie Technology Group (MAQ AU) recently won a contract with Anthropic (ANT US) to build out another data center, coupled with a secured debt facility. The company already has contracts with a significant portion of the Australian government, and earlier in the year received an A$200mm hybrid note from the National Reconstruction Fund, a government slush fund that’s spending in order to “support the expansion of sovereign cloud services.”
+
+Inside of CONUS, one play is being overlooked is Fermi (FRMI US). Many data centers have focused on location as a function of cheap energy, and Fermi’s Matador project is more about who they are neighbors with.
+
+It borders the Department of Energy’s Pantex Plant, where the nation’s nuclear stockpile is assembled, which is about as close to Sovereign as you can get. The company has commitments from an undisclosed hyperscaler, and given this campus will have a likely customer in the US government, it’s reasonable to expect they will receive a definitive lease in the near future.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Europe, while hilariously behind, is making moves to secure sovereign compute using very European methods. This includes an April award to a three-company consortium (including state-run Post Telecom) to provide sovereign cloud services to 40 EU institutions. The other two companies part of the deal are OVH Groupe S.A. (OVH FP) and Proximus SA (PROX BB).
+
+You can view the Sovereign AI Basket here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+7. Forgotten Marketplaces
+
+In 2026, we rode the see-saw from a “SaaSpocalypse” crushing software stocks into a “prove it” rally since mid-summer. Ironically, maybe those apocalyptic projections might just be starting to show up?
+
+
+
+
+
+We’ve tweeted about how technology disruption arrives in the stock market – not in a straight line, but in fits and starts with brutal rallies and rebounds.
+
+
+
+
+
+That’s both a warning and an opportunity: if you’re going to trade AI disruption mispricing, be prepared for swings.
+
+
+
+In looking out to 2027, we asked ourselves if there were any sectors whose valuation had still been punished by a misguided de-rating on AI fears. We think marketplaces have yet to re-rate and should still do so as they retain control of supply and the network effect. Even agents like to save time.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Property platforms fit the bill. Scout24 (G24 GR) runs ImmoScout24 which is the largest property platform in Germany with roughly 20 million monthly users. Agents pay a monthly membership fee and homeseekers pay for premium subscriptions when searching. Hemnet (HEM SS) similarly operates the largest property platform in Sweden and is compensated mainly via home sellers per listing.
+
+
+
+REA Group (REA AU) is Australia’s dominant property portal. The Commonwealth states do love their housing markets — and Australia’s
+
+is now in its largest downturn since the mid-1980s, with values down 8.5% from their April peak, which is precisely when a dominant portal’s control of supply matters most.
+
+Then there are auto marketplaces like Autotrader (AUTO LN), CarGurus
+
+(CARG US) and Car Group (CAR AU). About 13,900 auto dealers list ~450,000 cars live on Autotrader’s platform. The bull case for AUTO is a used car market slowly normalizing after COVID, a dealership base that stops shrinking, and continued price increases and product upsell enabled by AI.
+
+As options, information, and scams proliferate, we think that added value just naturally accrues to embedded and established exchanges. The thesis rests upon both a re-rating and a recognition of the increased value of legitimacy.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRMKPL Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Cyclical Turns
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+8. Death of the Trading Card
+
+
+
+In our Macro overview we talked about déjà vu. But how to trade it?
+
+
+
+
+
+In 25 Trades for 2025 we looked back at which COVID bubble player could be
+
+set for a rebound, which we called Crouching Tigers Hidden Dragons – this was a solid basket which picked up on some massive comebacks like AppLovin (APP US), Sea Limited (SE US), and Carvana (CVNA US).
+
+Have we come full circle enough to try the déjà vu to the downside?
+
+We’ve screened this quantitatively in a number of ways – price gains/losses, multiple expansions etc. Plenty of today’s highest valuation fliers like NET, PANW, DDOG, SNOW all saw crushing multiple compression which might repeat.
+
+There is also the return of the poster-children – the Teslas (TSLA US), Carvanas and Modernas (MRNA US) of the market. These are likely negative sentiment losers no matter what but there are fundamentally positive stories in each that leave us less enthused about the prospects.
+
+A more unique way though may be flying under the radar: The Death of the Collectible Card lottery.
+
+At some point over the past two years, adults started lining up outside Target to buy Pokémon cards. Not necessarily because they liked Pokémon, but because there was quite a bit of money to be made doing so.
+
+Perhaps we should have known what kind of year 2026 was going to be when Logan Paul sold his Pokémon card for $16.49 million in February.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+source: hypebeast.com
+
+
+
+Between Pokémon’s 30th anniversary, the FIFA World Cup, and the rise of Whatnot (where people spend hours watching other people open packs of cards), it was a particularly good year to be in the business of selling illustrated cardstock.
+
+What caught our attention, however, was how frequently trading cards came up on retail earnings calls.
+
+Target (TGT US) took square footage away from TVs and bicycles and gave it to cards and collectibles. By Q3, trading cards accounted for roughly 40% of YTD growth in Fun 101.
+
+Dick’s (DKS US) is effectively building card shops within its stores through its Collectors Clubhouse concept. Cards contributed positively to Q3 comps, and management is investing further in the category. Interesting timing, given the year we just had.
+
+eBay (EBAY US) is already contemplating tougher comps in 2027. TCGplayer surpassed $1 billion in trailing twelve-month GMV in Q3. What happens to GMV when both the price of cards and the frequency with which they change hands decline?
+
+GameStop (GME US) collectibles accounted for 50.5% of Q3 revenue, up from 31.2% last year. Backing out the $386.5 million in incremental YTD collectible sales (primarily driven by trading cards), GameStop’s revenue would be down roughly 21% instead of 6%. Perhaps GameStop should be perceived as a card shop that also sells video games.
+
+Hasbro (HAS US) has multiple collectibles in its portfolio, but the biggest winner is Magic: The Gathering. In the first nine months of 2026, its “Wizards of the Coast” group generated 53% of total revenue and 84% of adjusted operating profit. In FY2025, M:TG accounted for more than 100% of Hasbro’s revenue growth.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Artificial Scarcity
+
+As of March 2026, more than 85 billion Pokémon cards had been produced globally, compared to 34.1 billion in 2021. Consider two people buying the same box of Pokémon cards. One wants to complete their collection. The other knows the box retails for $50 and resells for $100. Both show up in Target’s sales and credit card data. (And the second consumer was probably buying more boxes).
+
+Clearly a number of retailers benefited disproportionately this year from a speculative collectibles cycle. This sets up a particularly difficult time in 2027. Even flat trading card sales would deprive these companies of a meaningful source of incremental growth.
+
+This is not the first time we have had a Collectible Card Game cycle. In
+
+January 2001, the New York Times printed an article about the woes of Pokémon bagholders, after prices of the top tier Charizard dropped from $375 to $100. The month prior, Hasbro pre-announced an earnings miss, cut its dividend, and took a $75 million inventory charge on cards that weren’t selling.
+
+The Trading Cards basket can be found here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+9. Where’s the Beef?
+
+Ground beef is in a generational bull market. Pun intended, yes.
+
+A pound of ground beef will run you about $7/lb today, up from about $4 six years ago. Tyson Foods, the largest US packer, has lost money on beef for three years running.
+
+
+
+
+
+Admittedly, we’ve been monitoring this development since the spring, but struggled to find conviction around a good investment thesis. Our initial view was that rising beef inputs would hit steakhouses and burger chains the hardest, but that felt too much like a bet against the American eater… risk management, you know?
+
+
+
+It also would’ve been a poor trade. Texas Roadhouse (TXRH US) is up 10% this year, while Bloomin’ Brands (BLMN US) is up more than 70% on an Outback turnaround. Expensive beef did nothing for the packers either: An equal-weighted basket of the three listed packers: JBS (JBS US), Tyson Foods (TSN US), and National Beef (owned by MBRF Global Foods, MBRF3 BZ) is only up ~3% on a year-to-date basis.
+
+You could’ve been dead-on about the direction of beef prices and still underperformed T-bills.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Packers buy the whole cow, from which they sell steaks, roasts, trims, and hides. The difference between the cost of the cow and the sum of the output is the gross spread per head. Take out labor, processing, and freight costs and you arrive at the packer margin.
+
+And over the last three years, the cost of the cow rose faster than the value of the collective output. A multi-year drought in the Southern and Central Plains forced ranchers to cull cows at the expense of heifer retention.
+
+Intuitively, every culled head is one less mouth to feed. Retaining a heifer to breed means incurring carrying costs until she produces a calf. The 3 Fs of farming – feed, fertilizer, and fuel (and a fourth F: financing!) – all make those carrying costs much higher.
+
+The US entered 2026 with just 27.6 million beef cows, the smallest herd since 1961. Too many plants chased too few cattle.
+
+
+
+
+
+So what piques our interest in the trade now?
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+The squeeze is easing. Beef is staying expensive at the consumer level, while cattle get cheaper. Retail ground beef was $6.75 in January and $6.76 in November.
+
+Cash fed cattle averaged about $211/cwt last week, down ~20% from mid-May. Wholesale beef, by contrast, is only down about 7%. The delta accrues to the packer: gross spread has roughly tripled since July, averaging about $487/head on a 13-week average.
+
+
+
+
+
+Three trends reinforce this development. First, Mexican cattle have returned to the market after the New World screwworm closed the border. Four ports have reopened since August, with a fifth scheduled to open in January.
+
+
+
+Second, processing capacity is much narrower. Tyson closed its Lexington, Nebraska plant in January, its Joslin, Illinois plant in August, and put its Pasco, Washington plant up for sale. Fewer plants means fewer bids for each steer, fuller shifts, and thus – improved utilization.
+
+Finally, cattle supply is slowly improving. Cattle ranchers have set aside 4.71 million heifers for replacement this year, the first increase since 2017. The USDA estimates that herds begin to expand two to three years out after rising heifer retention. So while that new supply is a 2028 story, markets are forward looking! Even better, we see the slack already inflecting positively in company results.
+
+JBS’s North American Beef segment swung from a -2.9% margin in July, to breakeven in August, then +3.9% in September, generating $21 million in adjusted EBITDA across the quarter. Tyson, too, has guided to a $500 million improvement in segment operating income for fiscal 2027, though is still unprofitable at the midpoint of their guidance.
+
+We’ve seen this story before. The last time the herd bottomed, Tyson’s beef segment swung from a $66 million loss in fiscal 2015 to a $347 million profit a year later, climbing to more than $1 billion by fiscal 2018. Fiscal 2026 is starting to rhyme with fiscal 2015.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Then there is the demand side. Again, we’re not masochistic enough to bet against the American eater. The average American ate about 59lbs of beef in 2025, flat versus 2022, while prices rose ~20%. For you econ-heads out there, that’s what we’d call inelastic demand. The USDA anticipates beef consumption will slip slightly in 2027 not because there is less appetite for beef, but because there is simply less beef to eat.
+
+
+
+
+
+Restaurants are planning accordingly. Texas Roadhouse expects 4% commodity inflation in 2027, half of it from beef. Cracker Barrel shared this sentiment, eyeing commodity inflation of 3%, led by beef, produce, and seafood. Meanwhile, McDonald's is expecting mid-single-digit food and paper inflation next year.
+
+
+
+Now, of course, the market concentration of meatpackers has drawn ire from US regulators, who are eager to find a scapegoat for record-high grocery prices. The DoJ has since opened civil and criminal antitrust investigations into the four largest packers. Other exogenous factors – such as a resurgence of the screwworm, or unfavorable weather conditions – could also hinder cattle supply. And of course, these are diversified businesses –
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+beef’s strength in 2027 could be offset by weakness in pork or poultry segments.
+
+All in all, however, the convergence of durable beef consumption, softening cattle prices, and steady end-market inflation points to a widening of the packer margin. If this holds, 2027 beef profits could deliver a meaningful upside surprise.
+
+We like a basket of equal-weight Meat Packers here. You can find the
+
+basket on the Citrindex portal here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+10. Sun Belt Multifamily
+
+“You may all go to Hell, and I will go to Texas.”
+
+– Davy Crockett
+
+For a few years after COVID, half the country followed Crockett’s lead. Lower cost-of-living, warmer weather, and a fresh wave of tech and finance jobs lured people away from coastal markets toward the Sun Belt.
+
+Alongside this migration boom was a rebrand of the Sun Belt’s hottest metros: Austin was the new San Francisco. Miami the next New York. Dallas became “Y’all Street”.
+
+But like all hype cycles, the narrative outgrew the substance. The migration was there, though the durability of higher rents was ethereal. Rents surged through 2021, hit a local peak in 2022, thus commanding the attention of developers nationwide.
+
+However, unlike the coasts, the Sun Belt is not subject to geographical boundaries. It has room to build and permits to match. Between 2020 and mid-2025, Austin’s apartment inventory grew 34.5% while Charlotte’s grew 31.6%. Miami is the exception to the rule: wedged in between the Atlantic and the Everglades, it simply doesn’t have the room to overbuild. Notably, Miami rents rose 2.2% this year, compared to declines of 1.7% and 0.7% in Austin and Charlotte, respectively.
+
+
+
+
+
+2022 was an inopportune time to be delivering apartments. Projects financed during the boom hit the market as soon as the migration slowed. Florida’s net domestic inflow fell from 310,892 people in 2022 to just 22,517 in 2025. Texas followed suit – net in-migration shrank to 67,299 in 2025, down from 218,840 people in 2022.
+
+
+
+To be clear, rents fell so precipitously because landlords never conceded on occupancy. New supply competed for every vacant unit, so rather than try to
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+find a new tenant to replace you, landlords simply cut prices for empty apartments while raising yours.
+
+MAA (MAA US) occupancy never dropped below 95%. Camden’s occupancy (CPT US) dipped to a low of 94.9% in Q4 2023 and has remained above that since. NexPoint Residential (NXRT US) has been the most challenged, though their occupancy is still close to 93% as of Q3 2026.
+
+The opportunity cost shows up in leasing. In Q3 2026, Camden’s renewing tenants paid 3.6% more on average, while new tenants paid 2% less than the lease that lapsed. Keeping a tenant in place meant a 5.6% swing in unit economics.
+
+
+
+
+
+The buildings are virtually full, so it’s really just the pricing that needs to bottom. And we believe the bottom has already been put in. Camden’s discount on new leases shrank to -2% in Q3, down from -5.5% in Q1 2026.
+
+
+
+So what makes us bullish on Sun Belt multifamily now?
+
+It’s the same thing that crushed it after 2022: supply.
+
+Let’s start with Austin – the boogeyman of the Sun Belt’s oversupply. As of Q3 2026, units under construction are down 32% YoY and nearly 13% sequentially. Vacancy dwindled to just 9%, down from 10% the year prior. Camden’s new Austin leases priced just 2.5% below prior leases, a substantial improvement from the 13% discount seen in Q4 2024. According to Cushman & Wakefield, demand has exceeded supply in Austin for every quarter of 2026.
+
+And it’s not just Austin, Camden stated that apartment completions across the entire Sun Belt market have fallen to a seven-year low.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+It’s unlikely that we see new supply coming back anytime soon. By mid-2023, an investor could earn more than 5% risk-free on a three-month T-bill without having to go through the painstaking process of underwriting a new build. To boot, buying an apartment became cheaper than building one.
+
+We estimate that Camden’s stock values its apartments at ~$240,000 per unit. It bought eight existing communities this year for an average of $320,000 an apartment, and is spending just under $400,000 per unit on properties under construction. MAA shows a similar dispersion: it is building new units at $340,000 per, but trades at roughly $190,000 a unit.
+
+Nobody is itching to pick up the shovel…
+
+
+
+
+
+We recognize that landlords have been calling for this turn since 2025, and it has yet to arrive. MAA’s new leases were still pricing ~8% below the prior lease in Q4 2025, and on its Q3 2026 earnings call, the company said new-lease pricing improvements were running a quarter behind plan. In
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+October, however – a seasonally weaker month – MAA saw the first YoY improvement in new-lease pricing for 2026.
+
+The market stopped caring right around the same time the fundamentals started improving. Camden and MAA both trade below where they did in 2020, despite Sun Belt rents sitting comfortably above pre-pandemic levels.
+
+
+
+
+
+On the demand side, migration has normalized. North Carolina led the country with 84,000 domestic movers in 2025, followed by Texas at 67,000. Florida has cooled the most, yet still added more than 22,000 people last year.
+
+
+
+The Sun Belt doesn’t need to recapture 2021-22 migration patterns; it simply needs to remain steady.
+
+And there is reason to believe the steadiness will hold. JPMorgan now employs more people in Texas than they do in New York. Goldman and Morgan Stanley’s Dallas headcounts are expected to grow by 25% and 44%, respectively. Finally, Apollo picked Austin for its second headquarters, where it expects most of its future growth to take place.
+
+We recognize that this is just one industry, though the bar for this trade is quite low. Ordinary household growth can do a lot of the legwork when there are fewer apartments to fill.
+
+Naturally, there is an implicit rates view in this trade. We’ve argued that
+
+long-term rates are closer to a peak than a trough, and lower yields would help ease financing pressures and support property values.
+
+Though we shouldn’t need lower rates for the trade to work. Higher rates are a bit of a double-edged sword for multifamily REITs: the same borrowing costs that weigh on these stocks also restrict new supply and drive up costs for aspiring homebuyers.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Lennar’s results from the other day help illustrate this point. The builder guided deliveries down 10% for fiscal 2027 while bemoaning the persisting housing shortage. In the words of LEN CEO Stuart Miller, “there is no lack of interest, there’s a lack of affordability.” The costlier it gets to buy, the longer would-be homebuyers keep renting.
+
+New supply is drying up, the buildings are full, and by our estimate, the REITs trade at a ~40% discount to the replacement cost of their assets. We like MAA and CPT as the cleanest expressions, with a stub position in NXRT as a levered, torquier expression of the same theme.
+
+You can find our Sun Belt Multifamily basket on the Citrindex portal here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+11. Buying in Aggregate
+
+Building aggregates are some of yesteryear’s best compounders. It’s a business as old as written history, with concrete dating back to Rome, and has some of the best localized monopolies around.
+
+If you have an aggregate mine, you are going to be a business in demand within a 50-mile radius. It simply doesn’t make sense to ship a pile of rocks much further. These mines are the definition of local monopolies, and they are levered to aggregate building. Their big cost centers are pretty much equipment, capex of the mine, human labor, and of course, diesel.
+
+If you haven’t been paying attention to oil prices, diesel has been a squeeze. These are good businesses, but it’s been a bad time to be paying for diesel. We think this is the peak of diesel price squeezes, and now it's time for them to pass prices on to their customers.
+
+
+
+
+
+In the history of this business, it's almost never possible to pass prices on fast enough. Once they drop, prices still tend to go higher. This is peak cost inflation and there will be a broad EPS recovery in these beaten-up companies starting right about now.
+
+
+
+What’s better is that these guys are pretty much the ultimate losers in stocks right now. Each and every company is at the bottom percentiles of momentum in the index, and that to us sounds like a broken, beaten down stock. We think there is clearly a fundamental reason to undo its worst 12-month relative performance since 1995.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+What’s more is there is a clear timeline as to when the headwind becomes a tailwind – Q2 2027. Usually you should front-run that turn, and that means in Q1 2027, the trade is on.
+
+If we get a bit of a re-rate, and if the past seven episodes of diesel price spikes hold, we think the group could easily do 10-15% ahead of the index except in a drastic recession. The year 2000 remains the best analogy for today's market. The group actually performed quite well during that recession, and since diesel prices are falling and demand for aggregates remains steady, we continue to favor the sector.
+
+
+
+
+
+We think a basket of the aggregate names will do well. We are broadly positive about the space, and there are idiosyncratic stories (AMRZ really has had too many CFOs) to account for. This is not an alpha idea, but a broad list, so we are assembling a simple basket of the five largest names.
+
+
+
+Vulcan Materials (VMC US) is the largest US aggregates producer, and 58% of Q3 cost per ton increase was fuel, so $1 of cheaper fuel saves $57 million per turn.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Martin Marietta (MLM US) is the number two aggregates producer, now close to pure stone. Fuel was 49% of organic cost increase, and margins expanded 660 bps in 2023, helped by diesel falling 79 cents.
+
+CRH (CRH US) is the largest North American building materials company with a big paving business. Diesel and asphalt both fall with oil, but road contract escalators claw some of that price back.
+
+Amrize (AMRZ US) is Holcim’s North American spin-off and the largest cement producer in North America. Diesel is in quarrying and trucking, and has the highest negative diesel beta in the basket. It’s a relatively new public listing.
+
+Eagle Materials (EXP US) is a cement and wallboard expression, which correlates with freight, and is mostly tied to housing. It's pretty volatile and has embedded housing beta.
+
+You can find our Aggs & Building Materials basket on the Citrindex portal
+
+here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Healthcare & Life Science
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+12. Gene Editing
+
+“Perhaps our role on this planet is not to worship God — but to create Him”
+
+- Arthur C. Clarke
+
+We’ve heard about this one for a while, but could 2027 be the inflection?
+
+Gene editing is the process of adding, deleting, altering or replacing DNA. Human gene editing therapies are for the most part built on a technology called CRISPR/Cas9, which got the Nobel Prize in chemistry back in 2020. The general pitch for these therapies is that rather than taking daily or weekly meds, we could target a disease by editing the human genome once and be cured for life.
+
+
+
+
+
+“CRISPR proteins act like scissors, cutting DNA. When DNA is cut, the cell repairs it. Scientists can give cells healthy pieces of DNA to use for repair
+
+
+
+templates, editing DNA so it has a healthy sequence.” Source:
+
+https://innovativegenomics.org/crispr-made-simple/crispr-health/
+
+Today, gene editing is only approved for humans ex vivo, which means that you need to extract cells from the patient, go back and develop the cure in a lab, and then transfuse them back into the patient. This therapy is commercially unviable at scale, as it requires many weeks of hospitalization and lab work. Then, developing the molecules themselves costs many hundreds of thousands of dollars. Casgevy, which is the only approved and commercialized CRISPR therapy developed by CRISPR Therapeutics (CRSP US) and Vertex Pharmaceuticals (VRTX US), is priced above 2 million bucks. Not for your average joe.
+
+The first in vivo gene editing therapy is set to be reviewed by the FDA in March 2027, following a successful phase 3 result. The therapy up for review is called Lonvo-z and is developed by Intellia Therapeutics (NTLA US). In vivo means that the gene editing happens in the patient’s body, typically once through an IV injection, rather than in the lab. In vivo would remove much of the costs associated with the lengthy and difficult ex vivo process, and be a massive step towards making these therapies available to the broader public. We’re not saying to bet the house on Lonvo-z being FDA-approved, but if it were approved it would blow open the door for many in vivo therapies currently in development.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Source: Illustration by Shutterstock (Stock ID: 2195267641).
+
+
+
+In October, the FDA issued draft guidance that would let a single Biologics License Application (BLA) cover one individualized gene editing product and its patient-specific variants, provided the variants target the same gene, use the same editing mechanism, and achieve the same outcome.
+
+As a non-biotech investor, the way we’d analogize this is to think about crash-test dummies. Before, they were crash testing a car but they had to redo the test for each color SKU of the car. Now, they don’t have to do that. The BLA proposal would work sort of like a platform, where companies can get one approval that covers many colors. The guidance is written for individualized treatments, but the platform logic — one approval covering many variants of a single tool — is the same one Prime Medicine’s (PRME US) prime editing and Beam Therapeutics’ (BEAM US) base editing are built around.
+
+Another 2027 development is the move into blood fats, a market with tens of millions of patients rather than thousands. Eli Lilly (LLY US) is already in Phase 2 with VERVE-102, an in vivo base-editing therapy that turns off PCSK9 to lower cholesterol. CRISPR Therapeutics is running additional cohorts of CTX310. Editas Medicine (EDIT US) reports first human safety data in Q1 2027. Moving the field from rare diseases into these markets would significantly expand the TAM, to borrow some VC jargon for a second.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Several of these companies did not participate in the recent biotech rally, which could be worrying…but we lean on the optimistic side as it sets up relative asymmetry. Obviously, these are unprofitable companies that currently rely on diluting shareholders to survive, but the amount of short interest and the stacked pipeline of 2027 catalysts looks like a reasonable short squeeze setup. We also recognize the early signs of a “cult” movement surrounding stocks like PRME and BEAM, which is rather bullish if nothing else for the fact that strong market narratives can take on a life of their own. Cult assets like TSLA and Bitcoin are known for how investors never sell their stock, they only “hodl” and buy more (and convince their family and friends to buy). Again, bullish.
+
+
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRGENE Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+13. Dental
+
+For all the money consumers are spending trying to extend their lifespan, there is a relatively obvious component of preventative health that has been largely left out of the longevity conversation…the mouth.
+
+Post-GLP-1s, plastic surgery has been an obvious next step. Cosmetic dentistry should follow the same path. GLP-1s may improve gum health (bearish), though bone-density loss implies more grafting and implant work (bullish).
+
+Regardless, the next self-improvement step is to invest in your teeth. We think dental is particularly well positioned for 2027 given the convergence of two powerful consumer themes we’ve tracked: longevity and aesthetics.
+
+
+
+
+
+Source: dyson.com
+
+
+
+Earlier this year, Dyson launched a $499 toothbrush that sold out almost immediately. There is clearly demand for the investment that comes with teeth. Then there is the cyclical backdrop. Demand that was pulled forward in 2021 is now in early recovery. The higher-rate regime meant consumers deferred dentist visits from 2022 until now. Higher costs for dental clinics softened procurement. All of this is, of course, visible in the valuations across the sector. On top of this, there is the structural pull from aging which increases the lifetime value of patients.
+
+To put the bullish outlook in numbers, look at the Korean dental market relative to that of the US and China. Korea places ~500 implants per 10,000 people, the highest rate in the world. Compare that to 100-200 in the US and less than 60 in China. Obviously, there are cultural and marketplace differences, but it still shows the upside opportunity in these markets. Not to mention, emerging markets like India.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+We prefer the Western dental makers and distributors like Straumann (STMN SW), Envista (NVST US), Align (ALGN US), and Henry Schein (HSIC US). China is the red Trojan horse (or opportunity if you like), and domestic companies are increasingly competing for market share against Western ones so we’re adding some Chinese exposure to hedge some of that competition risk.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRDENT Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on
+
+Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+14. The Estrogen Economy
+
+Was the hottest drug of 2027 approved in 1986?
+
+There is currently a consumer phenomenon that may sound familiar to those who followed the early days of the GLP-1 trade. People calling pharmacies nonstop, online communities exchanging information on inventory, and patients unable to get their hands on drugs despite having a prescription for it.
+
+Except, this case is not due to a novel pharmaceutical breakthrough. The FDA approved this drug in 1986. So what is it?
+
+The estrogen patch.
+
+
+
+
+
+Source: hims.com
+
+
+
+We think we are in the early stages of what we will be calling the estrogen economy.
+
+What Happened
+
+In 1992, Premarin was the most frequently dispensed branded pharmaceutical in the United States. Then came 2002… The Women’s Health Initiative (WHI) prematurely terminated its estrogen-plus-progestin trial after identifying increased risks of breast cancer, cardiovascular events, and other adverse outcomes. In 2003, the FDA placed “black box” warnings on estrogen products. The result was an obvious two-decade suppression of demand for HRT.
+
+The problem with the WHI report was that the average participant in the study was 63 years old. And the formulation studied was materially different from the transdermal estradiol and micronized progesterone regimens frequently prescribed today. While the study was not inherently wrong, more consequentially the conclusions permeated through pop culture more negatively than the study implied…
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+A generation of women grew up associating HRT with cancer and heart disease. As such, doctors were skeptical to prescribe HRT.
+
+Fast forward to November 2025 and the FDA announced they were seeking the removal of several longstanding “black box” warnings associated with HRT. Specifically: cardiovascular disease, breast cancer, and probable dementia.
+
+Revising labeling for six products was approved in February 2026, with three more approved in October. The FDA recently described HRT as “life saving”. Removing certain warnings does not mean removing the underlying risks. From a consumer perspective, it’s hard to overstate the significance of reversing twenty years of black boxed labeling.
+
+
+
+
+
+Source
+
+
+
+A study published in JAMA last month, looking at national pharmacy dispensing data between July 2023 and June 2026, showed that:
+
+● Total HRT dispensing increased 141%
+
+● Systemic transdermal estrogen increased 306%
+
+● Progestogens increased 189%
+
+● Vaginal estrogen increased 105%
+
+Monthly prescriptions went from 2 million to 4.9 million in less than three years. And while the FDA announcement was the most obvious catalyst, the growth trajectory was already well established. The culture moved first.
+
+A Change of Heart
+
+Quick question. What is the leading cause of death among women in the United States? It’s not breast cancer, it’s heart disease.
+
+According to the CDC, heart disease accounted for approximately 305,000 female deaths in 2023, roughly 20% of all female deaths.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+One of the most interesting aspects of the estrogen conversation we have learned since we began researching this topic, and one that we suspect will receive considerably more mainstream attention in 2027, is the relationship between menopause and cardiovascular health.
+
+The menopause transition is associated with increases in LDL cholesterol, visceral fat, metabolic risk, and changes in vascular function. The American Heart Association has highlighted that several of these changes appear to be more closely related to the menopause transition than to chronological aging itself.
+
+So what would happen if you replaced estrogen around the time women begin losing it, rather than waiting a decade or two later? This is referred to as the timing hypothesis. A 2007 reanalysis of the WHI data found something interesting when researchers stratified coronary heart disease risk by the number of years since menopause.
+
+Same broad category of treatment, materially different risk profiles.
+
+
+
+
+
+Source
+
+
+
+Even more shocking was a subsequent review of nineteen randomized trials involving more than 40,000 women found that, among women who initiated hormone therapy within ten years of menopause, treatment was associated with:
+
+● 30% lower relative risk of all-cause mortality
+
+● 48% lower relative risk of coronary heart disease
+
+● 74% higher relative risk of venous thrombosis
+
+Note the third point. This is not an unambiguously positive set of results, and the review did not support using HRT for cardiovascular prevention in postmenopausal women generally.
+
+But the distinction between early and late initiation is incredibly interesting.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+This brings us to the distinction that is particularly important for the trade…
+
+Why the patch?
+
+Oral estrogen passes through the liver before entering systemic circulation. This influences, among other things, the production of clotting factors. Transdermal estrogen bypasses this initial hepatic metabolism.
+
+Observational research suggests that transdermal estrogen carries a lower risk of venous blood clots than oral estrogen.
+
+In other words, the patch isn’t necessarily just a more convenient delivery mechanism. There are clinical reasons why physicians may specifically favor transdermal formulations.
+
+Go back to the JAMA numbers. Systemic transdermal estrogen dispensing increased 306% in less than three years. The composition of demand is arguably as interesting as the growth in demand itself.
+
+To be clear, HRT is not currently an established treatment for the prevention of cardiovascular disease, and we wouldn’t interpret the FDA’s labeling changes as an endorsement of it for the purpose. But there is an important commercial distinction between a drug that consumers perceive as dangerous to their long term health and one that they're increasingly discussing in the context of healthy aging.
+
+The oldest millennials turn 46 this year. A generation of women who spent their twenties and thirties turning relatively mundane aspects of their lives into highly commercialized consumer categories.
+
+The purchase pathway for women as it pertains to health care is now completely different than it was just 5 to 7 years ago. In the past, medications would be recommended by a doctor or a psychiatrist, and to hear about new drugs, they would be on television. But as terminally online millennial women approach perimenopause, their authority sources are similar to underground bodybuilders’: internet forums and anonymous social media posters.
+
+If you look where private market capital has been allocated in women’s health over the past year, there is a fairly clear indication of where investors think the opportunity lies. In February, privately held Midi Health raised $100 million at a valuation north of $1 billion. At the time, the company was seeing more than 25,000 patients a week. Alloy Health raised $13 million to expand its midlife women’s health offering.
+
+The word perimenopause is increasingly entering the consumer vocabulary. It is an important distinction because, commercially speaking, the conversation no longer begins at menopause. It can begin years earlier. And when you begin to include cardiovascular health, bone density, metabolic health, and muscle preservation in that conversation, the commercial opportunity becomes considerably larger than selling products for hot flashes.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+The best part of all of this is that HRT is actually benefiting women who take it, which leads us to how this shortage began in the first place…
+
+Amneal (AMRX US) is our favorite way to play this theme. It is remarkable that one of the most sought after drugs heading into 2027 is a drug that has been commercially available in its current delivery format for forty years.
+
+And they’ve been vocal about the opportunity set ahead. On the Q2 call, AMRX CEO Chirag Patel said patch demand rose “following the revised FDA guidance late last year” and that they planned to “triple the capacity by next year.” In Q3, the CFO said growth “was mainly driven by our women’s health transdermal patches.”
+
+Patel also said “We quadrupled the capacity. That’s coming online now. January, February, we have all big customers locked in for two to three years,” and that they can serve 2.5 million women by end-2027, about a third of the market. The CFO estimated it to be “a $200-$400 million market.”
+
+Meanwhile, adjusted EBITDA guidance has been lifted in every quarter in 2026. Initial guidance started at $720-760 million, then to $740-770 million in April, then $750-780 million in July, and finally, $800–815 million as of November. Revenue guidance has followed suit, rising from $3.05-$3.15 billion to $3.15–3.25 billion. Patches were the main named driver of the Q3 raise. There's no 2027 guidance yet; it should come with Q4 results in late February.
+
+Our Estrogen Economy basket can be found on the Citrindex portal here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Global Equities
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+15. Europe’s Conflict
+
+"Weakness is provocative."
+
+- Donald Rumsfeld
+
+We believe the Ukraine-Russia war escalates, before it ends.
+
+2027 is the most pivotal year so far in the war. Ukraine and Russia will experience maximum financial and military pressure. Ukraine's success depends on financial support from European voters who are turning away, and Russia is running out of buffers. We expect both to throw everything they have into round twelve. When losses crescendo but neither side manages to connect a knockout blow, both will come to the table.
+
+
+
+
+
+Our belief is that there is a high probability that 2027 is the turning point for Ukraine aid, caused by the more nationalist sentiment materializing at the European polls. Of course, the US has already come to the conclusion that funding a foreign war from home is not to its benefit, effectively stopping its financial support since 2024/25. Parts of Europe are starting to come to the same conclusion. A state of perpetual inflation on energy prices, food, and general costs of living. Meanwhile, government spending has been directed toward defense and foreign aid.
+
+
+
+“Why oh why is my government spending my tax money in foreign conflicts when we are cold and broke at home?” is an increasingly observable sentiment. Everyday Europeans increasingly feel like they are paying the price for someone else’s war. An argument to support Ukraine has been to protect the rest of Europe against Russia, but the advent of cyberattacks, assassination attempts, and drones over airports makes this muddier. Each nation is vulnerable to attacks irrespective of location, and when everyone is hit at home, there is an argument that national security must increase and funds be allocated domestically. If you don’t believe us, look at the polls.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+The trend is clear. Some European nations, as in the Nordics, can afford the moral high ground. Some less so. In late 2026, more than half of Germans said they were against arming Ukraine, according to Koerber.
+
+
+
+
+
+When we last checked how democracy works, >50% makes a majority. If this trend continues, it’s a massive tailwind for a political swing across Europe against continued Ukraine aid. So far, this mostly looks to be playing out through increased right-wing support. In Germany, the far-right political party, AfD, which opposes arming Ukraine, recently won a historic state election. In 2027, both France and Italy have public elections. Currently, in France it looks to be a race between conservative Marine Le Pen and moderate David
+
+Lisnard. Le Pen said in November 2026 that she would end French financial aid to Ukraine within six months of taking office, while Lisnard has a more supportive stance. In Italy, pro-Ukraine Meloni is expected to remain in place.
+
+
+
+
+
+Europe is pulling out the stops in 2027 to fund the Ukraine war effort, but what happens after that? The EU's €90 billion loan covers 2026 and 2027. After that, nothing is agreed. The EU Commission's proposal for the next
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+budget is up to €100 billion over seven years, roughly €14 billion a year, but that needs unanimity. Even if countries keep giving at their 2025-26 pace and the US stays out, we estimate total allocations fall from €96 billion in 2024 to about €71 billion in 2027 and €54 billion in 2028.
+
+
+
+
+
+Ukraine has done an incredible job building out their defense industry (necessity is the best incentive), but we believe a drop-off in foreign aid would severely impact their ability to prolong the war, and in turn push them to conclude it before it turns into a war of attrition. There are many historical parallels to be drawn here that show the relationship between funding and war outcome.
+
+Of course, Russia has its own struggles. Energy income is stalling, its deficit is racing while new recruits continue to decline. As history shows us, wars usually get bloodier just before the end. In Korea, truce talks began in July 1951, but the two sides then fought for two more years. We expect the same "fight to negotiate" logic to play out between Ukraine and Russia in 2027, and without going too deep here we believe there are signs of the conflict escalating already.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+We believe there will be an escalation from both sides as they realize they are entering what could be the final rounds, sensing their own and the other side’s weakness. We’re not going to pretend to know exactly what a truce looks like, but believe it’s likely it ends in a Korea-style armistice rather than outright peace.
+
+Admittedly, we were early to create a Ukraine-Russia normalization basket
+
+already back in 25 Trades for 2025. Early or not, the basket is up 130% since inception with performance primarily driven by re-rating of Georgian banks.
+
+
+
+
+
+De-escalation would upend the current defense spending regime in Europe and have a major impact on energy markets. Even so, our view is that the conflict escalates in the short term which makes shorting these sectors less obvious. To find names with de-escalation upside, we pulled performance vs STOXX600 on days of peace headlines.
+
+
+
+
+
+We believe the most asymmetric opportunity is Kyivstar (KYIV US), Ukraine's largest mobile operator.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Source: https://kyivstar.ua/business/about/kyivstar-eng
+
+Kyivstar is the only large listed Ukrainian company in the US, and effectively a call option on de-escalation. You’d think that to get this exposure, you’d have to pay up for some questionable micro cap with declining fundamentals.
+
+Quite the opposite. Kyivstar trades at a significant war discount but is fundamentally a solid, growing business. You don’t get anything for waiting, but a de-escalation would significantly re-rate the company closer to that of European peers who trade at twice the multiple.
+
+
+
+
+
+We are obviously not political experts or war historians, so feel free to disagree all you want. We are thematic investors forming a thesis which we recognize will have its flaws. But the direction of where this is heading seems rather clear to us. We aren’t trying to strong-arm a scenario just because, but rather recognizing the direction and asymmetry of potential change. Needless to say, eventual de-escalation has huge implications for Europe and would mark the de facto end of the post-2022 market regime, which makes it an important watchlist item going into next year irrespective of the probability that it actually plays out in the exact way we predict here. War is unpredictable, but as investors it helps to form a working thesis and be ready for change. After all, no war is perpetual, and KYIV looks quite cheap here.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRUKRN Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+Table of Contents
+
+
+
+
+16. Swedish Real Estate
+
+
+
+
+
+Source: https://www.copilot.se/hufvudstaden.html
+
+As a Swede on the Citrini Research team (Felix), I frequently roam in the central areas of Gothenburg and Stockholm. Naturally then, one would think pitching Swedish real estate would be my idea. But it was actually prompted by my colleague, Steven, who DM’d me a week back asking for my opinion on the Swedish property manager Castellum (CAST SS). The stock looked to be breaking out.
+
+
+
+
+
+Europe’s post-2022 regime of higher rates has impacted some stocks and sectors more than others. Conversely, a potential topping of long rates going into 2027 provides some with significant upside torque. We find Swedish real
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+estate to be a place that offers significant asymmetry, but not only because of a potential turn in rates.
+
+
+
+
+
+The post-COVID narrative for hybrid work made institutional money mark the Swedish commercial RE sector as a pariah. Fast forward to today: low occupancy has mostly played out in peripheral areas like Kista north of Stockholm, not in central locations where they remain strong. CBD vacancy has held below ~10% for the past two years and prime rents are at record levels. One contributor, though far from the definitive one, is the strong Swedish AI/tech startup scene. Companies like Legora and Lovable continue to thrive and expand, and that growth supports demand for the prime office space the CBD landlords own. The Swedish startup scene is not a fleeting one so we don’t view this as a major risk, though the AI trade blowing up probably wouldn’t be great.
+
+
+
+We’re most interested in prime location commercial RE in Stockholm and Gothenburg. The public expressions are trading at an average discount of roughly 20–40% to their book value — wider at the tails, with Castellum closer to 17% and some names near 55% — while the NAV per share for most of these companies is growing. There is also an implied discount to the private market: listed companies’ implied yields sit well above private prime yields of ~4% — Fabege’s (FABG SS) market-implied yield, for instance, is estimated at around 5.3-5.5% against a 4.55% appraisal yield. As a result, you don’t need rate cuts to feel comfortable in this trade going into 2027. At the very least, the downside seems quite protected when considering historical valuations.
+
+Anecdotally, an acquaintance of mine whose family ran a medium-sized Gothenburg property firm decided to liquidate and pivot their entire business to stock investing earlier this year. Feels like something you’d see at or near the bottom of a market turnaround.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Our favorite name in terms of location and asset quality vs discount would be Hufvudstaden (HUFVA SS), while Wallenstam (WALLB SS) is the more diversified option. Correlation is high among the names in our basket so just buying either of these two captures the theme.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRSWRE Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+17. Godzilla’s Reboot
+
+Japan and Korea are set to quickly benefit from nuclear’s turnaround. While the rest of the industry is stuck in backlog hell with target dates around 2030, both East Asian countries already have preexisting infrastructure that can be restarted.
+
+
+
+
+
+The largest nuclear power plant by capacity is Kashiwazaki-Kariwa, a seven-reactor behemoth on the Sea of Japan. After Fukushima, the plant was closed with persistent political pressure to decommission the site. That pressure has been met and countermanded by energy security needs. Earlier this year, the site’s Reactor 6 was turned back on for commercial use with Reactor 7 next in line.
+
+
+
+Korea already has twenty-six units kicking out about 25GWe of capacity total. Their Kori-2 reactor was shut down in April 2023 as it passed its expiration date, but the regulatory body approved an extension until 2033 and the unit restarted, resuming commercial operation in April 2026. In order to keep this aging reactor running, an entire engineering ecosystem spins up– testing the resilience of the pressure vessel, testing for leaks, ensuring that corrosion doesn’t cause anything to go “kaboom.”
+
+The big upcoming catalyst in Korea is the 12th Basic Plan for Electricity Supply and Demand, their national energy blueprint, due to reach the National Assembly around year-end, with a citizen panel's nuclear recommendation landing December 17.
+
+Trading a nuclear theme in Asia can be stubborn to isolate– large conglomerates like Japan Steel Works (5631 JP) and IHI (7013 JP) are a large part of the supply chain, but owning the equity may not get the exposure needed.
+
+beABLE (604A JP) has clean attribution to the nuclear services trade. The company does plant construction, maintenance, and equipment installation–
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+the exact kind of firm needed right now in Japan. The results are showing up in their reporting, with operating profit up 50% year over year.
+
+Sukegawa Electric (7711 JP) designs and manufactures temperature measurement and control equipment. In their last earnings report they called out success in their energy businesses, noting increased demand driven by nuclear power plant restarts and testing equipment for fusion R&D. One of its largest customers is the Japan Atomic Energy Agency (JAEA), showing revenue sourced from the government agency to have roughly doubled YoY.
+
+Kimura Chemical Plants (6378 JP) is another one in the supply chain, providing specialized equipment like nuclear transport casks, fuel reprocessing equipment, and a host of other services like working on the Fukushima decommissioning. The stock carries some juice– it went parabolic back in March of this year on speculation around US-Japan nuclear cooperation, so if headlines start to run hot this one can squeeze.
+
+Tokyo Energy & Systems (1945 JP) rounds out our Japan tour as a legacy engineering and construction firm with plenty of work surrounding nuclear plant maintenance and decommissioning. The company provides a breakout of its nuclear business with its Nuclear Power Division making up about a quarter of construction revenue.
+
+The Korean side carries a similar kind of corporate structure challenge as Japan. Both Hyundai E&C (000720 KS) and Hyundai Heavy (329180 KS) are deeply involved in the nuclear trade. Hyundai E&C (000720 KS) has partnered with TerraPower to build fourth-generation reactors and is lined up to build SMRs at the Palisades site in Michigan, while HD Hyundai Heavy Industries (329180 KS) is separately developing nuclear-powered container ships.
+
+But they’re small exposures within large companies– you’re going to tangle more with Korean and AI factors than getting nuclear exposure.
+
+One recent catalyst can help drive our search in Korea. At the end of September, South Korea and the US announced a nuclear agreement that includes the export of the APR1400, the Korean competitor to the Westinghouse AP1000. The technology is held within KEPCO (015760 KS), Korea’s major utility that operates South Korea’s grid. Owning this equity does get you exposure but it’s on the utility side, with the commensurate risks surrounding interest rates and the Korean AI trade.
+
+For better concentration, its subsidiary KEPCO E&C (052690 KS) wins out with over 80% of its business being in the space. The company is the architect of new nuclear power plants, driven by large design contracts which means they can recognize revenue quite early in the nuclear capital cycle. They’re working on the Dukovany project in the Czech Republic and designed units 3 and 4 at the Saeul nuclear power plant.
+
+Another child company to play is KEPCO Plant Service & Engineering (051600 KS), the maintenance contractor for Korea’s reactor fleet. Unlike the E&C, which has large contracts, KPS handles about two-thirds of South
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Korea's nuclear maintenance work. The expansion of the nuclear fleet, overhauls, new units in Saeul, and the restarted Kori 2 all expand the revenue potential.
+
+A few names finish up our Korean nuke exposure. Soosan Industries (126720 KS) is another contractor that provides instrumentation and maintenance for Korean reactors. Management has highlighted nuclear precision maintenance as a way to drive margins over thermal and renewables. Woojin (105840 KS) is the sole domestic supplier of reactor instruments, making sure temps don’t run too hot and reactor rods stay in alignment. Finally, Orbitech Co Ltd (046120 KS) has a nuclear division, focusing on managing waste and decommissioning.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRGDZL Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Media & Entertainment
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+18. Comcastaways
+
+2026 was an insane year for live television. We started the year with the Winter Olympics, segued into the World Baseball Classic, rolled into the FIFA World Cup, and finished with midterm elections.
+
+We played it in two trades from 26TF26: First was the World Cup 2026 basket, which held leisure, consumer, and travel stocks. We followed that up
+
+with Midterm Media Spend, which owned ad agencies and TV networks poised to take a cut of a record-high midterm ad spend. The World Cup basket has just eked out a positive performance since last year, while the Midterm Spend basket began to break out right after the elections.
+
+
+
+
+
+2027 will have to lap these difficult comps, so the obvious trade is to short companies with the highest hurdles. At first glance, that might be NBCUniversal, which had the Olympics, the Super Bowl (which it loses to Disney in 2027), and the Spanish-language World Cup.
+
+
+
+What about the opposite – long Comcast (CMCSA US), NBCU’s parent company, and short Versant Media (VSNT US), the business that Comcast already spun out?
+
+In June, Comcast announced its intent to spin out NBCUniversal and Sky into a separate, standalone company by mid-2027. Comcast, the remainco, will hold the wireless and broadband assets. We’ve seen this playbook unfold before… in the past year, in fact!
+
+In January 2026, Comcast spun out Versant Media, ring-fencing the company’s cable and internet media assets into a single business. CMCSA stockholders received a nice tax-free distribution, though the market was clear about how it views its prospects as a standalone business – shares of VSNT are down ~17% YTD.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+But also…Can you blame the market? Versant’s business is directly indexed to linear TV, a market in secular decline. Even more so, we think that there is a gaping hole in marquee broadcasting events for 2027, meaning that VSNT’s woes are likely to endure.
+
+
+
+Even in a good year, Versant has struggled. The company was handed 2026 on a silver platter: CNBC had its highest-rated quarter in more than five years, the largest Olympic audience in USA Network history, and of course – a midterm. The Golf Channel’s ad inventory may never be more valuable.
+
+Despite this backdrop, Versant sales continue to wither – down 4% YoY last quarter. Distribution fees, which comprise the bulk of the top line, fell by 6%. Ad sales, too, fell 5% in the quarter leading up to the election, which management attributed to lapping the Ryder Cup. Operating margins have also contracted from 25% in 2024 to 19% this year. In the seasonally weak Q3, operating margins fell to 6.9%, down from 9.9% a year earlier.
+
+The direction is clear: a shrinking top line, narrowing margins in a market in secular decline. You can appropriately label Versant as a melting ice cube – which is why the stock trades at just ~5x forward EPS.
+
+2027 will be a much more difficult year for VSNT. No Olympics, no elections, and a bear market to dampen CNBC viewership.
+
+History lends a helpful precedent. In 2025, MS NOW’s primetime audience fell 25%, including a 40% drop in viewers aged 25-54. CNBC viewership, in a similar vein, is dictated by the animal spirits of the Street. A weaker stock market portends falling viewership for the network, and is likely to exacerbate the decline in linear distribution. Crucially, 27% of Versant’s pay-TV subscribers come up for renewal in 2027, against 16% in 2026.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+To be clear, NBCUniversal will also have to lap these tough comps, but it may not matter for the sake of this trade. Media, the segment that carried the Super Bowl and Olympics, is a tiny sliver (~4%) of group EBITDA. It also lost $426 million in Q1 (the Olympics and Super Bowl quarter) when the rights bill and the first NBA season showed up on the income statement. On a profit basis, it’s not an insurmountable comp to lap. A weaker television slate for 2027 hurts Versant’s sales more than it hurts Comcast’s profits.
+
+
+
+In addition, Netflix is rumored to be eyeing NBCU. No talks have been confirmed, and Brian Roberts has asserted that the spin is not a prelude to a sale, but our numbers don’t assume one.
+
+Instead, there is an attractive upside on a sum-of-the-parts basis. If you slap CHTR’s EBITDA multiple (~5x) on Comcast’s Connectivity segment, we’d anticipate the Comcast RemainCo to be worth ~$150 billion. Put a 9x multiple on NBCU (~15% discount to Disney) and you get about $34 billion. Add Sky at $10 billion and another $8 billion in investments, and the collective comes out to over $200 billion. Comcast’s entire enterprise value today is just about $175 billion. It seems as if the market is already pricing in the worst-case scenario.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+From a more conservative perspective, if you value connectivity at Charter’s multiple, the current share price leaves roughly $25 billion for NBCU and Sky combined — about 4x EBITDA, compared to Disney at 11x.
+
+Again, we don’t have a super favorable view on cable, but it’s not necessary for the trade to work. Comcast’s connectivity EBITDA fell 4% in the third quarter, which is why we value it like Charter and no better. Meanwhile, we think there’s a lot to like about NBCU – an amusement park, a studio that is leading the 2026 box office, and a Peacock that’s finally in the black.
+
+You can find our long Comcast / short Versant basket on the Citrindex portal
+
+here. Note: The backtest begins on January 5, 2026, Versant’s first day of trading.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+19. On The Spectrum
+
+The bottleneck chase this year was focused on the data centers: sourcing chips, power, land, wiring… all are well-trodden paths littered with the bodies of investors late to the trade.
+
+
+
+
+
+As we enter the Diffusion Age, we’re going to see Applied AI come to the forefront. This includes robotics, autonomous logistics, and fleet coordination. All of that is going to require communications, and unless you’re on the Ukrainian front, connecting every device to a fiber optic cable is not feasible. That leaves wireless communications.
+
+
+
+The management of wireless communications relies on regulatory bodies such as the FCC to ensure that the waves aren’t crowded. If you want to find out how effective they are in enforcement, try to broadcast on an aviation channel using a Baofeng radio.
+
+Who gets to control spectrum has always been a knife fight. In 1993, the FCC received the power to auction off radio spectrum, which was scooped up by wireless carriers. In the transition to digital TV in the mid-90s, broadcasters were “loaned” a new channel during the transition instead of forcing them to buy in an auction.
+
+For the broadcasters, today’s economics look nothing like the Dot-com bubble. Linear TV is rapidly being replaced by Connected TV (CTV), a theme
+
+we dug into in our Citrini Solis piece: Life in the FAST Lane. At the same time,
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+spectrum deals have been popping off all year, and the real estate that broadcasters partly control is like prime waterfront property: the waves carry long distances and can pass through walls.
+
+
+
+
+
+The problem is the broadcasters are not allowed to sell their spectrum licenses unless the buyer is willing to get into the TV business. However, they do have the ability to lease capacity, selling whatever bandwidth is left over after allocating for their TV feed.
+
+Aside from potential regulatory changes, the big catalyst is technical. ATSC 3.0, known as NextGen TV, is rolling out and creates IP packets that can be used for video, audio, data, or a combination of all three. Sinclair (SBGI US), Nexstar (NXST US), Scripps (SSP US), and Gray (GTN US) have created EdgeBeam Wireless, a joint venture aiming to monetize their ATSC 3.0 capacity — and it is already consolidating the space, acquiring the software and engineering team behind Sinclair’s Broadspan datacasting platform in April 2026.
+
+
+
+
+
+Sinclair/ONE Media’s kiosk in the ATSC booth at the National Association of Broadcasters Show. Credit: Phil
+
+
+
+Kurz | tvtechnology.com
+
+The main hangup is that stations still have to keep broadcasting ATSC 1.0, because there’s always the possibility that an 83-year-old hasn’t updated
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+their TV and won’t be able to receive pharmaceutical ads anymore. In terms of bandwidth budget, it’s very expensive, and the broadcasters want to cease simulcasting. This is not legislation, which means the FCC can change it on its own without requiring lobbying.
+
+This is where the catalyst lies. If the FCC removes the requirement of 1.0
+
+simulcasting, something they’re actively working on, then the broadcasters will be able to better monetize their licenses.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRSPEC Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+20. Relegated
+
+As of this writing, MANU is currently 19th in the rankings, sitting ahead of Crystal Palace and below Ipswich.
+
+
+
+
+
+Source: Sky Sports
+
+English football is a system of promotion and relegation that is a financial step function for clubs. The rules are slightly different for each league – the bottom 3 of the Premier League get pushed down to the Championship, while the top 2 of the Championship automatically join the Premier League, with a third spot won in a 6-team playoff.
+
+
+
+
+
+Being relegated is now a very real possibility for MANU and is a serious left-tail risk for the equity. Broadcasting rights, the loss of player talent, and contract renegotiations could cut into revenue enough to cause risks to debt servicing and covenants.
+
+
+
+We’ve seen a “top-tier” brand fall from grace before. In 2006 Juventus was relegated to Serie B following a corruption and referee influence scandal after their general manager was wiretapped. The team’s revenue was cut by 42%, sponsors like Nike renegotiated payouts, and the team lost stars like Zlatan Ibrahimović and Fabio Cannavaro. A few years before, a debt-laden Leeds United lost their TV income and forced a sale of the club, something
+
+that became known as “Doing a Leeds.”
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Painted Into a Corner Kick
+
+
+
+
+
+Relegation is not guaranteed, and the club could go on a streak to help salvage their season. Kalshi still puts relegation at about 21%, with United 19th heading to Arsenal as of this writing, where a Crystal Palace point in the earlier match and a United defeat would put the club bottom, although a premium floor is expected in binary prediction markets. The rankings are finalized on May 30, 2027, with the potential for mathematical lockouts earlier in the month. This means there’s plenty of time, yet the longer the team hangs out in the lower end of the rankings, the more risk premium will be attached to the company’s equity, because the odds of a “very bad thing” rising from 1% to 5% is enough to crack long positioning and start a new downtrend.
+
+
+
+So how bad can it get? There are still plenty of ManU fans that would hate-watch their team no matter what league they’re playing in, but there are
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+multiple revenue cuts that could show up in the event of dropping down the ladder.
+
+Current media agreements allow for a revenue share between Premier League clubs, as well as a partial cut for teams that were relegated over the past three years. If they did lose their spot, they would receive parachute payments of about £49 million and then take a serious loss of broadcasting revenue as they drop into the EFL, where central distributions total only about £10 million a year — roughly £5 million from the league and a similar amount in Premier League solidarity payments.
+
+Matchday revenue would also drop – the tickets, concessions, and retail sales from fans, both home and away, coming in to watch it live. The company did say that if they are relegated, the broadcasting revenue would be “partially offset by lower operating expenses.”
+
+What does that mean? You gotta get rid of your players.
+
+Many teams sign their players with a relegation wage reduction clause, in that they will take a pay cut, around 25%, if the club drops to the Championship. Given Manchester United hasn’t been relegated since 1974, it
+
+wasn’t a concern when bringing on players. Multiple outlets have now claimed that United contracts do not carry these clauses — the roughly 25% cut in their deals is triggered by missing the Champions League, not by relegation — which puts the club in a tough position as the EFL caps the amount the club can spend on players as a percentage of revenue.
+
+On Merchandise – admittedly the brand has global staying power. A year or two in the desert isn’t going to deter fans of the Red Devils. And unlike Juventus who were caught with their hands in the jam, the only scandal here is that they're simply losing.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+The range of potential outcomes is still wide, yet even conservative estimates of revenue in the event of relegation aren’t going to come close to the company’s current £750 million FY27 guidance.
+
+This trade is still early, and quite speculative. As we’re writing this, the stock jumped to three-year highs on reported news that the Saudis and others are
+
+interested in buying the company for between $8-$10 billion. The breaking news relies on unnamed sources and is providing hope to stockholders and fans alike, but given this year’s persistent headlines of Middle East capital pulling back from sports investment, this headline lacks teeth (and letters of intent) behind it.
+
+We like Manchester United Plc (MANU US) short. The options board has low liquidity, but buying out-of-the-money puts in June 2027 helps to capture relegation risks.
+
+You can view the Relegated basket here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Consumer
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+21. Online Dating
+
+2027 could mark an online dating comeback.
+
+The use of online dating apps peaked during COVID when everyone was at home swiping away. Afterwards, the trend reversed. Not only was meeting IRL cool again, but young people were also turning against the perceived “hook up culture” surrounding apps like Tinder.
+
+We are seeing early signs that the perception of online dating is beginning to turn… again.
+
+Maybe it is not the apps themselves but rather what the apps were offering that turned off users.
+
+
+
+
+
+Source: https://tinder.com/
+
+
+
+The big thing going into 2027 is the continued rollout of Tinder’s new products Double Date, Group Hangouts, and Events. The big theme here is moving away from hookup culture and becoming a platform for hanging out with friends, groups, and meeting up for IRL activities.
+
+With Double Dates, people can pair up with a friend, match, and go on double dates with other pairs. This is already live in the U.S. and showing great results with the Gen Z crowd, in particular women who feel safer and under less pressure. Group Hangouts is a continuation of this concept where people can create groups and match with other groups, and is live in Australia and Norway, and is being tested in the US.
+
+Another threat against dating apps was in-person meetups, like meeting directly through the local running club or gym class. Tinder is now offering Events inside the app where people can sign up and meet for local activities. Events had its pilot in LA and is now being rolled out in more cities in the US and abroad.
+
+“Events has absolutely started to change perception of Tinder. When we look at our measures of brand health, questions that we ask users,
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+like, ‘Does Tinder have people that you want to meet on it? Is Tinder an app with your kind of people? Is Tinder just for hookups or for things more than that?’ All those measures of brand health have improved over the summer and into the fall as we have rolled out Events into more and more markets.”
+
+– Spencer Rascoff, CEO of Match Group (MTCH US), Q3 Earnings Call 2026
+
+
+
+
+
+https://events.tinder.com/en/events/
+
+The changing perception is already starting to show in the numbers, with Tinder seeing the first YoY increase in daily active users since 2023. We expect this trend shift to continue going into 2027 as dating app perception continues to change.
+
+
+
+
+
+The main equities are Match Group (MTCH US), which owns Tinder, Hinge, and Match.com, and Grindr (GRND US), the world’s largest dating app for LGBTQ people. IBJ (6071 JP) is the largest online dating facilitator in Japan, and is focused on the marriage journey which fits the theme of more “serious” online dating.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+The Online Dating basket is available here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+22. Charlotte’s Web
+
+One of the clearest themes we’ve tracked at The Girlfriend Index is that consumers aren’t just buying products, they’re buying into identities. Nowhere is this more apparent than in the beauty category.
+
+The most obvious example of this phenomenon is Hailey Bieber’s Rhode brand. At the New York Times DealBook Summit in November, Hailey Bieber sat down with Andrew Ross Sorkin to discuss the creation of Rhode and its billion-dollar acquisition by e.l.f. Cosmetics (ELF US). The interview quickly divided the internet.
+
+
+
+
+
+Source: DealBook Summit
+
+
+
+Sorkin repeatedly tried to have Mrs. Bieber identify what she had that other entrepreneurs don’t, seeking a more conventional explanation for how she had built an extraordinarily successful business in such a short period of time.
+
+Much of Bieber’s explanation ultimately returned to one line: “Rhode is me and I am Rhode.”
+
+While some commentators have found this answer to be unsatisfactory (or even unintelligent), we believe it is arguably the most important insight to emerge from the interview.
+
+Hailey Bieber is the current ‘It Girl.’ She’s wealthy, beautiful, and married to a pop star. But so are plenty of other celebrities whose beauty ventures have failed. What differentiates Bieber is that millions of women already wanted to buy into her identity before she had anything to sell them.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+So what happens when you acquire a business whose most valuable intangible asset is a person? And what happens when that person decides she has something better to do?
+
+This brings us to Charlotte Tilbury, which is a beauty brand with incredible brand recognition. Consumers flock to the brand because they know they will get great products, and are familiar with the founder, Charlotte.
+
+Puig (PUIG SM) acquired a majority stake in Charlotte Tilbury in 2020, which was clearly a strategic expansion beyond their historical concentration in fragrance.
+
+
+
+
+
+It worked. The brand has more than tripled in size since the acquisition; for scale, Puig’s entire makeup segment, of which Charlotte Tilbury is the largest contributor, reported €845 million of net revenue in FY2025. In 2024, Puig extended its partnership with Tilbury through 2030, retaining her as Chairman, President and Chief Creative Officer.
+
+
+
+So naturally our interest was piqued when rumors began circulating in November that Charlotte had exited the brand. The company provided the following statement to The Business of Beauty:
+
+“Charlotte is taking some valuable time out to recharge her batteries. We are looking forward to welcoming her back in the New Year.”
+
+Perhaps Charlotte is in fact just taking an extended holiday. But given what we know about Puig’s growth ambitions (and some particularly interesting developments earlier this year), we are not entirely comfortable underwriting that assumption.
+
+The Merger That Never Happened
+
+Back in May, Puig and Estée Lauder (EL US) walked away from discussions that would have created a roughly $40 billion beauty conglomerate. What we found most interesting about the failed transaction was that there was a
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+single person who stood between two of the largest beauty conglomerates in the world and their merger. Any guesses who?
+
+According to Reuters, disagreements over the terms of Tilbury’s remaining minority ownership were among the obstacles to getting the deal done. There were, of course, other disagreements surrounding the valuation and governance between the two families.
+
+The Diversifier Becomes the Dependency
+
+Makeup represented approximately 17% of Puig’s consolidated revenue in FY2025. But looking at the incrementals, makeup accounted for 32% of incremental revenue and over 97% of incremental operating profit in FY2025.
+
+Between 2021 and 2025, makeup operating profit grew from €20 million to €96 million with 660 basis points of margin expansion. Management has identified Charlotte Tilbury as the primary driver of the segment’s profitability improvement. More telling was Puig’s October Capital Markets Day. As part of its Vision 2032, Puig outlined four strategic portfolio priorities. Three are entire beauty categories, one is Charlotte Tilbury. So the interesting paradox is that in acquiring Charlotte Tilbury, Puig successfully diversified its exposure across beauty categories but in doing so it became increasingly dependent on one woman. Maintaining a billion-euro business and growing one are two very different propositions, and it is the latter that Puig’s long-term financial ambitions rely on. So maybe Charlotte comes back from her holiday in January and none of this matters. But the possibility that she doesn’t has gotten us interested in the other side of the Puig trade.
+
+The Founder Dependency basket can be found here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Macro Trades
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+23. BAAJA Blast
+
+Multipolarity achieved criticality in February 2020. The actions of regional powers reveal that manufacturing capacity is now a national security issue. The United States is scrambling to replace rare earth processing sources, China is on the other side trying to build out its own semiconductor supply chain, and countries in each regional sphere have been inking bilateral security and trade deals with their preferred patron.
+
+
+
+
+
+Industrial control is now a priority for the US NatSec apparatus, which is about the only force that will cause Congress to quickly pass a bill.
+
+
+
+The “Bipartisan American Affordability and Jobs Act” (BAAJA) doesn’t give us much to go on with its name, but the high-level idea is that it greases the skids of the American Infrastructure (new AI) buildout.
+
+After BAAJA cleared Congress and was signed into law on December 3, traders had a knee-jerk reaction to load back up into their favorite Artificial Intelligence (old AI) infrastructure names, most of whom have their fates (and necks) tied around the China chip export battle. It’s tempting to go back to the has-beens in the data center trade, but they will be driven more by AI capex headlines than by legislative changes. Instead, we want to drill down to names who are going to catch tailwinds regardless of how many GPUs are coming online in the next year.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Source: Bureau of Transportation Statistics
+
+
+
+A cornerstone of the bill has to do with speeding up energy project builds (like pipelines) by compressing review timelines. This means faster environmental reviews, reducing the scope and deadline of lawsuits, and defanging Federal agencies from rug-pulling permits.
+
+That opens up opportunities with respect to longer term horizons, but we feel DT Midstream (DTM US) is one of the better positioned names in this space.
+
+On the Q3 2026 earnings call (October 29) the company directly referenced the bill once in the prepared remarks and the bill came up twice in the follow-up Q&A. They said that they were encouraged by the progress on permitting reform, that they needed some of the friction to come out of the system in terms of the regulatory process, and said that bill passage would take risk out of the system in places like New England and New York where energy prices are high because no infrastructure has been built in a decade. The company wouldn’t go as far as to say it would impact things immediately but we think there’s a case to be made for its Guardian pipeline in Illinois and Wisconsin.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Source: DT Midstream
+
+
+
+The pipeline's G3 expansion has already made it onto the federal fast-track list and is waiting on a FERC certificate due in 1H 2027. On the Q3 earnings call, the CEO kept his cards close to his chest, but was optimistic about the bill:
+
+“Yes. I'm not sure that in the near term, it's going to change the near-term schedules on any of the demand. But I think what it does do for the longer term and more broadly is it takes risk out of the system and creates some clarity and confidence in the investment community.”
+
+If the shippers (think utilities, not boats) are comfortable with improved governance around energy infrastructure buildout, then they're more willing to sign a 20-year contract, which is what lets DTM commit capital to a project (its final investment decision) and move it into committed backlog. It will still be some time before the revenue hits: the CEO claims that the process for a federal pipeline is a 3-year cycle, but the price of the equity should begin to rerate as timelines improve.
+
+MasTec (MTZ US) has service offerings in many of the areas that BAAJA touches: long-distance power lines, gas pipelines, and renewables. Prior to the bill passage, MasTec already had a strong fundamental outlook. During
+
+the Q3 2026 earnings call Q&A (October 30) the CEO said they expected to do around $3 billion in pipeline revenue in 2027 and to potentially hit record
+
+levels in 2028. At the UBS Global Industrials and Transportation Conference (1 Dec) the CEO said that “everything we’ve talked about [for] 2027 has not contemplated a permitting bill” and that if the bill passed it would be “incredible for our business.”
+
+The Geothermal sections of the bill shorten the federal permitting process on federal land and put geothermal drilling on the same environmental review footing as oil and gas. It also creates a fast track for exploration test
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+wells and sets 30-day clocks on drilling permits (i.e., must issue the permit or defer but can’t hold it up forever), moves federal lease sales to a yearly schedule (helps protect supply of new sites to the industry), and creates a dedicated permitting task force. Section 2222 also gives each new power plant its own 10-year window at the lower royalty rate, even on a lease that's already producing.
+
+On the “science project” side, we like Fervo Energy (FRVO US), a recent IPO that has a 396 MW PPA with Google. The company is cribbing notes from two industries. First, they use hydraulic fracking to drill geothermal holes — that drilling now has the same environmental review timeline as oil and gas. The company also is pulling from the nuclear industry’s “small and modular” playbook.
+
+
+
+
+
+source
+
+
+
+Their GeoBlock modules have another edge from the BAAJA reforms. In Section 2222, each new GeoBlock plant that doesn’t share turbines with an existing one gets its own 10-year window at the lower royalty rate, which improves the economics on each modular buildout.
+
+On the Q3 2026 call, the CEO reflected sentiment from other company leaders: it’s not priced in.
+
+“And the guidance we’ve given previously has been based off of our expectations on federal permitting time lines. But if the BAAJA were to pass, both the geothermal provisions as well as the transmission provisions would be very additive to our business just in terms of creating a better regulatory backdrop and faster permit time lines for our projects.”
+
+- Tim Latimer, FRVO CEO
+
+Ormat Technologies (ORA US) is the other geothermal name in the basket and is one of the more established operators in the space. While the company hasn’t commented directly on the bill, approximately 78% of its
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+land is leased from the US government, so the geothermal sections apply to
+
+most of its sites. On the Q3 2026 earnings call (5 Nov) they said their 2030 targets are to roughly double 2025 capacity. There’s a reasonable case to be made that faster and more efficient permitting and changes to royalty payments will benefit them.
+
+You can find our basket on the portal here and on Bloomberg under the ticker MSCRBAAJ Index.
+
+Access to the Citrini / Morgan Stanley Thematic Basket launchpad on Bloomberg is available to institutional subscribers upon request via email to
+
+admin@citrini.com.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+24. Send Money, Guns, and Lawyers
+
+On February 1, 2021, Khing Hnin Wai set up her camera. A physical education teacher in Myanmar, she was submitting a video for an aerobic dance competition. She was by herself, wearing a mask.
+
+Ninety seconds into the video, the coup began. The military had already begun pre-dawn raids, and in the background of her (quite delightful) workout routine was a convoy of troops rolling down a 20-lane highway.
+
+
+
+
+
+There is a running gag that “nothing ever happens,” that as long as Google can pull in $100 billion a quarter, then the existential techno-political risks can become more of a footnote in a small market correction.
+
+
+
+This time is different. It’s been different since the Hong Kong protests kicked off in June 2019. And the reason most investors turn a blind eye to today’s chaos is that this chaos has been managed and suppressed by deep capital markets and price action in US large-cap technology stocks.
+
+We are going to probe the underbelly of the markets, intentionally ringfencing “the scary stuff” into this section with the understanding that obsession over tail risks does not make a good investment strategy. But the tail risks do exist, and they are now large and weird enough that your Claudeslop won’t adequately cover them.
+
+Finally, we will attempt to answer the question: how do you bet on the Singularity?
+
+
+
+Hegemon
+
+For six years the United States and China have been involved in a shadow war that carries escalation risk into next year. This framing should no longer be shocking; this is how nation-states operate in a multipolar world.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+The diplomatic and kinetic moves suggest large pieces are being put in place, including preempting wartime supply chains. This includes a “carrot and stick” approach started by the Trump administration in 2025, where the threat of tariffs led many countries to come to the table to sign trade and security deals.
+
+Aggression showed up surrounding sanctioned oil. While the Chinese economy is electrifying, military action still requires refined energy products. By taking out the swing source of supply from both Venezuela and Iran, it becomes much more difficult to budget for war. At the recent G20 summit, the United States floated the idea of selling US oil to Chinese refiners – a move that would put China further under US influence, so any agreement is viewed as a win for the peaceful solution.
+
+The Russo-Ukrainian War has the potential to escalate alongside Chinese moves as a way to split opposing forces. The Northern Sea route is active, allowing trade of Russian energy products for Chinese manufacturing, continuing to prolong the war. An additional move in Eastern Europe means NATO will be focused on its own front, slightly tilting the board in China’s favor.
+
+This leads to the most contentious piece of this writing: Iran. It wasn’t about the nukes, at least not yet. And it wasn’t about Israel, although they were clearly itching for a fight. The strategic motivation was that new anti-air systems were about to be installed that would significantly reduce US military capabilities in the airspace. Once those defenses were in place they would be leveraged to disrupt trade routes and pull the US into (another) Middle East conflict, which would then allow China to more easily exert regional control. Given this context, the US action appears to be a preemption, allowing a staggering of force projection rather than needing to manage three conflicts simultaneously.
+
+Horrifically, this is one of the reasons both conflicts are dragging on: both sides are doing reinforcement learning in a meat grinder. The evolution of drones and satellite imaging in Ukraine has reshaped how infantry and armor can move. And the Strait of Hormuz is an exercise in how to manage a naval blockade while also preventing one.
+
+The clearest signal of urgency lies at the heart of what killed the AI trade: Jensen and export controls. Tech investors were shocked at both the speed and movement of the national security apparatus. Tech investors also have a hard time explaining why the US should sell cutting-edge dual-use technology to an authoritarian country that aims to become a peer rival.
+
+When Jensen came back, the responses revealed the shape of the participants: Senators on both sides of the aisle were pissed. The consensus narrative attributes too much influence to Anthropic’s lobbying, but there’s something else here, something that has spooked the China hawks to the point that they’re willing to hit retirement accounts to decouple from China.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+And it’s been reciprocated: China has pivoted toward chip imports. Many on “Team Jensen” also lack the same kind of threat detection as it pertains to the national security apparatus of China. All of this feels like wartime logistics ramping up.
+
+Another signal tangent to this: rare earths. The game theory is that if the US is willing to cut off chips, then the domestic REE chain must be robust as the risk of losing critical mineral processing would be too great. But the timelines aren’t there. MP Materials (MP US) doesn’t hit scale on its magnet production until 2028, and while there are other projects turning on in 2027 it’s not until later in the year. This means that either the US is making a large blunder, or intelligence changed the math enough to dictate a response.
+
+Both nation-states have a lot to lose in the event of an escalation. The ability of American deterrence gets called into question, especially in the realm of politics and costs. And a Chinese military failure could threaten the legitimacy of the ruling party. There are still plenty of avenues for a political solution.
+
+But if it does “kick off,” it may not resemble any conflict before it. Drones by the thousands, electronic warfare, weaponized space platforms, psyops, and infrastructure cyberattacks all come to mind, but it could get weirder – the subterranean is now a domain for autonomous drillers.
+
+Since 2020, each year has grown increasingly weirder as the scale and scope of technological rollouts hit hard and fast. Markets are still trying to play catch-up, repricing the AI infrastructure trade while mathematics is currently
+
+being solved.
+
+Again, we understand that, for the most part, “nothing ever happens.” Yet that is starting to feel more like a false sense of security.
+
+What is the “Invisible Hand” anyway? How do these market forces even work?
+
+Incentives and price signals. This has been true ever since the first caveman shook hands to trade some coconuts for a couple of fish.
+
+Let’s take some liberties and remap this into something a little more “AI pilled.” The dynamic price signal that a market sets between buyers and sellers is a kind of reinforcement learning through human feedback (RLHF). This signal is used to help allocate capital in order to develop technology.
+
+In other words, Technocapital is the original Artificial Intelligence, and the AIs we are dealing with now are her progeny. This is a concept originally explored in the Cybernetic Culture Research Unit of the late 90s, and solidified by Nick Land. If you’ve been anywhere near the Bay Area recently, you may have heard of these concepts.
+
+This is the first time in civilization where non-human price setters are now on the playing board. LLMs can now buy their own compute given their needs.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Nation-states are deferring to frontier models on how to conduct war and diplomacy.
+
+
+
+What’s The Trade
+
+Long SR3Z2028 100 Calls.
+
+If this market manages to hit 100, it means that the expected SOFR by December 2028 is at 0%. In order for that to happen, something really weird must have hit the markets. Maybe it was mass layoffs and UBI funded by a printing press. Maybe the deflationary spiral of technology finally hits.
+
+Use your imagination, it’s the future! Drone swarms shut down air travel. Cyber attacks hit power infrastructure. Kamala Harris elected president. Nuclear escalation in Eastern Europe.
+
+Whatever it is, these calls are effectively zero bid with two years to expiration. A lot can happen in two years, and for the trade to pay out doesn’t require the apocalypse; we need just enough of the scaries to induce organic demand in the calls as firms start to “lay off” risk.
+
+Alternatively, if you don’t feel like YOLO-ing into a ZIRP trade, buying a strip of OTM call options from 97.75 up to 100 will give you plenty of convexity if shit does, in fact, manage to hit the fan.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+25. China Devaluation
+
+While rising sovereign debt yields have put the spotlight on the fiscal woes in the West, China has troubles of its own. China’s financial situation is quite different, as the country has tried to tackle deflation and excess industrial capacity for years, alongside a rolling liability crisis still stemming from its property-first development model of the prior two decades. While property developers were crushed all the way back in 2021, the impact on local government revenues and local government financing vehicles (LGFVs) continues, with escalating warning signs in recent weeks.
+
+In response, we’ve seen the PBOC increase its monetary injections via both overnight repo and medium-term lending facilities. Monetary easing in China comes against a Fed tightening cycle even as the yuan has firmed about 4-5% through 2026 to roughly 6.71 — a strength we think reverses.
+
+
+
+
+
+CNY devaluation won’t make its trade tensions any easier, but it seems like the most obvious outcome of the situation. Given the potential for sudden repricing, we think USDCNY hitting 7 sometime in 2027 is a good expression of this thesis.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Special Situations
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+26. Buffett STEW
+
+At Berkshire’s 1996 annual meeting, Warren Buffett was asked what would happen to Berkshire Hathaway if he were run over by a truck. Reportedly, he replied that the stock would “move up a quarter or a half point on the day.”
+
+At the close of the first full day of trading after the announcement of his passing on Tuesday, December 1, 2026, shares of BRK.A closed +0.66% higher, while BRK.B closed +0.39% higher, after dipping 1% at the open. Pretty good lob from 30 years in the past.
+
+At the 2017 meeting, he noted that Wall Street would immediately begin speculating about a Berkshire breakup when he died. It wasn’t a new line of thought—the idea had been thrown around in years before and in years since—but we figured it was worth doing the work anyway.
+
+
+
+
+
+Okay, we’ll start with the bad news first. There isn’t really a discount.
+
+
+
+We did a very simple sum of the parts. If you take the $352 billion of cash and Treasuries, add the stock portfolio at market, subtract the tax on the gains, value the railroad like Union Pacific, value the utility like a utility, add ~60 industrial and retail companies at a slight discount, value the insurance underwriter like an insurer, and then divide that by the share count… you get $571 a share. Stock’s trading at $576, so this conglomerate is pretty evenly priced.
+
+The three biggest moving parts in Berkshire’s value are assumptions about:
+
+1. How long the float lasts (forever, ideally)
+
+2. The yield on Treasuries
+
+3. The tax code
+
+There’s also not much of an appetite amongst management or the major holders to break it up, not to mention the intertwined nature of the business—intentionally so. That would make such an action incredibly costly.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+So all in all, the governance and the operations synthesize in such a way that there isn’t really a sense of separation between the different units. That said, the idea that a patriarch’s passing (or the passage of time, generally) can lead to value creation is not an unfamiliar one. In fact, there’s an opportunity sitting in plain sight for the patient investor.
+
+Even better, it still involves Berkshire Hathaway!
+
+I am, of course, referring to the closed-end fund STEW (STEW US). Stewart Horejsi is a billionaire who purchased shares of Berkshire early in the ’80s and held on forever. The closed-end fund trades at a meaningful discount, and the patriarch himself is 89 years old. Now, if Buffett could survive on a diet of Cherry Cokes and bacon, egg, and cheese biscuits, then maybe he’s got a bunch of years left, but there is an upper limit to these things.
+
+STEW holds about 41% of its net assets in Berkshire and 15% in JPMorgan, as of the fund’s October 31, 2026 holdings, and trades about 23% below the value of what it owns, which is quite a wide gap. The reason is that a collection of family trusts owns 47% of the fund and has little intention of closing the value gap.
+
+
+
+
+
+Buying the fund and shorting its biggest holdings means you own a 23% discount with most of the Berkshire taken out. If nothing changes, you roughly break even after fees, but if the discount drifts back or compresses, you make a solid amount. There’s no real catalyst here other than the passage of time, but time is a quality all its own. Now, of course, you can lose on this trade. The discount can keep widening.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+There are seven family trusts that govern the fund. The first is his daughter’s trust, which owns 24%. Second is the one set aside for his descendants, which owns about 18%, and then five smaller trusts for the son, son-in-law, and three grandchildren. So overall, the family owns about 47%, which would block conversions to open-end funds or liquidation or a self-tender over a certain amount.
+
+
+
+Stewart has set up trusts for his kids and descendants, so on paper, there should be continuity in the management of the family fortune. The discount on the underlying can be maintained until the family sells, and selling is expensive because of taxes. But the next generation could differ in their strategic objectives or simply desire more liquidity. In any case, it’s easier to imagine how the Horejsis' interests could change than to try to think through the myriad considerations involved in a Berkshire breakup. A director did recently buy about 5,000 shares in November 2026, but it’s not solid confirmation that there’s an impending catalyst.
+
+What are the potential catalysts here? Conversion to an open-end fund or liquidation is unlikely because that requires a two-thirds majority, which the family’s 47% holding blocks. But if key individuals within those families governing the board wanted to narrow the discount, they could do a few things: increase the payout, increase the buyback, or go for a tender.
+
+Ultimately, the expectation is that the pressures of time will eventually introduce new family members that want to get more liquidity for personal reasons.
+
+In any case, we think the odds of this gap closing are greater than the odds of Berkshire breaking up.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027
+
+So, short the constituents in equivalent size (BRK, JPM, EPD, CSCO, TRV, EVR, etc.), and long the fund. For the smaller constituents, a similarly sized index short should work as a proxy.
+
+You can find the Buffett Stew basket on the Citrindex portal here.
+
+
+
+
+
+Table of Contents
+
+
+
+
+27. Governance Grab Bag
+
+Citrini Proxy is our new research vertical within Citrini Solis focused on governance and compensation analysis. Our key insight is this: when corporate governance and management compensation change, there’s something going on. Now, that “something” can be any number of things: a bet on a product, a reaction to an industry change, a tool to align with strategic execution, or just flat-out greed (the ‘dark arts’), but they are all reasonable, rational decisions from highly informed actors.
+
+
+
+
+
+The work has turned up some interesting names we like that tie into our other thematic trades.
+
+
+
+Companion to AI Diffusion
+
+The effects of AI have begun to propagate throughout the economy. This has resulted in new business models and pools of value. Management teams have noticed, and compensation has changed to align with this new reality. Yext (YEXT US) and Similarweb (SMWB US) are two names we think benefit from the consequences of agentic propagation.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Yext: Agentic Marketing Share Cannibal
+
+In an October 14, 2026 filing, with the stock trading around $7, the board of Yext approved a special grant to Chair and CEO Michael Walrath of 11 million stock options with a 10-year term, with 14 price tranches ranging from $21 to ~$88. Note that this grant still needs to be voted on by shareholders on December 22. This special award came after the annual grant in April, in which non-CEO officers received part of their annual compensation in the form of PSUs vesting at various milestones ranging from $9 to $20.
+
+
+
+
+
+All in all, these are aggressive, atypical grants, and we view them as a sign of confidence in the ability to execute going forward. The package is unusually exuberant. Even if the company is sold, the options pay nothing at a price below $21.
+
+
+
+But let’s get back to basics. Yext is a $710 million market cap business that sells annual software subscriptions disclosed in a single operating segment. Total ARR is about $440 million, and adjusted EBITDA is about $125 million over the past 12 months, making for a ~28% margin.
+
+The product is priced per location or per seat. The value of Yext comes from the list of facts it keeps for its customers’ locations and storefronts on Google, Apple Maps, Bing, Yelp, etc. These listings are over 40% of ARR (~$177 million). This core listings business has stagnated for a while, and incremental growth is coming from recent acquisitions.
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+The firm reports in one operating segment, so disclosure is opaque, but the strategy is simple. Management is giving up on the small customer base (<$50,000 segment) and focusing on large customers ($50,000+). Greater revenue on a fixed cost base will lead to higher margins, and enterprise customers also have additional opportunities to land and expand. It’s worth noting that in the latest report, the $50,000+ group added the most ARR in five quarters, which is an encouraging signal for additional growth over the next few quarters.
+
+
+
+
+
+The last major round of cost-cutting occurred in 2024 and management said in March 2026 that the cost reset is “largely behind us,” though GAAP sales and marketing still fell 22% year on year last quarter. In any case, it’s impossible to cut expenses to greatness; growth is needed.
+
+
+
+Management has been talking up the AI opportunity here pretty significantly. In the latest quarterly shareholder letter, they noted that the interest they’re seeing in the Scout agentic harness rivals anything they’ve seen in the
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+company’s history and that the firm is focused on building for ‘agentic marketing’ through the Scout MCP and other such tools. We view Yext as a clear beneficiary of changing search habits and an increasing share of search being cannibalized by AI recommendations. In the Q3 letter (December 8, 2026), management argued that verified data would become increasingly important as agents become more commonplace. This would make Yext’s existing database one source of truth in this new search framework.
+
+Customers have noted that the new tools help internal teams improve
+
+customer targeting. For example, Albertsons described being able to pull store and service data out of Yext through the MCP server, add Scout brand data, run that through their internal agentic setup, write local guide articles for every store, and then publish them back onto Yext-hosted webpages.
+
+The firm continues to make acquisitions aimed at AI search, with two acquisitions in 2026 alone (GoShine in June, which turned into Brand Scout, and Flamel in November, which runs ad campaigns on traditional and AI search).
+
+Valuation is undemanding at ~6x EBITDA with continuing repurchases and green shoots in new product launches. Furthermore, since FY23, 43% of shares outstanding as of that date have been retired, far offsetting the shares issued to staff, for a 25% net share count reduction.
+
+
+
+
+
+There are risks, of course. Organic revenue has been shrinking for three years, the disclosure is still quite poor (e.g., no Scout ARR disclosed), and there’s no guarantee that agentic workflows continue to grow.
+
+
+
+That said, we do believe Yext is a good way to get exposure to the thematic trend of AI search and agentic marketing workflows. Because the multiple is so undemanding, there’s an element here where all you need is one of its acquisitions or products to find serious product-market fit and drive an inflection that expands investor expectations of terminal value.
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+Similarweb: Traffic Data Provider for Agents
+
+Unlike Yext, which sees AI as a future growth driver, Similarweb is already seeing significant growth driven by AI, making it the purer expression of the thesis. Similarweb is a $706 million market cap business that estimates traffic and audiences of websites and apps. Roughly 80% of revenue comes from legacy subscription-based software purchased by marketing, strategy, and sales teams, while almost 20% is what management calls ‘AI-related revenue’, i.e., data sold by license or API to AI companies and enterprises and related GenAI visibility tools.
+
+Or Offer, co-founder and CEO for almost 20 years, stepped down, with Michael Akkerman taking over as CEO on November 2, 2026. Akkerman was
+
+given an equity package on November 16, 2026, with 20% of his ~$10 million equity award tied to PSUs that would vest based on the achievement of several stock price hurdles ranging from $15 to $30 in $5 increments. The same PSUs would also vest upon a termination without cause within 12 months following a change in control.
+
+
+
+
+
+Similarweb started off as a freemium market analytics business. The firm sits between a variety of data sources under other firms’ control (users, apps, app stores, etc.) and ad buyers. As such, the business is levered to data budgets, marketing budgets, as well as commercial regulatory rules like Google or Apple changes. Semrush, the closest competitor, now sits under Adobe. Since the launch of AI tools, a different search modality has begun to emerge from what was once an unassailable search paradigm. As of October 2026, AI Mode made up ~6.8% of Google searches in Similarweb’s data (Nectiv Digital analysis), a share that is only expected to grow. This new modality has increased the demand for new tools and data sources that Similarweb is working to provide. There is both a demand for high-quality, accurate data and for new ways to plug in, given the rise of agentic workflows at the customer level.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+Management is guiding FY26 to about $320 million in revenue and a 9.4% non-GAAP operating margin. The primary value driver here is large enterprise data contracts landing, expanding, and renewing as agentic demand for data grows. As with Yext, management is trying to grow big enterprise customer relationships while letting the small and medium customer book stagnate. Management noted on the November earnings call that bigger customers usually want API or MCP access as part of their deals, which echoes Yext’s commentary.
+
+
+
+
+
+Demand for easily accessible bucketfuls of data is reflected in the lagging results. The average customer pays ~$47,000 a year (per Q1 2026, the last quarter with a total count), while the 474 customers above $100,000 pay ~$464,000 on average (Q3 2026). They’ve also seen some success in signing clients up for multi-year contracts (now 66% of ARR). Operating income is improving too. GAAP EBIT turned positive in Q2 2026 and reached $3.1 million in Q3, while non-GAAP operating margin expanded to a record 12%. However, the reliance on big-ticket sales also cuts both ways: if those clients no longer feel like they need the data, the contraction will be messy and sharp. Remaining contract value did fall sequentially in Q3, which is something that will need to reverse for the thesis to work.
+
+
+
+Valuation is still fairly undemanding. As of the December 14, 2026 close, shares trade at ~11x FY27 consensus EBITDA. Yext’s margins are higher due to differences in philosophy around costs (e.g., Similarweb’s sales and marketing is ~40% vs. Yext’s ~30%), but both trade slightly under 2x EV/ARR (Similarweb 1.9x, Yext 1.8x).
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Ultimately, for both Similarweb and Yext, there’s a lot of uncertainty around terminal value and whether this AI agent-driven demand will persist into the future. Both stocks are optically cheap, and any indication of persistence could lead to meaningful uplift in the share price of both. The compensation packages of both management teams are betting on this.
+
+You can find our Governance and Compensation basket on the Citrindex
+
+portal here.
+
+
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+The Year of Discernment
+
+Last year, we signed off by dubbing 2026 the “Year of Maybe”. We think the questions investors begin to ask in 2027 get much weirder than capex estimates.
+
+● Does an agent have agency? ● Who decides creditworthiness? ● What is consciousness and suffering?
+
+Staying open-minded was the objective in 2026, while choosing a path will define 2027. We’re calling 2027 the Year of Discernment (and, with our attention spans, we’ll probably have a cleverer name by June).
+
+We’ve enjoyed a period of big ideas and bigger spending. A blueprint of the future has been priced, now it must be realised. Equity checks must be replaced with cash flow as the joy of capex becomes the burden of opex. The wheat and chaff will be separated as the “loadbearing” assumptions are forced to support weight.
+
+Our prediction is that this isn’t a broad “upside” vs. “downside” question, but one of separating falsifiable reality from fiction. There is plenty of fiction to sort – both bullish and bearish. We expect a year that will force investors to truly believe, and weigh them each on their conclusions.
+
+That is the point in the cycle where the winners are distinct from the losers. AI startups without a coherent go-to-market strategy. Neoclouds without contracted customers or a power hookup. Application software companies with an MCP that nobody uses.
+
+The same distinctions apply beyond AI: Comcast from Versant, Tilbury from Puig, collectors against flippers. The trades we’ve floated today draw that line.
+
+Wishing you a Merry Christmas and a happy New Year of investing ahead.
+
+Thanks for reading,
+
+Citrini
+
+
+
+In case you missed them – the Most Read Citrini pieces in 2026:
+
+1. THE 2028 GLOBAL INTELLIGENCE CRISIS
+
+2. Strait of Hormuz: A Citrini Field Trip
+
+3. State of the Themes
+
+4. Semis Memo: Supply Chain Inheritance
+
+5. State of the Themes: June 2026
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+27 Trades for 2027 Citrindex Portal Links
+
+No. Trades Basket Links / Trade Notes
+
+
+
+Artificial Intelligence
+
+
+
+1 Loading the Content Cannon Content Cannon basket
+
+2 Cheaper Memory Cheaper Memory basket
+
+3 Fading Scarcity Premiums Fading Scarcity Premiums
+
+basket
+
+4 Identity Verification Identity Verification basket
+
+
+
+5 Quiet Data Centers (STFU Trade) Quiet Data Centers basket
+
+6 Sovereign AI (or, the World’s Least Popular Bailout?) Sovereign AI basket
+
+
+
+7 Forgotten Marketplaces Forgotten Marketplaces basket
+
+
+
+Cyclical Turns
+
+
+
+8 Death of the Trading Card Trading Cards basket
+
+9 Where’s the Beef? Meat Packers basket
+
+
+
+10 Sun Belt Multifamily Sun Belt Multifamily basket
+
+11 Buying in Aggregate Aggs & Building Materials
+
+basket
+
+
+
+Healthcare & Life Science
+
+
+
+12 Gene Editing Gene Editing basket
+
+13 Dental Dental basket
+
+
+
+14 The Estrogen Economy Estrogen Economy basket
+
+
+
+Global Equities
+
+
+
+15 Europe’s Conflict Europe’s Conflict basket
+
+16 Swedish Real Estate Swedish Real Estate basket
+
+
+
+17 Godzilla’s Reboot Godzilla’s Reboot basket
+
+
+
+27 Trades for 2027
+
+
+
+
+
+Table of Contents
+
+
+
+
+
+Media & Entertainment
+
+
+
+18 Comcastaways Long Comcast / Short Versant
+
+basket
+
+
+
+19 On The Spectrum On The Spectrum basket
+
+20 Relegated Relegated basket
+
+
+
+Consumer
+
+
+
+21 Online Dating Online Dating basket
+
+
+
+22 Charlotte’s Web Founder Dependency basket
+
+
+
+Macro Trades
+
+
+
+23 BAAJA Blast BAAJA basket
+
+24 Send Money, Guns, and Lawyers Long SR3Z2028 100 calls
+
+
+
+25 China Devaluation USDCNY hitting 7 in 2027
+
+
+
+Special Situations
+
+
+
+26 Buffett STEW Buffett Stew basket
+
+27 Governance Grab Bag Governance and Compensation
+
+basket
+
+
+
+You can view the full list of 27TF27 baskets on the portal here.
+
+
+
+27 Trades for 2027
+
+ALL PERSONS RECEIVING THIS COMMUNICATION EXPRESSLY AGREE TO THE FOLLOWING DISCLAIMERS AS A PRECONDITION TO ACCESSING THE REPORT AND/OR AGREEING TO RECEIVE COMMUNICATIONS FOR ANY PURPOSE WHATSOEVER. Citrini Research Inc. (“Citrini Research”) presents this report for informational purposes only. Nothing herein shall be considered an offering of, a recommendation or a solicitation to buy securities or otherwise make an investment. Securities may only be offered or sold pursuant to registration of the securities or an exemption therefrom using proper offering documents and disclosures.
+
+
+
+Citrini Research may not be licensed to carry on regulated activities in your jurisdiction and, if not licensed, does not hold itself out as being able to do so. This publication and all opinions, projections and estimates therein constitute the opinion of the author as of the date of publication and are subject to change without notice. Citrini Research is under no obligation to update this information. You should therefore assume that Citrini Research will not update any fact, circumstance or opinion contained herein. Furthermore, Citrini Research reserves the right to make additions, deletions, or modifications to any publication, chart or model at any time without notice, advance or otherwise.
+
+All information, including ideas, data, charts, models, opinions and analysis of any kind, in this publication is provided “as is”, with no guarantee of completeness, accuracy, timeliness or results obtained from the use of this information, and without warranty of any kind. Citrini Research assumes no responsibility for errors, inaccuracies, misinformation or omissions in the contents of this publication. Past performance of any kind is not a guarantee of future results.
+
+References to a model portfolio or index and allocations of such a model refer to a hypothetical allocation of assets and not an actual portfolio.
+
+Citrini Research’s team members, managers and/or employees may have existing long or short positions in the securities mentioned herein and may purchase or sell such securities without notice in the future.
+
+Citrini Research will not be liable to anyone for any decision made or any action taken in reliance on the information provided by this publication. In no event shall Citrini Research be liable for any damages whatsoever, whether in an action of contract, negligence or other tort, arising out of or in connection with the use of any Citrini Research publication, chart, model, data, analysis, idea, opinion or content of any kind. Any content provided to subscribers by Citrini Research is proprietary and confidential and may not be copied, quoted, referenced, or distributed in any format without the express written approval of an authorized officer of Citrini Research. Prior to making any investment, you should consult with a professional financial advisor, legal and tax advisor to assist in due diligence as may be appropriate in determining the appropriateness of the risk associated with a particular investment. Copyright © 2026 Citrini Research Inc. (“Citrini Research”). All Rights Reserved.
+
+
+
+
+
