@@ -1,0 +1,1415 @@
+Welcome back.
+Today is the fifth lecture in our agent
+design series and the topic is money and
+time.
+For the last few weeks we've been
+asking, "How do I make my agent do the
+task well?" Today we ask a different
+question, "How do I make it do the task
+well without spending 10 times what it
+needs to and without making you wait an
+hour?" This matters more than it sounds.
+When you use quote code on a
+subscription, the cost is hidden from
+you. The moment you build your own agent
+and pay per token, which is exactly what
+you'll do in assignment three starting
+today, every wasted step shows up on a
+bill.
+So by the end of the day, I want you to
+be able to look at an agent run and say
+where the money went and which knob
+would bring it down.
+A few logistics first. Assignment three
+starts today and is much harder than the
+first two. There's a leaderboard with a
+limited number of submissions per day
+and no late days and it's worth 20% of
+your grade. So treat it like a midterm
+and start early. Also, we've reweighted
+the last two assignments. Assignment
+four is now worth 20 points and
+assignment five is worth 10 because
+assignment five overlapped too much with
+your course projects.
+Some lectures are moving earlier to fit
+those changes and sign up opens today
+for two bonus paper presentation
+lectures. And one serious note about
+your quote code session logs. Please
+update the logs for every session
+related to an assignment and do not edit
+them. Changing a session log is an
+academic integrity violation. We use
+those logs and in fact you'll see a lot
+of them in today's lecture.
+Here's the plan.
+The first and biggest part is cost
+effective agents, where cost comes from
+and the techniques that cut it plus how
+to make agents faster.
+Then a shorter part on agent
+architecture, meaning three different
+ways to structure a harness, and then a
+case study where we look at eight real
+coding agent harnesses and pick out the
+one or two ideas that make each of them
+unusual. At the end, I'll walk you
+through assignment three, which is where
+you'll put all of this into practice.
+So, cost-effective agents. Notice the
+line under the title. We're only talking
+about LM cost today.
+Running the sandbox, the CPU time for
+your tests, the storage, those cost
+money, too. But in practice for agents,
+the model bill is usually the big one.
+So, that's where we'll focus.
+Let me give you the example we'll carry
+through the whole lecture. Your agent is
+handed a repository with a bug in it.
+There's a failing test, and the job is
+to produce a patch that makes it pass
+without breaking anything else.
+That's exactly the kind of task in
+assignment three. I'll call it the bug
+fix task. Every technique today, I want
+you to ask, "What would this do to the
+bill for the bug fix task?"
+First, a quick refresher on the
+vocabulary because we'll need it
+precisely. A session is one conversation
+with the agent. Inside a session, there
+are turns. A turn starts when the user
+sends a message and ends when the agent
+replies to the user. And inside each
+turn, there are steps.
+A step is one model call, often followed
+by a tool call. So, for the bug fix
+task, you type fix the failing test
+once. That's one turn.
+But inside that turn, the agent might
+call the model, run the tests, call the
+model, read a file, call the model, edit
+the file, and so on.
+Those are the steps. Keep the three
+levels straight: sessions, turns, steps.
+The cost formula on the next slide is
+built out of exactly these pieces.
+Here's the formula, and it's the
+backbone of the whole first half.
+Total cost equals the number of users
+times sessions per user times turns per
+session times steps per turn times
+tokens per step times price per token.
+Now look at the labels on the right
+because they are the important part. The
+first two terms, users and sessions per
+user, you want to grow. That's adoption.
+That's people actually using your
+product. Nobody wants to cut costs by
+having fewer users.
+The middle three, turns per session,
+steps per turn, and tokens per step, you
+want to shrink. Those describe the
+agent's trajectory, meaning the path it
+takes through the task. A good agent
+takes fewer turns, fewer steps, and
+reads fewer tokens per step to get the
+same result. And the last one, price per
+token, you also want to shrink. That's
+the unit price and it's partly in your
+control through caching, batching, and
+choosing models, and partly in the hands
+of whoever serves the model, which is
+what part two of this course is about.
+What's nice about writing it as a
+product is that every technique today
+slots into one of these terms.
+And because they multiply, a two times
+cut in one term and a two times cut in
+another gives you four times overall.
+So, for the rest of this section, we'll
+go term by term from turns down to
+price.
+And we have real data on this from you.
+These charts come from the Claude code
+session logs you all submitted for
+assignments one and two. Start with
+turns per session. Look at the big
+numbers. 68% of sessions in assignment
+one and 75% in assignment two had only
+one prompt. One turn, done, done.
+And that's actually good. It means most
+of you start a fresh session for each
+task rather than piling everything into
+one long conversation. But look at the
+long tail in the chart where the curve
+creeps toward the right. A few sessions
+are marathons, over a hundred turns.
+And on the next slide, you'll see why
+those marathons are so expensive.
+Here's the key fact about turns.
+Turn calorie reads turns one through chi
+minus one. Every time you send a new
+message, the whole conversation so far
+goes back into the model.
+So, the total amount of reading grows
+with the square of the number of turns.
+Let me make that concrete.
+Say each turn adds about the same amount
+of text. With 10 turns, the model reads
+one chunk on turn one, two on turn two,
+and so on up to 10, which adds up to 55
+chunks.
+With 20 turns, it's 210.
+You double the turns and almost
+quadruple the reading. That's why the
+marathon sessions on the last slide
+matter so much more than their count
+suggests.
+So, why does a user come back for
+another turn?
+The slide gives three reasons.
+The agent had no plan and went the wrong
+way. It stopped early.
+Or it never checked its own work, so the
+user had to. And the three fixes match.
+Front-load planning, confirm the goal
+and the plan once before acting, so you
+don't discover halfway through that it
+misunderstood. Break the task into
+subtasks, each with a clear done check.
+And verify before handing back. Run the
+tests, look at the output, then reply.
+For the bug fix task, the worst version
+is the agent saying, "I think I fixed
+it." without running the test, and you
+typing, "Did you run the tests?" and
+then it still fails. That's three turns,
+each rereading everything before it. The
+goal at the bottom of the slide is the
+one to remember. Finish the task on its
+own, with no check-ins from the user.
+And in assignment three, there is no
+user at all. Nobody is going to type it
+still fails. Your agent has to catch
+that itself.
+Next term down, steps per turn. Again,
+from your logs.
+The median turn took three steps in
+assignment one and four in assignment
+two. That's low and the slide suggests a
+reason. Most of you had effort set to
+medium or high, which keeps the model
+fairly decisive. But again, look at the
+tail.
+Some turns run almost a thousand steps.
+About a model calls for one user
+message. In the legend, you can see the
+90th percentile was around 20 steps. So,
+those thousand step turns are rare, but
+each one costs as much as hundreds of
+normal turns.
+So, how do you cut steps?
+Look at the two rows at the top. In the
+first row, the agent does one thing per
+model call. Model, tool, model, tool,
+model, tool, model.
+Four model calls.
+In the second row, the agent plans
+first, then fires off three tool calls
+at once, then looks at all the results
+together. Two model calls for the same
+work.
+Why does that matter so much?
+The line at the bottom says it. Every
+model call rereads the full context. If
+the context is 200,000 tokens, each
+extra model call is another 200,000
+tokens read. So, cutting a model call is
+worth a lot more than cutting a few
+words from the prompt. There are three
+ways to do it. Batch independent calls.
+If the agent needs to read five files,
+read them in one step, not five. Reuse
+plans and skills. If you've solved this
+kind of thing before, replay what worked
+instead of figuring it out again. And
+load context up front. If you know which
+files matter, read them at the start
+rather than discovering them one step at
+a time. For the bug fix task, a typical
+wasteful run goes, run the tests, see
+the failure, read the test file, then
+read the source file it imports, then
+read the helper that file imports. Each
+of those is a separate model call.
+A better agency is the stack trace and
+reads all three files in one go. Same
+information, two fewer full rereads of
+the context.
+This slide is marked advanced, so I'll
+just give you the map. These are papers
+about reusing what an agent has already
+learned. On one side, skill libraries.
+Voyager from 2023 was a Minecraft agent
+that saved each skill it figured out as
+a piece of executable code, so next time
+it could just call it.
+On the other side, insights from
+experience.
+Expert extracts lessons in plain
+language from past tasks and recalls
+them later without retraining the model.
+Reasoning bank keeps strategies from
+both successful and failed runs. Then
+there are plan templates you can reuse
+and adapt, and memory systems like
+MemZero that store and update facts
+across conversations, which you saw in
+the memory lecture. But read the line at
+the bottom, because it's the honest
+part. Reuse only pays off when tasks
+recur, and keeping memory up to date
+costs something too, writing it,
+indexing it, cleaning out stale entries.
+A wrong outdated skill can send the
+agent down the wrong path, and then
+you've paid more, not less.
+Now the third term, tokens per step. How
+big is each model call? From your logs,
+the main agent's meeting step was about
+208,000 tokens in assignment one, and
+about 301,000 in assignment two. The
+90th percentile was 6 to 700,000.
+Every single step. Now look at the
+dashed lines in the chart. Those are sub
+agents.
+Their median is around 80,000 tokens,
+roughly a third of the main agent.
+That's the whole point of a sub agent
+from the multi agent lectures. It starts
+with a fresh, small context, does one
+job, and hands back a summary. So, when
+you delegate exploration to a sub agent,
+the expensive main context doesn't have
+to carry all that exploration around.
+And here's how it gets that big. This
+chart follows the main agent's context
+size as the steps go by. The horizontal
+axis is the step number on a log scale.
+You can see the context starts small and
+then climbs and climbs faster later. By
+around step 500, the context is about
+670,000 tokens in assignment one and
+650,000 in assignment two. This is the
+growing bars picture from lecture two
+again, now with real numbers. Every file
+read, every test log, every reply stays
+in there, and every latest step pays to
+read it again.
+Now, here's the most important chart of
+the first half. It splits each step's
+tokens by type. There are three types.
+Output, which is what the model writes,
+cash read, which is fresh input the
+model hasn't seen before, like a new
+tool result. That's also called fresh
+prefill. And cash read, which is the
+part of the context that's identical to
+the last call. So, the provider can
+reuse it from the prompt cache. Look at
+the green curve on the far right.
+That's cash reads with a median around
+150,000 tokens per step. The fresh
+input, the orange curve, has a median
+around 1,100. And output, the red curve,
+is around 400. Across all of assignment
+one, cash reads were 97.6%
+of all tokens. Now, the price side.
+The slide gives a typical ratio cost
+rate. To fresh input to output is about
+1 to 10 to 50. So, cost rates are by far
+the cheapest token, but do the math.
+Using Anthropic's standard multipliers,
+where a cost read is a tenth of the
+input price, a cost write is 1 and a
+quarter times, and output is five times,
+I get that the cost reads are still
+roughly 2/3 of the total bill. With
+fresh input and output splitting the
+rest. That's the claim from lecture two.
+Prefix cost reads dominate cost. And now
+you can see it in your own data. What
+does that tell you?
+It tells you where to aim. Making the
+model's replies shorter helps a little,
+but the big lever is how much context
+you carry, and how many times you reread
+it. That's the next slide.
+The line at the bottom is the principle.
+Tokens that stay in context are paid for
+again on every later step. So, a tool
+output that's 50,000 tokens isn't a
+50,000 token cost. If it stays in
+context for another 100 steps, it gets
+reread 100 times. The slide groups the
+fixes into three rows.
+The first row is about dropping what's
+stale. Truncate old tool results once
+the agent has used a test log. You can
+replace it with a short note like test
+output already used. And compact the
+history. Summarize old turns into a
+compact state, which is what Claude code
+does when the context fills up. The
+second row is about shrinking what comes
+in to begin with. Compress observations.
+When the test suite prints 2,000 lines,
+keep the failures and the error
+messages, not the whole log. And offload
+to files. If a tool produces a huge
+output, save it to a file and pass the
+agent a path. The agent can grep that
+file later if it needs to. The third row
+is about loading only what's needed.
+Retrieve selectively, so only the
+relevant tools and memories go into the
+prompt, not your whole catalog. And
+isolate exploration, send a sub-agent to
+explore, and have it return a summary
+instead of all its reads. For the bug
+fix task, picture the agent running the
+full test suite and getting a giant log.
+Without any of this, that log sits in
+the context for the rest of the run.
+With it, the agent keeps the three lines
+that say which assertion failed, and the
+rest goes to a file on disk.
+Another advanced map. Let me pick out
+the numbers that are worth remembering.
+On compressing agent history, ACON cut P
+context by 26 to 54%.
+But notice trace, which found that
+summaries can cause rework. The agent
+loses a detail in the summary and has to
+go find it again. On prompt compression,
+LLM Lingua can shrink prompts up to 20
+times, but the 2026 study found that
+kind of compression pays off only on
+long prompts.
+The bottom right is the one I'd read
+first.
+Anthropic's post on code execution with
+MCP describes an agent that moves a
+meeting transcript from Google Drive
+into Salesforce.
+With direct tool calls, the whole
+transcript flows through the model's
+context twice. If the agent writes code
+instead, the data stays in the code's
+environment, and the context use drops
+from about 150,000
+tokens to about 2,000. Same idea with
+tool search, which loads tool
+definitions only when needed. In
+Anthropic's example, that cut the tool
+definition tokens by about 85%. The
+lesson from both, keep bulk data out of
+the model's context when the model
+doesn't need to read it, and MemGPT on
+the left is worth knowing because it
+borrows from operating systems. It
+treats the context window like fast
+memory and external storage like disk,
+and moves things between them the way an
+operating system pages memory.
+Now, output tokens.
+They're a small share of the token count
+that each one is the most expensive
+token, and output is also what the user
+waits for because the model writes one
+token at a time.
+So, the advice is simple. Ask for less.
+On the left, prompt level constraints.
+Tell the model the length and format you
+want and what to skip. Answer in under
+100 words. Return only JSON. Don't
+restate the problem. A short system
+prompt like, "Be concise. Omit
+background unless requested." goes a
+long way. On the right, a hard cap in
+the API call like max_tokens = 300. Two
+catches here.
+First, a cap doesn't make the model
+concise.
+It just cuts it off, possibly in the
+middle of a sentence or in the middle of
+a JSON object, which is worse than
+useless for an agent because now the
+tool call won't parse.
+So, pair the cap with a prompt that asks
+for short output. Second, on reasoning
+models, the thinking counts toward the
+cap. If the model thinks for 280 tokens,
+you've got 20 left for the actual
+answer.
+Two more output levers.
+Force structured output. Require a
+schema that only has the fields you
+need, like an action and an argument.
+Restrict the allowed values so the model
+can't invent extra fields. For tool
+using agent, this is natural because any
+prose the model writes around the tool
+call is pure cost. Nobody reads it.
+Second, adaptive reasoning effort. Match
+the thinking budget to the step. Looking
+something up or reformatting text needs
+low effort. Planning to fix or debugging
+a confusing failure needs high effort.
+Most APIs let you set this as an effort
+level or a thinking token budget. For
+the bug fix task, the step where the
+agent decides why the test fails
+deserves high effort. The step where it
+reads a file it already knows it needs
+does not. One practical catch I want you
+to know about on an Problics API. If you
+change the top level effort setting
+between requests, the cache prefix is no
+longer reused.
+So, the next call pays full price for
+the whole context. Some newer models let
+you change effort per message precisely
+to avoid that. So, switching effort
+every step can cost you more than it
+saves unless your API supports it
+without breaking the cache.
+The advanced map for output. A few
+highlights.
+Chain of draft asks the model to think
+in short drafts rather than full
+sentences. Tactic and others give the
+model a reasoning token budget. On the
+structured output side, there's a
+warning worth knowing. The paper "Let me
+speak freely" found that forcing strict
+formats like JSON can hurt the model's
+reasoning. A common way around that is
+to let the model think freely first and
+only constrain the final answer. And on
+the bottom right, emit only what
+changes. A code agent that outputs a
+diff instead of rewriting the whole file
+saves a lot of output tokens. We'll see
+some harnesses that are built around
+exactly this in the case study.
+Last term, price per token. This chart
+shows prices relative to a normal input
+token on the called API. Output is five
+times. Base input is one. Batch input is
+half because with the batch API, you
+accept that your request may wait, and
+in exchange you get 50% off. A cached
+input token is a 10th, and the two
+discounts stack, so a cached input token
+in a batch costs a 20th. Two practical
+rules come out of this.
+One, keep a stable prefix.
+The cache only works if the beginning of
+your prompt is exactly the same as last
+time.
+So, put the things that don't change,
+the system prompt, the tool definitions,
+the early history at the front, and
+don't put anything that changes on every
+call, like a timestamp up there. One
+timestamp at the top of the system
+prompt, and every call misses the cache.
+Two, batch what can wait. Running your
+eval set overnight, backfills, bulk
+jobs, none of those need an answer in 2
+seconds. For the bun fixed task, the
+agent itself is interactive, so batching
+doesn't help the run.
+But the eval you run on 26 tasks to
+compare two versions of your agent, if
+the API allows it, that's batchable.
+The other way to lower price per token
+is to use a cheaper model for some of
+the work. This is called model routing,
+and there are three styles. Choose up
+front before generating anything. A
+router looks at the request and picks a
+model. Usually, the router is trained on
+preference data, meaning examples of
+which models answer people preferred.
+Route LM, which is on the next map,
+reports cutting cost by more than two
+times in some settings without losing
+quality. Escalate on failure. Try the
+cheap model first, and move up to the
+expensive one if a check fails.
+The check can be a learned scorer, the
+model verifying itself, or real feedback
+like, "Did the code run?" Reroute each
+step. As the trajectory grows, pick a
+model again at each step based on the
+history and the remaining budget. In
+some designs, a small orchestrator model
+calls the bigger models as if they were
+tools.
+Now, read the right bar at the bottom
+because it's the whole difficulty. One
+cheap planning mistake can waste many
+later actions. If the cheap model
+misreads the stack trace and decides the
+bug is in the wrong file, every step
+after that is wasted and you may end up
+spending more than if you'd used the
+strong model from the start. The reading
+puts this nicely. The question isn't, is
+this prompt hard?
+It's will a stronger model here change
+the final result enough to pay for
+itself?
+And there is a whole set of techniques
+that lower price per token that you
+won't do from inside or agent. They
+happen in the model and in the serving
+system.
+On the model side, mixture of experts,
+quantization, pruning, distillation, and
+fine-tuning a model for your specific
+workload. On the serving engine,
+speculative decoding, KV cache
+optimization, smarter request
+scheduling. And then hardware, faster
+kernels and specialized chips. That's
+the next part of the course starting
+October 19th. For now, just know that
+they exist and that they lower the price
+per token term of our formula.
+The advanced map for price. On prefix
+caching, VLLMs, paged attention, and
+S-LoRA's redix attention are the two
+systems you'll study in detail in part
+two. On routing, Route LLM chooses up
+front. ProgLT from 2023 is the classic
+cascade and it reported matching GPT-4's
+performance at up to 98% lower cost on
+its benchmarks. Auto mix uses the model
+checking itself. Echo assistant uses
+execution feedback. And tool
+orchestrator trains a small orchestrator
+that calls bigger models when it needs
+them.
+Now, here's where it gets interesting.
+Every saving we've talked about has a
+counter cost, a new cost that shows up
+because of the saving. Let's go through
+the four on the slide. Compaction versus
+reconstruction. You summarize the
+history to save tokens, but the summary
+dropped the contents of a file and three
+steps later the agent needs that file
+and rereads it. Also, the summary erases
+the old context so the prompt prefix
+changes and the cache has to be rebuilt.
+Routing versus longer failures. A cheap
+model's bad plan can add many steps or
+cause a failed attempt, which we just
+saw. Sub agents versus duplicated
+contexts.
+Each sub agent starts fresh, which is
+good, but that means each one rereads
+the shared instructions and files. Five
+sub agents, five copies of the setup.
+Speculation versus wasted work. We'll
+get to speculation in the speed section.
+But the short version, when the agent
+guesses wrong, it burns tokens on the
+wrong guess and can compete for the same
+tools. So the equation at the bottom is
+the one to live by. Net saving equals
+gross saving minus counter cost. And
+measure both on the same tasks. The
+reading has a nice example of why.
+On the same 100 tasks, a baseline spends
+$120 and succeeds 80 times. So $1.50 per
+success.
+A cheaper version spends $90 and
+succeeds 75 times, $1.20 per success.
+Looks better,
+but it lost five tasks.
+If you need at least 80% success, the
+cheaper one doesn't qualify at all. So
+don't just compare a single ratio. Look
+at which tasks you gained and which you
+lost.
+One more cost control, and it's the one
+that protects you from disasters. Cap
+each task's budget and stop when
+progress stalls. Look at the table on
+the left. You set limits per task on
+dollars, model calls, tool time, and
+retries per step. The example numbers
+are just illustrations. $10, 80 calls,
+15 minutes, two retries. How do you pick
+real numbers? The slide suggestion is to
+look at traced runs and set the limit at
+around two times the 95th percentile of
+successful tasks. That way, almost every
+task that's going to succeed has room to
+succeed, and the ones that blow way past
+that are probably stuck. On the right
+are the stopping rules.
+Stop when the bear fire passes,
+obviously.
+Stop when there's been no new passing
+test in N steps. Stop when the same
+error repeats.
+And when a limit hits, don't just crash.
+Hand off with a summary of what was
+tried. Remember those thousand-step
+turns from your logs?
+This is the fix.
+The red ball says it, a stopped task
+with a summary costs less than a runaway
+one. And for assignment three, this
+isn't optional. There's a hard $10 limit
+per run. So, one bug-fixed task that
+loops forever can eat the budget for all
+the others.
+And here's the question you should ask
+before any of the above. Do you need an
+LLM at all? If the steps are the same
+every time, have the LLM write the
+script once, and then just run the
+script. If the input has a fixed format,
+parse it with rules.
+Like regular expressions or apostle.
+Those cost nothing per call. If you need
+a narrow label or a score, train a small
+classifier, like a gradient-boosted
+tree. And if the workflow is fixed and
+needs little reasoning, script the
+workflow and call the LLM only at the
+steps that actually need it. For the
+bug-fixed task, find the failing test
+name in the test output is a regular
+expression, not a model call.
+Run the test suite after every edit is a
+fixed step your harness can just do
+without asking the model whether it
+should. Save the model for the parts
+that need judgement, like figuring out
+why the test fails. The line at the
+bottom, reach for an LLM only when a
+step needs reasoning.
+So, that's cost. Now, let's talk about
+speed.
+Notice the subtitle, faster agents are
+usually, but not always, cheaper.
+Usually, because a lot of time is spent
+in model calls, so fewer and smaller
+calls are both faster and cheaper. Not
+always, because some speed ups, like
+running work in parallel or guessing
+ahead, buy time by spending more tokens.
+We'll go through five ways to speed up,
+faster serving, better orchestration,
+faster tools, parallel work, and
+speculative actions.
+First, a mental model.
+Look at the top row.
+If an agent does everything one after
+another, the total time is roughly the
+sum of every step, waiting in a queue,
+setup, pre-fill, which means the model
+reading the input, then reasoning, then
+tools, then the orchestration overhead
+in between. Now, look at the bottom.
+If the agent plans, then runs two
+workers in parallel, then merges, the
+total time is the critical path. The
+critical path is the longest chain of
+things that have to happen one after the
+other. Here, it's plan then worker B,
+because it's the slower worker, then
+merge. That's the red part.
+Worker A finishing early doesn't help at
+all. So, if you want to go faster, you
+have to shorten the red path, not just
+any step. And the two boxes on the right
+are the catches. Cheaper can be slower.
+A small model is faster per call, but it
+might take more steps to get there.
+Parallel costs more, you wait less, but
+two workers use more total tokens than
+one.
+The first way to go faster, the good
+news is that everything from the cost
+section also cuts latency. Fewer turns
+means less waiting on the user and less
+re-reading.
+Fewer steps means fewer model calls,
+each of which takes seconds. Fewer
+tokens means less pre-fill and less
+output to generate. And cheaper serving,
+like caching and smaller models, is
+usually also faster serving, since a
+cache hit skips the work of reading that
+part of the prompt again. So, you
+already know half of the section.
+Second, improve orchestration, meaning
+how the harness strings the steps
+together. Four ideas.
+Acing execution, start the next step
+while a tool call is still running if it
+doesn't depend on that result.
+Persistent sessions, keep one shell, one
+browser open across steps instead of
+starting the new one every time.
+Starting a fresh shell and reactivating
+an environment on every command adds up
+fast. Stream and pipeline, start the
+tool call before the model has finished
+its whole response.
+The moment the model has submitted a
+complete tool call, you can start
+running it even if it's still writing
+more.
+And collocate services, run the tools on
+the same machine as the model or at
+least close to it, so you're not paying
+network round trips on every step.
+Third, speed up the tools themselves.
+Look at the bar at the top, builds,
+tests, and page loads can take longer
+than the model call.
+For the bug fix task, if the test suite
+takes 4 minutes and the model call takes
+10 seconds, no amount of model tuning
+will matter much.
+So, cache tool results. If the agent
+reads the same file or runs the same
+search twice, return the cached answer.
+Use faster hardware. Run heavy compute
+on a server, not on a laptop. Use better
+tools, a faster test runner, or running
+only the test that's failing instead of
+the whole suite. And fail fast. Put a
+timeout on tool calls because a hung
+call can block the whole run.
+The red bar at the bottom is the habit I
+want you to build. Measure tool time per
+step before tuning the model. You might
+find that half your run is spent waiting
+on pip install.
+Fourth, parallelize.
+The picture is simple. Reading three
+files one after another takes three
+weights.
+Reading them in parallel takes one.
+Same work, a third of the weight.
+There are two levels.
+Parallel tool calls. Issue independent
+calls in one step, which we already saw
+saves model calls, too.
+And parallel sub agents. Split
+independent subtasks. Let each one work
+on its own, and merge their summaries.
+But read the warning at the bottom.
+Only independent work can run in
+parallel. If two sub agents both edit
+the same file, you need a merge step,
+and that merge can fail.
+In the bug fix task, reading the test
+file, the source file, and the config
+file at once is safe. Having two sub
+agents each patch the same function is
+not.
+Fifth, and this is the newest idea,
+speculative actions. If you know
+speculative decoding or speculative
+execution in CPUs, this is the same
+trick at the level of agent actions.
+Three steps.
+Predict. A cheap model or some other
+cheap method guesses what the agent's
+next action will be.
+Run early. Start executing that guess
+while the main model is still thinking.
+Compare. When the main model finally
+says what it wants to do, check it
+against the guess. If the guess matches,
+the result is already there and you skip
+the wait. If the guess misses, you throw
+it away and all you lost is one wasted
+call. The right boss says when it pays
+off, when guesses are often right and
+when actions can be undone. Reading a
+file or running a search is safe to just
+speculate on.
+Pushing to a remote branch or sending an
+email is not because you can't throw
+that away. How well does it work?
+The Speculative Actions paper reports
+predicting the next action correctly up
+to about 55% of the time and cutting
+end-to-end latency by up to about 20%.
+So, it's useful, but it's not magic. And
+the open question at the bottom is a
+real research question, maybe a project
+for some of you. How do you schedule
+speculative calls under limited GPU,
+CPU, and API budgets so that the time
+saved on the critical path is worth more
+than the work wasted?
+These next three slides are advanced, so
+I'll go quickly.
+This one shows what gets speculated from
+small to big. At the smallest, you just
+guess which tool comes next.
+Then the tool plus its arguments.
+Then any next action including an API
+response. Then several possible branches
+at once.
+And at the biggest, a whole multi-step
+trajectory executed ahead of time and
+committed if it turns out to be right.
+The bigger the guess, the more time you
+can save and the more you lose when it's
+wrong.
+And this one is where the predictions
+come from. A small draft model can
+predict what the big model will do. Or
+the same model can fork early and
+predict its own later tool call, which
+is called self-speculation.
+Or you can use history. Past traces tell
+you that after a search, a page visit
+usually follows. At the bottom, there's
+a scale from lossless to lossy.
+Lossless means you always check the
+guess before keeping its result. So, the
+final outcome is exactly what you'd get
+without speculation, only faster. Lossy
+systems skip some checks to go faster
+and accept that the result might
+occasionally differ.
+Two concrete examples.
+On the left, PAST predicts the next tool
+from past traces.
+Once the agent starts a search, the
+trace pattern says a page visit usually
+comes next. And the URL to visit can be
+filled in from the search result itself.
+So, the visit starts while the model is
+still writing its response. On the
+right, as Pork has the model predict its
+own tool call. The observation is that
+while the model is thinking for 2,000
+tokens, it's often clear early on which
+tool it's going to call. So, a fault
+early probe launches that call and by
+the time the main model actually emits
+the tool call, the result is waiting for
+it. For a bug fix task, a natural place
+for this is the test run. After almost
+every edit, the next action is run the
+failing test.
+You could start that run the moment the
+edit lands, and if the model asks for
+it, it's already done.
+To close the cost and speed section,
+here's the process that ties it
+together. It's a loop. One, run in
+profile, log every call, every token
+count, every tool call, and every
+weight. Two, measure, figure out where
+the cost and the latency actually come
+from.
+Three, change one thing, compaction or
+routing or caching or parallelism. Just
+one, so you know what caused the
+difference.
+Four, re-evaluate on the same tasks,
+success rate, spend, and 95th percentile
+latency. Then repeat. Change one thing
+at a time is the part people skip. If
+you add compaction and routing and
+parallelism all at once and your success
+rate drops, you have no idea which one
+broke it. The slide says to remember
+this for assignment four and it applies
+to assignment three right now, too.
+Let's switch gears.
+The second part of today is about agent
+architecture, meaning how you structure
+the harness itself. We look at three
+styles: monolithic, modular, and
+microkernel.
+Here are the three side by side. On the
+left, a monolithic harness. Everything
+lives in one program. Memory, tools,
+context, planning, execution, all inside
+the agent. In the middle, a modular
+harness. The agent still runs the loop,
+but it reaches each component through an
+interface, a memory provider, a tool
+provider, a context provider, a sandbox
+provider.
+On the right, an agent microkernel. A
+small runtime only handles coordination,
+things like state, scheduling, and
+security, and the actual capabilities,
+memory, tools, execution, are separate
+services it talks to through standard
+protocols. The word microkernel comes
+from operating systems.
+There, a microkernel [clears throat]
+keeps only the bare minimum inside the
+kernel, like managing memory addresses,
+threads, and messages between processes,
+and pushes things like device drivers
+and file systems out into separate
+programs. Same idea here.
+The red bar is the summary. As you go
+left to right, responsibility moves out
+of the agent, first from code into
+interfaces, then from interfaces into
+services.
+The monolithic harness. Look at the code
+on the left.
+One class coding agent creates its own
+memory, tools, context manager, planner,
+and executor.
+The run loop plans an action, executes
+it, updates the context, and repeats
+until done. The advantages are real.
+It's simple to write and debug.
+There's almost no communication overhead
+because everything is a function call.
+Sharing state is trivial.
+And it's fast.
+The disadvantages show up as it grows.
+It's hard to swap out one piece because
+everything is tangled together. You
+can't easily share infrastructure like
+one sandbox pool across many agents.
+And isolation is hard to enforce if the
+executor runs code in the same process
+as the agent. A bad command can reach
+everything the agent can reach. Your
+assignment two agent was almost
+certainly built like this, and that was
+the right choice for it.
+The modular harness.
+Now, the agent is built by passing in
+providers, a Redis memory, MCP tools, a
+sliding window context, a Docker
+sandbox. Look at the comment in the
+code.
+If you want to switch from Docker to
+Firecracker, which is a lightweight
+machine, you swap one provider. The
+agent doesn't change. The diagram
+underneath shows the difference. In the
+monolith, the agent talks directly to
+its built-in memory. In the modular
+version, it talks to a memory provider
+interface, and behind that interface is
+Redis or whatever you plug in.
+So, it's easier to replace parts, easier
+to test, and third parties can plug in
+their own implementations.
+But, the controller still owns the whole
+life cycle. So, the coordination logic
+grows complicated. Failures can still
+spread since everything runs under one
+controller. And if you want to tune two
+components together, say the context
+provider and the memory provider, you
+end up editing the controller anyway.
+The agent microkernel.
+Now, the runtime at the top is small.
+It keeps state, coordination,
+scheduling, and security. It talks
+through a standard protocol to separate
+services, a memory service backed by a
+database, a tool service backed by tool
+APIs, an execution service backed by
+sandboxes. And those services can run in
+separate containers or even separate
+machines. Advantages: Each service can
+scale on its own. So, if you need a
+thousand sandboxes, but only one memory
+database, that's fine. Faults are
+isolated, so crashing sandbox doesn't
+take down the runtime. And the
+infrastructure can be shared and managed
+centrally across many agents.
+Disadvantages: Every call is now a
+network call, so there's more overhead.
+There are more ways for things to fail,
+like timeouts and partial failures.
+Debugging end-to-end is harder because
+one action touches several services. And
+you need standard protocols and life
+cycles that everybody agrees on.
+Here's one concrete operation in all
+three styles, running one Python
+snippet. In the monolith, the agent just
+executes Python locally.
+Fewest the hops, but it's hard to
+isolate. In the modular harness, the
+agent calls the sandbox provider's run
+method, and the provider executes it.
+You can swap the provider without
+touching the agent. In the microkernel,
+the agent runtime sends an execution
+request to the execution service, which
+allocates a sandbox, runs the code, and
+returns the result. The key difference
+is in the red bar.
+In the microkernel, the execution
+service owns allocation, isolation, and
+the sandbox life cycle. The agent
+doesn't even know how sandboxes are
+created. Keep this picture in mind
+because the assignment three framework
+at the end of today looks a lot like the
+right-hand column. Your agent sends HTTP
+requests to a sandbox running in a
+different container.
+This table puts the comparison in one
+place, and I won't read it.
+The bottom row is the takeaway.
+Monolithic fits standalone agents.
+Modular fits agent frameworks, where you
+want people to plug in their own pieces.
+Microkernel fits multi-agent
+infrastructure, where many agents share
+sandboxes, memory, and tools at scale.
+The title says what you're trading. The
+microkernel gives up simplicity and low
+overhead to get isolation, sharing, and
+scale.
+None of them is the right answer for
+every case.
+Now, the case study.
+Here are eight real coding agent
+harnesses.
+Claude Code from Anthropic, which you
+know. Codex CLI from OpenAI, written in
+Rust.
+Deep Seek's harness.
+Open Code from the SST team. Pi, by
+Mario Zechner.
+Oh My Pi, a fork of Pi.
+Open Claw, an assistant that talks
+through chat apps. And Hermes Agent from
+News Research. Each card has a one-line
+description of its design philosophy.
+Claude Code is a policy layer and tight
+hooks around Claude. Codex is sandbox
+first, ask second. Deep Seek's is
+everything is a plugin, even the loop.
+And so on. For the next few slides, I'll
+pick the ideas from each that you won't
+find in the others, and I'll keep asking
+what they'd mean for the bug fix task.
+We covered Claude Code in detail in
+lecture two, so we'll skip it here.
+Codex CL.
+Two unique ideas.
+First, sandbox before approval. Commands
+run in a sandbox with no network access,
+and the agent only asks you for approval
+when it needs to call outside the
+sandbox. Compare that to the permission
+prompts from lecture two. Instead of
+asking, "May I run this command?" 20
+times, the sandbox makes most commands
+safe to run without asking. Fewer
+interruptions and fewer user turns.
+Second, patches that obey a grammar.
+Edits are written in a patch format
+defined by a formal grammar written in a
+tool called Lark, which the harness
+checks.
+Then the harness matches each chunk of
+the patch against the file in four
+passes, starting strict and getting more
+forgiving, so that small differences
+like white space don't make an edit
+fail.
+That matters for cost, because a failed
+edit means another model call to try
+again.
+Deep Sea's harness.
+Three ideas.
+First, the loop itself is a plugin. Not
+just tools, but the loop, the model
+adapters, the log, and the approvals are
+all plugins, and layers of YAML
+configuration can replace any of them.
+That's the modular style pushed as far
+as it goes. Second, requests are built
+from a log. Each request to the model is
+a frozen view of the session log, and
+the harness only ever appends to that
+log, never edits it. Think about what
+that does to the prompt cache.
+If you only append, the beginning of
+every request is identical to the last
+one, so the prefix stays stable and
+keeps hitting the cache.
+Third, compare and swap edits.
+An edit fails if the file has changed
+since the model last read it.
+That protects you from the agent editing
+a stale version of a file. For example,
+when two sub agents work at once, or the
+user changed the file in the meantime.
+Open code. First, the harness is a
+server.
+The terminal interface, the SDKs, and
+the web app are all thin clients talking
+to the same HTTP server described with
+an OpenAPI spec. So, one session can be
+driven from several places.
+Second, fuzzy edits with a size limit.
+It has nine replacement strategies going
+from exact match down to matching on
+anchor lines. That makes edits more
+likely to land.
+But the harness rejects fuzzy matches
+that are too large because a fuzzy match
+over 50 lines could quietly replace the
+wrong code.
+Third, a snapshot at each step kept in
+the shadow Git repository.
+So, when you type undo, it restores the
+actual files, not just the chat history.
+For the bug fix task, that means a bad
+edit three steps ago can be rolled back
+cleanly.
+Pi.
+First, a minimal core.
+The core has four tools, a no MCP, no
+sub-agents, no approvals. Everything
+else comes from extensions. That's the
+microkernel spirit applied to a coding
+agent. Second, and this one connects
+directly to today, cash warming with a
+price check. Remember that a prompt cash
+expires after a while if it isn't used.
+Pi can send small keep-alive requests to
+keep the cash warm, but only when the
+expected saving is at least 5 cents. In
+other words, it does the cost math
+before spending money to save money.
+Third, Pi's model library, PiAI,
+supports 42 providers across 10
+different API formats, and three other
+projects reuse Pi's code. Oh my Pi on
+the next slide is a fork of Pi.
+Oh my Pi.
+First, hash line edits. Each edit refers
+to a short four hex digit tag for the
+file and line numbers. So, the model
+doesn't have to type out the old text
+again to say what it's replacing. Think
+about the output token section.
+In a normal search and replace edit, the
+model has to repeat the old code word
+for word, which is pure output cost.
+Here, it just points at the lines.
+Second, the IDE lives inside the
+process. One shell stays open for all
+calls, which is the persistent sessions
+idea from the orchestration slide. And
+native tools give search syntax tree
+queries, a language server, and the
+debugger. Third, two unusual context
+methods. Snap compacts turns old history
+into images, which is a different way to
+compress context. And TTSR watches the
+output, and when a pattern you defined
+with a regular expression shows up,
+stops the model and tries again.
+Open Claw is less of a coding agent and
+more of a personal assistant you reach
+through chat apps. First, a chat gateway
+with Q lanes. Messages from 27 chat
+channels go into one lane per session,
+and a Q mode controls what happens with
+messages that arrive while the agent is
+in the middle of a run. Second, memory
+before compaction. Before it compacts,
+it runs a silent turn where the agent
+writes stated notes, so the important
+things are saved before the summary
+throws details away. That's a direct
+answer to the compaction counter cost we
+talked about. And recall uses full text
+search and vector search together.
+Third, security. Francis isolates
+untrusted text. Reading something from
+the network marks the turn as tainted,
+and the agent watches for secret
+sentinel values that should never leave.
+That's a preview of Nick's lecture on
+safety.
+Hermes agent.
+First, a fork that learns.
+A background copy of the agent looks at
+turns it's been nudged on, and then
+edits its own memory and skills. That's
+the skill reuse idea from earlier, done
+automatically. Second, the earliest
+compaction of the eight. It starts
+compacting at 50% of the context window.
+That keeps every step cheaper, and
+compacts more often, so it pays more of
+the reconstruction counter cost. Third,
+save before execution.
+The agent writes each tool call to the
+session database before any side effect
+happens.
+So, if it crashes in the middle of an
+action, you know exactly what it was
+trying to do. That connects back to the
+reliability lecture. Let's step back and
+look at the pattern across all eight.
+Many of these unique ideas are cost and
+speed ideas in disguise. Append only
+logs for cash hits, line references to
+save output tokens, cash warming with
+the price check, early compaction,
+persistent shells. The harness is where
+those savings get built.
+Next class is agent safety and security
+and self-evolving harnesses. Now, let's
+turn to assignment three.
+Assignment three is called mods opt and
+the subtitle is harness competition. The
+idea is to make every token count.
+You'll build a coding agent and you'll
+be ranked not just on how many tasks it
+solves, but on how much money and time
+it spends per solved task. Everything
+from the first half of today is fair
+game.
+Here's the setup.
+There are 26 tasks running in three
+types of containers.
+Your agent and the task live in separate
+containers and your agent reaches the
+task through HTTP requests. Evaluation
+is offline. The only thing your agent
+can reach on the network is the course
+API at api.cs2680.com,
+which is where your model calls go.
+Look at the diagram. Your agent
+container holds your code, the loop,
+prompts, tools, sub agents, and memory.
+It sends HTTP requests to a sandbox
+server in the task container, which can
+execute commands and read and write
+files in a repository at the task
+starting commit. Sound familiar?
+It's the right-hand column of the Python
+snippet slide. Your agent doesn't run
+code locally. It asks a separate service
+to
+the workflow.
+The dispatcher passes the task
+information to your agent. Your agent
+works on the task and produces a patch.
+The patch is evaluated in a separate
+grading container, a fresh copy of the
+task with your patch and the hidden
+tests, and the result is sent back to
+your agent. At most five tasks run in
+parallel.
+Notice that last part. Five at once
+means you can work on five bug fix tasks
+at the same time. And if your agent is
+slow, you're paying in wall clock time
+across the whole set.
+The limits.
+You get three models, expert, standard,
+and starter.
+That's your model routing decision from
+slide 22, right there. Do you use expert
+for everything or starter for the easy
+steps and expert only for planning and
+debugging? Time limits, 35 minutes per
+value at call and 4 hours in total. Cost
+limits, $30 per day and $10 per run. So,
+the budget caps from slide 26 aren't
+advised anymore. A runaway agent will
+hit them and then your run is over.
+The code structure.
+There are scripts to generate your
+session logs, so please run those.
+The SRC folder holds your agent logic
+and sandbox requests and you zip it up.
+That zip is the only thing uploaded to
+the leaderboard. The dispatcher and
+evaluation scripts are the same ones the
+leaderboard uses, so don't modify them
+for local testing or your local results
+won't match.
+Leaderboard submission.
+You log in with the email on Canvas and
+the password format shown on the slide,
+and you submit your SRC zip. Only one
+submission can be in the queue at a
+time, so cancel one if it doesn't look
+promising. But be careful, a canceled
+submission still counts towards your
+daily submissions and still uses up your
+daily budget. You'll measure it on three
+things: the number of tasks solved, the
+cost per solved task, and the time per
+solved task. Those are exactly the three
+things this lecture has been about:
+success, cost, and latency.
+And grading.
+The leaderboard uses a skyline over
+those three metrics. A skyline here
+means the set of submissions that nobody
+beats on all three at once. The picture
+on the right shows layers of dots, one
+layer per skyline, and the submissions
+rank counts everyone ahead of it. So,
+ties are possible, like 1 1 1 4. You
+need to solve at least seven tasks to be
+ranked. There's a baseline of 16 tasks
+solved. Your leaderboard score is 81
+minus your rank, but if any of your
+submissions reaches the baseline, you
+get at least 50. The leaderboard is
+worth 80 points plus 10 for your
+write-up and 10 for a video. So, here's
+my advice, tying it all together.
+First, get the 16 solved tasks because
+that guarantees you the floor. Then, run
+the loop from slide 38. Profile your
+agent, find where the tokens go, change
+one thing, and rerun on the same tasks.
+Your logs will probably look a lot like
+the ones I showed you today.
+Mostly cache reads, a long tail of
+runaway turns. Cap the runaways, keep
+the context lean, keep the prefix
+stable, and route the routine steps to
+the cheaper model. Good luck and start
+early.

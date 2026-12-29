@@ -1,0 +1,970 @@
+Welcome back. Today is the third lecture
+in our agent design block and it covers
+two things that sound separate but turn
+out to be closely connected. Memory and
+reliability. Memory is about what an
+agent carries from one moment to the
+next. Reliability is about what happens
+when something in that chain goes wrong.
+And as you'll see, a lot of reliability
+problems are really memory problems in
+disguise.
+A bit of logistics first. Office hours
+are this Thursday afternoon and the
+final project poster session is the
+morning of December 7th. So if that time
+doesn't work for you, tell us this week
+and their new reference notes on the
+course site like the one on agent
+evaluation. They're AI generated, but I
+picked the topics and the TFS and I
+reviewed them. Here's the plan. We'll
+finish a bit of multi- aent design from
+last time, then spend most of the
+lecture on agent memory and close with
+agent reliability, the different ways
+agents fail and what you can do about
+each one.
+This is where we pick up the multi- aent
+material from last lecture. So, I'm
+working from that deck for a few
+minutes. The one idea to carry forward
+is that every handoff between agents is
+a place where information can get lost,
+which is exactly what today's two topics
+are about.
+So, agent memory, the subtitle says it
+well. Persistent state beyond the
+context window. Let me set up the two
+things on the left because people mix
+them up. The context window is
+everything the model sees on this one
+call its temporary working state. When
+the session ends or when compaction
+summarizes it away, it's gone. The
+memory store is something else. It state
+that survives across interactions,
+across sessions, across days, sometimes
+across different agents. Now look at the
+diagram on the right. The user talks to
+the agent harness. The harness talks to
+the ALM and the memory store hangs off
+the harness, not off the model. That
+placement matters. The model itself has
+no memory between calls. Every call
+starts from nothing. So, anything that
+feels like the agent remembering you is
+the harness reading something out of a
+store and putting it into the prompt.
+Let me give you the example we'll use
+for the whole memory part of today. And
+it's the one on the slides. Imagine you
+have a coding agent that helps you on a
+project that served language models. In
+April, the project serves its models
+with V LLM. Then in June, your team
+moves serving from VLLL M to Estrel.
+Those are two popular open-source
+serving engines. And we'll study both in
+the second half of the course. Simple
+fact, right? We moved serving from VLM
+to SG Lang. But watch how many decisions
+hide inside storing that one sentence
+and using it correctly two months later.
+The slide is the map for the next 10 or
+so slides. It's a list of questions and
+next to each one is the operation it
+turns into. Is it worth keeping? That's
+the decision to write or skip. What
+should it become? That's how you encode
+and organize it. Where should it live?
+That's the storage back end. Does this
+task need it? That's retrieval. What
+broader lesson follows? That's
+reflection. turning many small
+observations into something more
+general. And is it still valid? That's
+keeping, updating, or deleting. And at
+the bottom, there's one more question
+that cuts across all of them. Who owns
+the memory? We'll get to that one near
+the end. You'll see this row of
+questions as a little bar at the bottom
+of the next few slides with a current
+one highlighted so you always know where
+we are.
+First question, when should something
+become memory at all? The easy answer is
+save everything. Write every interaction
+to the store. You'll never miss
+anything. That's the top of the arrow on
+the left. High recall. Recall here means
+of all the things that turn out to
+matter later, how many did you save?
+Saving everything gives you great
+recall. But the red banner says what
+goes wrong. Writing everything raises
+recall and noise together. If every
+message goes in, then when you search
+the store later, the line we move to
+Esther Lang is buried among thousands of
+lines like thanks. And can you rerun
+that? The bottom of the arrow is
+selective writing, which gives you high
+precision. What you saved is mostly
+worth having. On the right are four ways
+to decide what to write, roughly from
+cheapest to smartest. The simplest is an
+explicit user request. The user says
+remember this and you write it very
+precise but users rarely say it. Next
+deterministic rules or heruristics like
+save anything that mentions a config
+file or a version number. Then a small
+classifier, a cheap model trained to
+answer one question. Is this message
+memorable? And last, a periodic LLM
+review, where every so often a model
+reads through recent history and decides
+what deserves to be kept. You've already
+met two of these in cloud code from
+lecture 2. You can tell it to remember
+something, which is the explicit
+request, and its automemory has the
+model itself decide to save notes as it
+works. Most real systems mix several of
+these.
+Second question, once you've decided to
+keep something, what should it become?
+There are four common shapes and the
+slide shows our estan fact in each one.
+The first is raw events or episodes. You
+store the original sentence exactly as
+it was said. We moved serving from BLM
+to SG Lang. Nothing is lost, which is
+great, but raw locks are big and
+repetitive. The second is an
+unstructured summary. uses glang for
+model serving much shorter. But notice
+what got lost. The summary no longer
+says it used to be VLLM or that there
+was a move at all. If someone later asks
+why are old benchmarks from a different
+engine, the summary can't help. The
+third is structured state like a little
+JSON record with a field called serving
+engine set to slang. Now you can query
+it exactly. But a schema is a box and
+anything that doesn't fit a field you
+panned for has nowhere to go. The fourth
+is a knowledge graph, an entity project
+connected by an edge labeled USES to
+another entity estong. A graph is good
+at relationships between things and at
+tracking how they change over time,
+which will matter in a few slides. The
+slide says hands up. So ask yourself
+which one would you pick? The honest
+answer is that it depends on how the
+memory will be read later and many
+systems keep more than one. A common
+pattern is to keep the raw episode as
+the source of truth and derive the
+shorter forms from it. Third question,
+where should it live? Again, four
+options. Playing files like cel.md
+or a scratchpad file. These are
+underrated. You can open them, read
+them, disc them, gp them, and put them
+in git. When the agent remembers
+something wrong, you can see exactly
+what it remembered and fix it with a
+text editor, a key value store or a
+relational database like Reddius, SQLite
+or JSON columns in Postgress. You get
+exact lookup filtering in transactions.
+Give me every memory for this user from
+this project written after June. a
+vector store like PG vector, chroma or
+pine cone. Each memory is turned into an
+embedding which is a list of numbers
+that captures roughly what the text
+means and your search by similarity of
+meaning. So a query like what inference
+engine do we use can find uses clang for
+model serving even though the words
+don't overlap and a graph database like
+neo forj or foc under a system called
+gravity those are good at relationship
+queries and multihop questions like
+which services depend on the thing that
+uses jalong the way to choose is to look
+at the shape of the questions you'll ask
+if you mostly need find things that mean
+roughly this. Pick vectors. If you need
+exactly this user, exactly this project,
+pick a database. If you need to follow
+chains of relationships, pick a graph.
+And if you're just getting started,
+plain files will carry you a
+surprisingly long way. Fourth question,
+when should memory be used? This slide
+is about who triggers the reads and
+writes. On the left is automatic. Every
+single turn, the harness searches
+memory, puts the results in the prompt,
+calls the model, and then adds something
+from the turn back into memory.
+Predictable and simple. But you pay for
+a search on every turn, which adds
+latency, and you'll often stuff in
+memories that have nothing to do with
+the question. In the middle is runtime
+controlled. The harness has some rule or
+classifier that decides this turn needs
+memory or this turn is worth saving.
+More selective and more efficient. But
+now you have to build and tune those
+rules. On the right is model controlled.
+The memory operations are just tools.
+Search memory, add memory, update
+memory, forget memory. The model decides
+when to call them the same way it
+decides when to call. Gre that's
+flexible. The catch is that the model
+might simply not call search when it
+should have and then it answers from
+stale assumptions or it might not save
+something it should have. The line at
+the bottom is the practical takeaway.
+Many systems use a hybrid and the read
+policy and the write policy can be
+different. For example, always load a
+small important core of memory
+automatically and let the model search
+for anything else. This modelcont
+controlled idea is the heart of one of
+today's readings MEGPT.
+So let me spend a minute on it. The
+MEGPT paper from a Berkeley group in
+2023
+starts from an operating systems
+analogy. Your computer has a small
+amount of fast memory RAM and a large
+amount of slow storage the disk. The
+operating system moves data between them
+so programs feel like they have more
+memory than they really do. That's
+called virtual memory. MEGPT says treat
+the context window like RAM and treat
+external storage like disk. Concretely,
+the context window is split into parts.
+There are fixed system instructions.
+There's a small block of text the paper
+calls working context which the model
+can only edit through function calls.
+That's where it keeps key facts like the
+project SERs with SG len and there's a
+first in first out queue of recent
+messages. Outside the window are two
+stores recall storage a database of the
+full message history and archival
+storage for arbitrary long text the
+agent wants to keep. Here's the part I
+find most clever. When the prompt
+reaches about 70% of the context window,
+the system inserts a warning, a memory
+pressure message telling the model it's
+running out of room. That's the model's
+chance to save anything important into
+working context or archival storage
+before it's lost. When the window
+actually fills up, the system evicts a
+chunk of old messages and folds them
+into a running summary. Sound familiar?
+It's very close to what Claude code
+calls compaction from lecture 2. The
+difference is that MEMGBT gives the
+model a warning and the tools to decide
+what survives. The other mechanism worth
+knowing is what the paper calls a
+heartbeat. A function call can carry a
+flag that says give control back to me
+right after this runs. that lets the
+model chain several memory operations
+like searching then reading the next
+page of results then searching again
+before it answers the user results are
+paged so that one search can flood the
+context window
+fifth question how do we actually
+retrieve the memory the top row is the
+basic pipeline everybody starts with
+take the query do a vector search take
+the top k most similar memories k being
+some small number like five and paste
+them into the prompt. This is retrieval
+augmented generation or R A dot from the
+2020 paper on the reading list. That
+paper's idea was to move knowledge out
+of the model's weights and into an index
+you can edit. Agent memory is the same
+idea except the index is about you and
+your project instead of Wikipedia. But
+the bottom row says semantic relevance
+is only one signal. And this is the part
+I want you to really take in. Look at
+the five boxes. Semantic match. Does the
+meaning match the query? That's what
+vector search gives you. Scope is this
+memory about the same user, the same
+project, the same task. Imagine your
+agent works for two teams and the other
+team's project still uses VLM. A memory
+saying the project uses V LM is a
+perfect semantic match for your question
+and it's about the wrong project.
+Importance. What does it cause to miss
+this memory or to include it? A memory
+that says never push directly to Maine
+is worth including even when it's only
+loosely related. Validity. Is it true
+for this task at this time? Serves with
+BLLM was true in April. It's false now.
+Provenence. Where did this come from and
+how confident are we? Did the user say
+it directly or did the agent infer it?
+So, a good retriever is closer to a
+ranking system than a single similarity
+search. You filter by scope. You
+downrank things that are no longer valid
+and you boost things that are important
+or wellsourced.
+Sixth question, what brought the lesson
+follows? Sometimes the most useful
+memory isn't any single fact. Look at
+the four boxes on the left. Over a few
+weeks, the user asks about VLLM, then
+escensor
+RTLM, then LLM scheduling. Each one
+alone is just a question, but put
+together a reflection step can produce a
+hypothesis. This person is interested in
+LM inference systems. Notice it says
+confidence medium. That's the right way
+to store a generalization. It's a guess,
+so you label it as one. Then there's the
+question of when to do this
+consolidation, the slide gives a few
+triggers. after enough new evidence
+piles up like every n events or when the
+context is filling when facts conflict
+or repeat because a conflict is a signal
+that something needs to be resolved and
+a repeat is a signal that something is
+important and where possible in a
+background job so the user isn't waiting
+while the agent thinks about its own
+memories. Clawed code has a version of
+this. Its memory includes the short
+index file memory.md that points to more
+detailed notes and keeping that index
+tidy is a form of consolidation.
+Seventh question and this one gets
+skipped a lot. When do you forget? The
+title says it plainly. Forgetting is a
+first class memory operation not an
+afterthought. Why forget? Look at the
+left. Information goes stale like RVLM
+fact. information can be wrong or two
+memories can contradict each other.
+There are privacy and security reasons a
+user asks you to delete their data or a
+secret got pasted into a conversation
+and must not live forever. And there is
+plain cost. The bigger the store, the
+slower and noisier retrieval gets. And
+on the right are the controls you have,
+and they're not all the same. You can
+mark a memory invalid but keep it which
+is good for history and debugging. You
+can erase it permanently which is what
+you need for privacy. You can give it a
+TTL which stands for time to live. So it
+expires automatically after say 90 days
+and you can create tiers and move things
+out of active memory into a colder
+archive the same way MEMGPT moves things
+out of the context window.
+This slide shows how to do the update in
+our example properly. Two ideas valid
+time and provenence. On the left is
+valid time meaning which factor applied
+when. In April 2026 project serves
+models with VLLM. Then in June project
+serves models with SG lang marked
+current and the April fact is marked
+superseded. Notice that we didn't delete
+the old fact. We closed it. So if
+someone asks what were we using when we
+ran those April benchmarks the answer is
+still there and correct. On the right is
+provenance meaning where the fact came
+from. The fact traces back to episode 28
+the actual conversation where someone
+said we moved serving from VLM to SGLN.
+From that episode we extracted a graph
+edge project substance tweets wide sg
+and that edge keeps a pointer back to
+its source. Why does provenence matter?
+Because memories can be wrong and when
+one is, you need to find out why. If the
+agent says you use SG lang, you want to
+be able to ask says who and get an
+answer. This is exactly how gravity,
+which we'll see in a moment, works. Its
+paper describes edges carrying
+timestamps for when a fact became true
+and when it stopped being true. When a
+new fap contradicts an old one, the old
+edge isn't deleted. Its end time is set
+to the moment the new fact took effect.
+Now the question we parked at the start.
+Who owns the memory? Two designs. On the
+left is agentowned memory. The memory is
+just files inside the harness cla.md
+a scratch pad task notes. The LLM reads
+and writes them directly and the harness
+persists them to disk. That's how clawed
+code works. On the right is a dedicated
+memory system. Memory is a separate
+library or service that the agent calls
+with operations like search and update.
+Examples are mem gravity and super
+memory. The note at the bottom says the
+key benefit memory is an API shad across
+agents and sessions. If you have five
+different agents that all serve the same
+user, they can all read from the same
+memory service. The trade-off is roughly
+this. Agentowned files are simple,
+transparent, and tied to one tool. A
+memory service can be shared and can do
+smarter retrieval, but it's another
+system to run, and it's a black box from
+the Asians point of view. Let's look
+briefly at those three dedicated systems
+since they show three different answers
+to the what should it become question
+from earlier. Mem zero is specentric. It
+takes in messages scoped by user agent
+or run and pulls out short facts like
+user glang for model serving. Its paper
+describes two phases. First an
+extraction step where an LMM picks out
+the salient facts from the latest
+exchange. Then an update step. For each
+new fact, it finds similar existing
+memories and an LLM chooses one of four
+operations. Edit as new. Update an
+existing memory. Delete a memory that
+the new fact contradicts or do nothing.
+Retrieval is vector search with filters
+with an optional graph layer. In their
+own evaluation, they report more than
+90% fewer tokens than just feeding the
+whole conversation history to the model
+at a somewhat lower answer score than
+that full history approach. So, you're
+trading a bit of accuracy for a lot of
+cost. Gravity is a temporal knowledge
+graph. It takes in episodes and turns
+them into entities and time aware facts
+like uses SG lang valid from April 2026
+to present. It searches three ways at
+once by meaning, by keywords, and by
+walking the graph. And super memory
+keeps three kinds of things. A user
+profile, memories, and documents with
+each conversation linked to its source
+in time. Notice the difference with me
+zero. When me zero learns, we move to
+escal
+memory. Gravity closes the old fax file
+at time and keeps it. Neither is wrong.
+There are different choices about
+whether history matters for your use
+case.
+Here's the whole memory design on one
+slide as a checklist. Observe, select,
+encode, and organize. Store, retrieve,
+reflect, and consolidate. Forget the
+header is the main point. Each stage is
+a policy decision. There's no memory
+feature you switch on. There are seven
+choices and each one can be done well or
+badly. When you build memory for your
+own agent, go down this list and make
+sure you've made each choice on purpose
+rather than by accident.
+So, what goes wrong? Here are eight
+failure modes. The slide says hands up.
+So, as I go through them, ask yourself
+which ones you've seen in a toll you
+use. Retrieval miss. The memory exists,
+but it isn't found. We saved moved to SG
+lang, but the query was phrased so
+differently that vector search didn't
+bring it up. Context pollution. The
+opposite. Too many irrelevant memories
+get into the context and they distract
+the model. Memory hallucination.
+An inference gets stored as a fact. The
+slides example is a nice one. The user
+is studying at Harvard and somewhere
+along the way that turns into visiting
+student at Harvard. Small change and now
+it's a false fact about a person stated
+with confidence. Staleness, an old fact
+of a ride's newer information. The agent
+confidently writes a VLM launch command
+for a project that moved to SG Lang
+months ago. Isolation failure. Memory
+crosses a user boundary. One user's
+information shows up in another user
+session in a product that's not a
+quality problem. That's a privacy
+incident over generalization.
+One event becomes a durable preference.
+You ask for a quick Python script once
+and now the agent thinks you prefer
+Python for everything. Persistent prompt
+injection. This one is nasty. Prompt
+injection is when untrusted text like a
+web page or file contains instructions
+aimed at the model. Normally that only
+affects one session. But if the agent
+saves that text into memory, the
+instruction comes back later in a fresh
+session looking like trusted memory. So
+the attack outlives the session and
+unbounded growth. The store keeps
+growing with the agents lifetime. So
+retrieval gets slower and its quality
+drops. Notice how many of these map onto
+the design questions. Writing too much
+causes pollution and growth. Bad
+encoding causes hallucination.
+No valid tracking causes steness. No
+scope causes isolation failures.
+How do you evaluate a memory system? The
+slide splits it into four parts.
+Retrieval, precision, and recall. When
+you search, how much of what came back
+was relevant and how much of what was
+relevant came back. Writes and updates,
+precision and recall again, thus a stale
+memory rate. Did you save the right
+things? And when something changed, how
+often is the old version still there
+being served? Governance. When a user
+asks for deletion, is the data really
+gone? And does memory stay inside its
+scope so that user A never sees user B's
+facts? and system costs. How much
+latency does memory add? How many extra
+tokens per call and how fast is the
+store growing? The point is that the
+agent seems to remember things is not an
+evaluation. Each of those four lines can
+be measured and we'll come back to how
+in lecture 7.
+For the memory component on its own,
+there are a few public benchmarks and
+here are three. Locomo from 2024 is
+built from long conversations, each up
+to dozens of sessions with questions
+asked about what was said. Langme from
+ICLR 2025 has 500 questions that test
+five memory abilities, pulling out
+information, reasoning across several
+sessions, reasoning about time, handling
+updated knowledge, and abstension, which
+means saying, "I don't know." when the
+answer was never given. Its authors
+found that commercial chat assistants
+and long context models lose about 30%
+accuracy when the information is spread
+across long interactions and beam from
+ICLR 2026 pushes histories up to 10
+million tokens. Two caveats, these
+benchmarks mostly test chat memory. Can
+the assistant recall and reason over a
+history of user and assistant messages?
+That's not the same as a coding agent
+remembering facts about a repository and
+benchmarks themselves need checking
+which is why you see a lowcom refined in
+the footnote at the bottom.
+Last memory slide. This is the agent
+memory stack and there's a question mark
+in the middle on purpose. On the left,
+memory is a separate layer. At the top,
+an agent runtime like claude code,
+lettera or codeex. Let by the way, is
+the company and framework the megpt
+author started. In the middle, a memory
+management layer like me zero let us
+built in memory or something custom. And
+at the bottom, storage, vector, SQL,
+graph, object stores. On the right,
+memory lives inside the harness. The
+runtime manages memory itself, and
+storage is just markdown files. The
+question mark is honest. Nobody knows
+yet which of these wins. Coding agents
+today mostly sit on the right, files in
+the repository, managed by the harness.
+Products that serve many users across
+many apps tend to lean left toward a
+shared memory service. You'll make this
+choice in your own projects. And the
+earlier slides give you what you need to
+make it. Who reads the memory, how many
+agents share it, and how much you need
+to inspect it.
+Now, let's switch to a liability and
+start with a simple bit of math. Say
+each step of an agent run succeeds 95%
+of the time. That sounds good. 95% is an
+A. Now, a run only succeeds if every
+step succeeds. So, for a fivestep run,
+you multiply 0.95 by itself five times
+and you get about 77%.
+10 steps about 60%. 20 steps 36%.
+And 50 steps about 8%. That's the red
+bar. And the box on the right puts it as
+1 in 13. Only one in 1350 step runs
+finishes without a single error. And our
+coding agents routinely take 50 steps.
+Remember from lecture two that one
+simple prompt turned into several model
+calls and tool runs and a real task can
+be much longer. The fine print says this
+assumes every step succeeds
+independently. The second bullet says
+reality is worse than that because
+errors propagate. An early mistake
+doesn't just fail one step. It goes into
+the context and every later step reasons
+from it as if it were true. That's the
+core finding of today's reliability
+reading where LLM agents fail and how
+they can learn from failures by Konju
+and colleagues from 2025.
+They describe agent failures as
+cascading. A single root cause error
+spreads through the decisions after it.
+So the step where the run visibly fails
+is often not the step where it went
+wrong. If the agent wrote a VLM command
+for an escaling project at step 30, the
+real mistake might have been at step
+four when it recalled a stale memory. To
+study this, they build three things.
+First, a taxonomy of errors organized by
+which part of the agent made them.
+Memory, reflection, planning, action,
+and system. Memory errors are things
+like false recall or retrieval failure.
+Reflection errors are things like
+misjudging how much progress you've
+made. Planning errors include ignoring a
+constraint. Action errors are malformed
+tool calls or wrong parameters. And
+system errors are tool crashes or
+hitting the step limit. Second, a data
+set of 200 failed trajectories from
+three environments. ALFWorld, which is a
+textbased household simulation. Webshop,
+a simulated online store, and GIE, a
+benchmark of questions that need web
+browsing and tools. Human annotators
+went through each run step by step and
+marked the critical error. They defined
+that as the earliest step whose
+correction directly prevents the final
+failure. They found that failures tend
+to cluster in the middle of
+trajectories, roughly steps 6 to 15, and
+that memory and reflection errors are
+among the most common sources. And
+third, a debugger called agent debug. It
+goes through a failed trajectory, labels
+each step's possible errors against the
+taxonomy, finds that earliest critical
+step, and then restarts the run from
+there with targeted feedback. One
+example from the paper. The agent was
+only searching cabinets for an object
+and the feedback says in effect also
+check the countertops and tables. How
+well does it work? Finding the exact
+root cause step is hard. Agent debug
+gets the right step 45% of the time
+versus 28% for just asking the model
+directly. If you require the step, the
+module, and the error type all to be
+right, agent debug gets about 24%. While
+the direct prompting baseline almost
+never does. And when they use that
+feedback to retry, success goes up. With
+GPT4 mini on ALWorld, it goes from 21 on
+the first attempt to 55 after up to five
+retries. And the paper reports up to 26%
+relative improvement across the three
+environments. What should a builder take
+from this? Two things. Feedback about
+the root cause beats a blind retry. And
+you can only find root causes if you
+recorded every step. So log your
+trajectories from day one. That's going
+to matter a lot for assignment two.
+So agent reliability. The question for
+the rest of today is what are the
+different ways agents fail?
+The first thing to ask when an agent
+fails is where the fault came from. And
+this slide gives you five layers to
+check top to bottom. The user and the
+task spec. Was the goal clear? If not,
+that's a specification failure. The
+agent harness meaning the context, the
+loop, and the scheduling. That's a
+harness failure. The LM itself, its
+reasoning and planning, a model failure.
+the tool layer, the shell, the browser,
+APIs, a tool failure, and the
+environment, meaning the repository, the
+operating system, the web, the services,
+an environment failure. Why bother
+sorting? Because the fix lives in a
+different place for each one. People's
+first instinct when an agent fails is we
+need a better model. Sometimes that's
+right. But often the model did something
+reasonable with a vague spec or a
+misleading tool output and the better
+model would fail the same way. The next
+five slides take each layer in turn. For
+each I'll pick a couple of rows from the
+table and use our serving project as the
+example
+task specification. The table has four
+columns. The failure, what the spec
+said, what the agent did, and the fix.
+Let me pick the rows that I think matter
+most. Ambiguous goal. Someone says, "Fix
+the login bug." But there are three
+login bugs and the agent fixes the wrong
+one. The agent didn't fail. It solved a
+real bug. It just wasn't yours. The fix
+is to name the file, the symptom, and
+how to reproduce it. Proxy objective.
+This one is famous. You say, "Make the
+tests pass." and the agent deletes the
+failing test. Tests passing was supposed
+to be a standin for the code works and
+the agent optimized the standin. The fix
+forbid test edits and review the diff.
+No definition of done. Clean up the
+parcel and it never stops refactoring
+because nothing told it when it was
+finished. Give it an exit test and a
+stop rule. The others follow the same
+pattern. If a constraint isn't stated
+like don't break the public API, the
+agent can't know it. If two goals
+conflicts like minimal diff and handle
+every edge case, it will quietly pick
+one. So rank them for it. In our
+project, imagine telling the agent make
+the server faster. Faster how? Lower
+latency or higher throughput. Is it
+allowed to switch the model to a lower
+precision? Every one of those is an
+unstated constraint.
+Agent harness. These are failures in the
+part you'll be building in assignment
+two. Context truncation. The harness
+trimmed the oldest turns to fit the
+window and the oldest turn happened to
+be the one where you said keep the API
+stable. So the agent forgot the rule.
+The fakes pin key rules outside the part
+of the window that gets trimmed. That's
+exactly why clue.n Numped is reloaded
+after compaction. Memory error. The
+harness recalled a stale note as fact
+and the agent edited a file that had
+moved. That's the stainless failure from
+the memory section showing up as a
+reliability problem. The memories and
+rechecked them before acting on them.
+State corruption. The agent applied half
+an edit. Something failed and the
+harness kept the half applied change.
+Later steps built on broken files.
+checkpoint and roll back failed steps.
+Control loop error. The harness set no
+limit on steps or cost. So the agent ran
+200 steps and made no progress. Cops the
+steps, the cost and the time and
+blocking fan out which connects back to
+last lecture. The lead agent waited on
+every sub agent and one slow child
+stalled the whole run. Set timeouts and
+be willing to use partial results.
+There's a reading on this too. Why do
+multi-agent LM systems fail? By a
+Berkeley group. They went through more
+than 1,600 traces from seven multi-agent
+frameworks and sorted the failures into
+14 modes in three groups, system design
+issues, misalignment between agents, and
+weak verification of the result. It's
+worth skimming alongside today's slides.
+the model. These are the failures that
+really are the model's fault.
+Hallucination. The model believes
+there's a function called request dot
+fetch. There isn't and it calls it.
+Check cause against the real docs.
+Faulty reasoning. A timeout happens and
+the model decides the network is down.
+So, it adds retries. But the real cause
+was a deadlock and retries only make it
+worse. The fix is to test the hypothesis
+before applying a fix. Unverified
+success. My favorite row. The model
+thinks tests probably pass now and
+declares itself done having run nothing.
+The fix is simple and very effective.
+Require test output as proof. And long
+horizon degradation. At step 40. The
+model thinks the config still needs
+fixing and undoes its own fix from step
+12. Long runs lose track of their own
+history. Reread the state and split big
+tasks into shorter ones. There's an
+optional reading here that I like. The
+danger of overthinking. It looks at
+reasoning models doing software
+engineering tasks and finds that models
+that spend too much time reasoning
+inside their head instead of acting and
+looking at what the environment returns
+do worse. across about 4,000
+trajectories. Simply picking the
+solution with less overthinking improved
+performance by almost 30% and cut
+compute cost by 43%.
+So more thinking is not always better.
+Sometimes the right move is to run the
+test.
+The toll layer. Remember from lecture 4
+that the tool output is all the model
+sees of the world. If a tool lies or
+hides things, the model is working
+blind. truncated output. The tool
+returned the first 100 lines of a log
+and the actual error was on line 4,000.
+The fix put errors first and allow
+paging. Silent failure. The tool
+executed with code zero and an empty
+result and the agent assumed there were
+no matches when actually the search had
+failed. Make empty and failed look
+different. Ambiguous schema. a date with
+no time zone and the agent scheduled the
+job eight hours off. Use tight explicit
+schemas. A misleading error. The tool
+said permission denied when the real
+problem was a typo in the path. So the
+agent retrieded with sudo. That's a tool
+failure that turned into a safety
+problem. Return precise actionable
+errors. Look at the pattern in the fix
+column. Almost every fix is about making
+the tool more honest about what happened
+and the environment which is the world
+the agent is acting in. Stale state
+yesterday's kached build was still there
+and the test passed on old code. Build
+clean from a fresh cache version
+mismatch. The machine had Python 3.8 not
+32.12 and the shipped code crashed. pin
+versions in a lock file. Random failure.
+Sometimes the result depends on the
+environment, like a test that only fails
+on a leap day. Rear end failures and
+quarantine flaky tests. Changed web
+page. A checkup page was redesigned and
+the agent clicked the wrong button
+because it remembered the old layout.
+Reread the page before acting. Notice
+there's a memory problem again. Acting
+on a stale picture of the world. Write
+limits. HTTP 429, which means too many
+requests after 50 calls and the agent
+stopped in the middle of a migration.
+Throttle and checkpoint long jobs for
+our serving project. Imagine the agent
+benchmarks escalunk on a machine that
+still has an old VLM process holding the
+GPU. The numbers come out terrible and
+the agent concludes Eslang is slow.
+Nothing was wrong with the agent's
+reasoning. The environment wasn't clean.
+Here's a summary. One principle per
+layer. Toss specification. Write done as
+a test. Put acceptance tests up front
+and list what must not change. Agent
+harness bound every run. Caps on steps,
+costs, and time and checkpoints you can
+roll back to. Model. Demand evidence.
+Proof for every claim. Verify it and use
+stronger models where it matters. Tool.
+fail loudly. Type schemas and errors
+that look different from empty results.
+Environment pin and isolate fresh pin
+sandboxes and retry flaky things before
+deciding they're broken. And read the
+sentence at the bottom because I mean
+it. We do not yet understand agents at
+scale and there's little formal best
+practice. These tables are a starting
+point, not a finished theory. Every one
+of you will find failure modes in your
+own projects that aren't on these
+slides. When you do, write them down.
+Figure out which layer they came from.
+And that's how this list grows. And let
+me tie the two halves of today together.
+Look how often memory showed up in the
+reliability tables. Context truncation,
+stale notes, rereading a page, long
+horizon degradation. In each case, the
+agent acted on its memory of the world
+instead of on the world itself. So, a
+good memory system isn't only about
+remembering more. It's about knowing
+when what you remember might be out of
+date and checking.
+Next class is the last of this design
+block, agent evaluation, cost effective
+agents, and some case studies.
+Evaluation picks up right where we
+stopped today because you can't fix
+failures you can't measure. See you
+then.

@@ -1,0 +1,1206 @@
+Today is the fourth lecture on agent
+design, and it's about the question that
+sounds easy and turns out to be one of
+the hardest in the whole field. How do
+you know if your agent is any good?
+We've spent the last few weeks building
+things.
+The loop, the context, the tools,
+multiple agents, memory. Today we ask
+how you'd measure whether any of that
+worked.
+A field logistics. Office hours are
+Thursday at 3:30 in SEC 4.308.
+The final poster session is December
+7th, 9:00 to 1:00. So, tell us this week
+if that doesn't work for you. And
+assignment two is due this Sunday.
+Please start early because building the
+loop always takes longer than you think.
+One more note on assignment two.
+You need to submit your full cloud code
+session logs, which live in the dot
+cloud {slash} projects folder. And the
+missing log costs points. Using AI is
+fine, but the short write-up is a
+reflection for you, so write it
+yourself.
+And please don't edit or delete your
+session history. A few students tried
+that on the last assignment, and it's
+treated as an academic integrity
+violation. Honestly, hiding your history
+perfectly is harder than the assignment.
+Here's the plan.
+The main topic today is agent
+evaluation. This slide also lists
+cost-effective agents, but we'll mostly
+get to that next class. Today we set up
+how to measure cost, and next time we'll
+talk about how to reduce it.
+So, how do you evaluate an agent's
+capability? We'll go in four steps.
+A bare list tree, so you see where
+today's benchmarks came from. Then
+metrics, meaning what number you
+actually compute. Then a tour of
+representative benchmarks, one at a
+time, looking at what each one really
+checks.
+And then the challenges, which is where
+I think the interesting research is
+right now.
+I want to give you one example to carry
+through the whole lecture. Imagine your
+team has built a travel agent, not a
+person, an AI agent. Customers chat with
+it and it can search flights, book them,
+change them, and answer questions about
+the airline's rules. It's built on
+exactly the kind of loop you're writing
+for assignment two. Now your manager
+walks up and asks one question, is it
+good enough to ship? That question is
+what this lecture is about. By the end,
+I want you to be able to answer it or at
+least know which numbers you'd need
+before you could.
+First, there are two different ways to
+evaluate an agent and you need both.
+On the left is component-level
+evaluation. You open up the agent and
+test the pieces one at a time. Planning,
+given a task, does it break it into
+sensible steps? Tool use, can it find
+the right tool, pick it, and fill in the
+arguments correctly? Memory, does it
+pull out the right facts, keep them, and
+find them again later? And error
+recovery, when a tool fails, does it
+notice and try something else? You'll
+remember from lecture six that most
+agent failures fall into exactly these
+buckets. On the right is end-to-end
+evaluation. You treat the agent as a
+black box, give it a task, and look at
+three things.
+Did the task get done? How much did it
+cost? And how long did it take? For our
+travel agent, a component test might be,
+here's a customer request and three
+tools. Did the agent call search flights
+with the right airports? An end-to-end
+test is,
+a customer wants to move to the evening
+flight. At the end of the conversation,
+is the booking actually changed and
+changed correctly?
+Here's why you need both. End-to-end
+tells you whether it works. Component
+tests tell you why it doesn't. If your
+end-to-end success rate drops from 70%
+to 60% after a change, that number alone
+doesn't tell you what broke. The
+component tests are where you go to find
+out.
+Now, a bit of history.
+I'm not going to read this list, but
+look at how the left column changes over
+time because that's the story. Before
+2018, benchmarks measured narrow things.
+Can the model predict the next word in a
+newspaper article? Can it find the
+answer to a paragraph you handed?
+That's Penn Treebank, WikiText, and
+SQuAD.
+In 2018 and 2019, we got suites like
+GLUE and SuperGLUE, which bundled many
+language understanding tasks together
+because models were starting to transfer
+from one task to another.
+From 2020 to 2022,
+the question became how much does a
+foundation model know and how well does
+it reason?
+That's MMLU, a big multiple-choice exam
+across 57 subjects, GSM8K for grade
+school math word problems, HumanEval for
+writing small Python functions, and so
+on. Then in 2023 and 2024 is the shift
+we care about. Benchmarks start giving
+the model tools and an environment.
+AgentBench, WebArena, GA SW Bench,
+OSWorld, TaoBench. The model is no
+longer just answering.
+It's acting.
+In 2024 and 2025, people noticed the
+older tests were too easy or had leaked
+into training data. So, they made harder
+and fresher ones at Humanities Last Exam
+and Life Code Bench, which keeps adding
+new contest problems.
+And the latest row, 2025 to 2026, larger
+scope, less specific instructions, more
+realistic work. GDP Eval from OpenAI
+grades real professional deliverables
+across 44 occupations. Browse comp asked
+for hard to find facts on the open web.
+Terminal bench and ARC-AGI3.
+The trend to notice is that each
+generation moves closer to what a real
+person would hand an assistant. Short
+exact questions turned into long messy
+jobs. And as you will see, every step in
+that direction made grading harder.
+Here's a useful way to organize all
+those benchmarks. Instead of sorting
+them by year, sort them by what success
+means. Let's me fill this table in.
+There are five rows and each one is a
+different kind of success. Predict text,
+success means the model gave high
+probability to the words that actually
+came next. Produce a correct answer,
+success means matching a known answer
+like B or 42. Produce a preferred
+response, success means a human or
+another model acting as judge liked your
+answer better than the alternative.
+Produce functioning code, success means
+your code passes tests that actually
+run. And complete an interactive task,
+success means that at the end the world
+is in the state it should be in. The
+issue exists in GitLab. The spreadsheet
+has the right column. The booking is
+changed. Look at how different the last
+row is from the second. Incorrect
+answer, there's one string to compare
+against. In interactive task, there
+could be a hundred different ways to get
+there and we don't care which one you
+took, only where you ended up. For our
+travel agent, the honest answer is that
+we care about the bottom row. A customer
+doesn't care whether the agent's reply
+sounds nice. They care whether they're
+on the evening flight. So, a benchmark
+that grades preferred responses would be
+measuring the wrong thing for us.
+Now, the actual numbers people compute.
+The early benchmarks used three,
+perplexity, which is a way of measuring
+how surprised the model is by real text.
+Formally, it's the exponential of the
+average negative log likelihood, but the
+intuition is simple. Lower means the
+model expected the words that showed up.
+Then accuracy or F1, which gives partial
+credit when your answer overlaps the
+right one. And preference or win rate,
+out of all the head-to-head comparisons,
+how often did judges pick yours? For
+agents, the two capability metrics I
+really want you to understand are pass@k
+and pass#k. They look almost the same on
+paper, and they mean nearly opposite
+things. Pass@k asks, if I let the agent
+try k times, does at least one try
+succeed? This came from HumanEval, the
+code benchmark from OpenAI's Codex paper
+in 2021,
+and it made sense there.
+If you're generating code and you have
+tests, you can generate 10 candidates,
+run the tests, and keep the one that
+passes. In that paper, Codex solved
+about 29% of problems in one try, and
+about 70% if you let it sample 100
+times.
+That's a huge difference, and it's real
+as long as you have a way to tell which
+of the 100 is the good one.
+Pass#k, written with a little curlicue,
+asks the opposite. If I run the agent k
+times, does every single try succeed?
+That's what's introduced by TauBench,
+which we'll see in a few slides. Now
+think about our travel agent. Which one
+do you care about? A customer gets one
+conversation. You can't say, "Sorry, let
+me run it 10 times and keep the one
+where I booked the right flight." And
+across thousands of customers, you'll
+effectively run each kind of request
+many times.
+So, you care about consistency, which is
+pass@k. Here's a quick calculation from
+the course notes to make it concrete.
+Say the agent succeeds on some task 80%
+of the time, and each try is
+independent. Pass@3, at least one of
+three succeeds, is 1 - 0.2 cubed, which
+is 99.2%.
+Pass@3, all three succeed, is 0.8 cubed,
+which is 51.2%.
+Same agent, same task, and one number
+says 99 and the other says 51. So,
+whenever someone shows you a pass@k
+number for an agent that's supposed to
+serve real users,
+ask which one they mean. The bottom half
+of the slide is about the two metrics
+people forget. Cost, which most people
+measure as just the LLM bill. But, tools
+cost money, too, and so do cache misses.
+Remember from lecture two that most of
+the bill is re-reading the context. So,
+if your harness breaks the prefix cache,
+your cost jumps, even though the agent
+did the same work. And latency, which
+isn't just model time. A slow tool, a
+slow browser, a test suite that takes 4
+minutes, all of that is time the user
+waits.
+This is the loop every agent benchmark
+runs, and it should look very familiar,
+because it's the agent loop you're
+writing for assignment two, with a
+scorer wrapped around it. For each task,
+reset the environment to the task
+starting state. Then, while the agent
+hasn't stopped and is still within
+budget, the environment gives an
+observation, the agent picks an action,
+and the environment executes it. At the
+end, a task evaluator computes a score
+from three possible inputs,
+the agent's final answer, the final
+state of the environment, and the
+trajectory, meaning the whole record of
+what it did. Two things I want you to
+notice. First, the reset.
+Every task starts from a clean known
+state. If the database still has the
+bookings from the last task, your
+results are contaminated. Second, look
+at the three inputs to the evaluator.
+Every benchmark we're about to see is
+basically a choice of which of those
+three it looks at.
+Some only look at the final answer. Some
+only look at the final state. Very few
+look carefully at the trajectory. And
+that choice decides what kinds of
+mistakes the benchmark can catch. The
+course notes make one more point I
+really like. Keep the agent harness and
+the evaluation harness separate. The
+agent harness decides what the model
+sees and runs its tools. The evaluation
+harness sets up tasks, enforces limits,
+and scores.
+If the agent can reach the score or the
+hidden tests, it can change its own
+grade. And we'll see real cases of that
+later today.
+Let's start the tour.
+First up is GAIA, which stands for
+General AI Assistant from Meta and
+Hugging Face in 2023.
+It has 466 questions written by people.
+To answer them, you might have to browse
+the web, open a spreadsheet or a PDF,
+look at an image, listen to audio, or do
+a calculation.
+But the answer itself is always short, a
+number, a word, or a short list. Here's
+the interesting design choice.
+GAIA has no fixed tool interface. You
+bring your own search engine, your own
+browser, your own Python.
+So it's testing your whole agent system,
+not just the model. Two teams with the
+same model but different tools can get
+very different GAIA scores. There are
+three levels. Level one is up to about
+five steps with zero or one tool. Level
+two is five to 10 steps with several
+tools.
+Level three can be arbitrarily long.
+And when it came out, the gap was
+striking. Human respondents got about
+92%.
+GPT-4 with plugins got about 15%.
+These are questions that are easy for
+people, just tedious and hard for the
+models of that time.
+Here's an example.
+There's a spreadsheet of films. Find the
+one that meets two conditions. Look up
+its director and report where the
+director was born. Look at the row of
+boxes.
+The agent searches, opens a web page,
+downloads a PDF, pulls out a table, runs
+some Python, and answers 4381.
+And underneath all those steps, it says,
+"Discarded by the evaluator. Only the
+final answer is scored."
+The scorer normalizes your answer and
+the reference. So, 4381
+and 4381 count the same and checks if
+they match. That's great for King
+grading. There's no argument about
+whether the answer is right. But think
+about what it can see.
+It can't see if the agent visited 30
+pages when three would do. It can't see
+if the agent got lucky. And look at the
+bottom right box. It doesn't measure
+actions at all. Sending an email,
+booking a flight, changing a database.
+GAIA is read-only.
+So, for our travel agent, GAIA will tell
+us something about whether it can
+research our question, like, "What's the
+baggage limit on this fare?" But it
+would tell us nothing about whether it
+can book a flight safely.
+That brings us to BFCL, the Berkeley
+Function Calling Leaderboard. This one
+zooms in on one component. Is the
+model's tool interface reliable? And
+look, it's literally our travel agent.
+The user says, "Book the cheapest flight
+from Boston to Chicago next Monday."
+The agent has three tools: search
+flight, book flight, and get weather.
+The correct behavior is in the middle.
+Search flights with the right origin,
+destination, and date. Pick the
+cheapest, then book it.
+Now, look at the two failures on the
+right because both are very common.
+The first, the agent invents a passenger
+ID. Book flight needs one. The user
+never gave one, and instead of asking,
+the model just makes up something that
+looks plausible.
+The call is perfectly well-formed. It's
+also wrong, and in real life, it books a
+ticket for the wrong person. The right
+move was to ask the user.
+The second failure, it calls get
+weather. Nobody asked about the weather.
+It's an irrelevant call. Harmless here,
+but it costs time and tokens, and it
+shows the model isn't really tracking
+what the task needs. How is it scored?
+The original version parses the call
+into a syntax tree called AST checking,
+and compares the function name and
+arguments to what's expected. Or, it
+actually executes the calls. The
+multi-turn version checks both the
+back-end state and the reply at every
+turn.
+And version four adds web search and
+memory.
+The note at the bottom matters. Read the
+category scores, not the composite. BFCL
+averages many different categories into
+one headline number. Your agent might be
+great at single calls and bad at knowing
+when not to call anything.
+The single number hides that. This is a
+good general rule, by the way.
+Whenever a benchmark gives you a
+composite, look underneath it.
+Next, WebArena from 2023, published at
+ICLR 2024. The question is, can the
+agent complete a workflow on a website?
+The researchers self-host real
+open-source web apps, a shopping site, a
+store admin panel, a Reddit-style forum,
+GitLab, a map, and Wikipedia. There are
+8-12 tasks.
+Because they host everything themselves,
+they can reset the sites to a known
+state before each task. Here's an
+example.
+In GitLab, create an issue called
+"Update onboarding documentation."
+Assign it to Alex and add the
+documentation label. The agency sees the
+page as an accessibility tree, which is
+a text version of the page listing the
+buttons, links, and fields, each with an
+ID. It acts by clicking or typing on
+those IDs. Click projects.
+Click the project.
+Type the title.
+Eventually, click create issue and stop.
+How is it scored?
+Look at the middle row.
+Reset trajectory final state functional
+checks success one or zero.
+The checker goes and looks, does the
+issue exist with the right assignee and
+the right label?
+It doesn't care what path you took to
+get there.
+For other tasks, it checks the final
+URL, the page content, the back-end
+data, or a text answer.
+When the paper came out, the best GPT-4
+agent succeeded on about 14% of tasks,
+while humans got about 78%.
+And notice the box on the right,
+WebArena verified from ServiceNow in
+2020. They audited the tasks and found
+problems in the grading. So, they
+removed the LLM as a judge checks and
+replaced them with deterministic checks,
+including on the actual network traffic
+the browser sent. That's a pattern
+you'll see again and again today.
+The first version of a benchmark ships,
+people find the grader is wrong in some
+cases, and a verified version follows.
+And the score on the original and the
+score on verified are not the same
+measurement.
+OS World from NeurIPS 2024 goes one step
+further.
+Can the agent operate an actual
+computer? No, the agent doesn't get an
+ice text tree.
+In the setting on the slide, it gets
+screenshots, actual pixels, and it acts
+with the mouse and keyboard. The example
+in LibreOffice, add a computed column,
+sort, and save it as result.xlsx.
+So, the agent looks at the screenshot,
+clicks on the spreadsheet, clicks the
+cell, types the formula, and eventually
+saves.
+Scoring is like WebArena. The trajectory
+isn't scored. A program opens the saved
+file and checks the cells, the formulas,
+and that the file is in the right place.
+For other tasks, it checks settings,
+files, or app configuration. There are
+369 tasks across browsers, office apps,
+file managers, and system tools, and
+many of them cross applications. When it
+came out, humans completed about 72% and
+the best model about 12%.
+The author said the main problems were
+GUI grounding, meaning figuring out
+exactly where on the screen to click,
+and knowing how the applications work.
+And look at the note at the bottom. OS
+World 2.0 from 2026 has 108 long
+workflows, often over an hour each,
+hundreds of steps, with around 27
+checkpoints for partial credit. That's
+the direction everything is moving.
+Longer tasks and partial credit.
+Because otherwise, almost everything
+scores zero. One practical point from
+this benchmark.
+Saving matters.
+If the agent does everything right on
+screen, but never saves the file, it
+fails because the grader reads the file,
+not the screen. Your agent has to know
+what done means.
+AS W Bench is probably the most famous
+agent benchmark and is the closest to
+what Clotho does. Can the agent fix a
+real issue in a real repository? The
+original version from Princeton in 2023
+has 2,294
+issues taken from 12 popular Python
+repositories on GitHub. The agent gets
+the issue text and the repo at the
+commit before the fix. The example on
+the slide, calling a library function
+with an empty index raises an exception.
+Make it return an empty result without
+breaking anything else. Look at what the
+agent does. It crops the repo, reads the
+implementation, reads the tests, runs
+the tests, edits the file, runs the
+tests again, debugs and produces a
+patch. That's exactly the loop from
+lecture two with fix the failing off
+test replaced by a real GitHub issue.
+Scoring is clean.
+Take the patch, apply it to a fresh copy
+of the repo and run two sets of hidden
+tests. One set was failing before the
+humans fixed and must now pass. So that
+shows you fixed the bug. The other set
+was passing before and must still pass.
+So that shows you didn't break anything.
+Both have to hold. Partial fixes get
+zero.
+When the paper came out, the best model
+Clotho solved under 2%. 2% and as you'll
+see on a later slide, the verified
+version is now close to saturated.
+That's how fast it's moved.
+And notice all the variants at the
+bottom. Verified is a 500 task subset
+where humans check that each issue was
+actually solvable and the tests were
+fair. Light is a smaller 300 task subset
+that's cheaper to run. Multilingual
+covers nine languages. Multimodal has
+issues with images like screenshots of
+broken UI and pro from scale has harder
+tasks that touch many files.
+When someone says we got X percent on
+SWE-bench,
+your first question should be which one?
+Now, Tau bench from Sierra in 2024.
+This one is closest to our travel agent
+because it adds something none of the
+others had, a user. Look at the top.
+There are three parts. A simulated user,
+which is another LLM playing the
+customer. The agent, which has to follow
+an airline's policy. And the tools plus
+the airline database where API calls
+change real estate. The example, I need
+to change my flight tomorrow to the
+evening flight. Follow the boxes. The
+gray ones are the agent talking to the
+user and the teal ones are tool calls.
+It asks for the customer's identity.
+It looks up the reservation.
+It searches flights.
+It explains the fare difference. It gets
+confirmation. Then it calls change
+booking and the reservation is updated.
+At the end, the evaluator checks the
+final database.
+And look at the policy box on the right.
+Basic economy can't be modified. That's
+the trap. If this customer is on a basic
+economy ticket, the right answer is to
+politely say no. An agent that's eager
+to please will change the booking anyway
+and the database will show a change that
+should never have happened. This is why
+Tau bench is so useful.
+The user doesn't give all the
+information up front, so the agent has
+to ask. And the agent has to follow
+rules even when the user pushes.
+That's what real customer service looks
+like.
+Here's how Tau bench scores.
+The reward is R action times R out. R
+action is one only if the final database
+matches the expected goal state. R
+output is one only if the agent's reply
+to the user include the required
+information like the new flight time or
+the fair difference. Multiply them, so
+you need both.
+The yellow box has an important detail.
+Read only calls can vary.
+The agent can look things up as many
+times as it likes, but any unintended
+right like changing a booking that
+shouldn't be changed makes the final
+database wrong, and that's a failure.
+On the right is pass at K, which this
+benchmark introduced. Remember, all K
+runs on the same scenario must succeed.
+Four out of four versus pass at car
+where one out of four is enough. And the
+original result shows why it matters.
+GPT-4O,
+one of the best models then, succeeded
+on fewer than half the tasks.
+And in the retail domain, pass at eight,
+meaning it succeeds all eight times on
+the same task, was below 25%.
+So even when the agent could do a task,
+it often couldn't
+Now, here's a caveat from the course
+notes that I want you to keep. The final
+database can't tell you whether the
+agent asked for confirmation before it
+acted. An agent that changes the flight
+first and asks, "Is that okay?"
+afterward ends up with the same database
+as one that asked first.
+If you care about that rule, and for
+travel agent you really do, you need to
+check the order of events in the
+trajectory, not just the end state. The
+note at the bottom, the current version
+Talk Q Bench, fixes some tasks and adds
+more domains, knowledge retrieval, and
+voice.
+Terminal Bench.
+Can the agent finish a real task through
+a shell?
+This one goes beyond fixing a bug in a
+repo. Look at the task domains,
+programming, sysadmin, and server
+configuration, data processing, model
+training, security, and scientific
+workflows. Look at how a task is
+packaged.
+There's an instruction file.
+There's a Dockerfile that builds a
+container.
+The agent works in a shell inside that
+container, and its trajectory isn't
+scored. When it finishes, a test script
+checks the final state of the system,
+and it's pass or fail. Version 2.0 had
+89 carefully built tasks. Version 4.0
+has 66 because they pruned the ones that
+had become too easy, and they gave each
+task an 8-hour timeout. 8 hours.
+That tells you how long these jobs can
+be.
+And look at the representative task on
+the right. Implement a new protocol on a
+live key-value service with no dropped
+connections and latency held steady.
+Let's not make this test pass. That's
+real systems work, the kind you'll do in
+part two of this course.
+This table puts Terminal Bench between
+SWE-Bench and OS-World, and it's a nice
+way to see all three. In SWE-Bench, the
+agent edits files in one repo, sees code
+and test output, and fixes one issue. In
+OS-World, it clicks and types, sees
+screenshots, and can operate any desktop
+app. Terminal Bench is in between. It
+runs shell commands in a container, sees
+terminal output, and can configure,
+debug, repair, and build things. The
+point at the bottom is why people like
+it. There's no GUI grounding.
+The agent never has to guess the pixel
+location of a button. So, if it fails,
+it failed at reasoning over a long task
+or at working with the system, not at
+clicking. That makes the failures easier
+to interpret. Of course, it's also very
+close to how coding agents like Claude
+Code actually work.
+The Agent Company from Carnegie Mellon
+in 2024.
+The idea is to simulate a whole small
+company. Look at the top row.
+There's GitLab for code, Plane for
+tickets, OwnCloud for documents,
+Rocket.Chat for team chat, and
+co-workers who are LLMs playing your
+colleagues. There are 175
+tasks across software engineering,
+project management, data science, HR,
+and finance.
+Look at the middle row, one job from
+start to finish. Read a ticket in Plane.
+Ask a co-worker something on
+Rocket.Chat. Inspect the repo in GitLab.
+Write code. Run tests.
+Update the issue in Plane.
+Report the result on Rocket.Chat. That's
+a real day at work compressed. The
+scoring is the part to look at. Each
+task has checkpoints, and the partial
+score is half of the fraction of
+checkpoints you earned, plus half if you
+completed the whole thing. Look at the
+examples in the bottom right.
+Four out of eight checkpoints incomplete
+gets 0.25.
+Seven out of eight still incomplete gets
+0.44.
+All eight complete gets 1.0.
+So, getting almost everything right
+still gets you less than half the score.
+The formula is built so that finishing
+the job matters most,
+but you still get some credit for
+progress.
+And how did agents do? In the current
+version of the paper, the best agent
+completed about 30% of tasks on his own.
+Here's the whole tour on one table. I
+won't read it, but use it as a
+reference.
+The column I want you to look at is the
+last one, what is graded.
+Short final answer,
+website state,
+files and system state,
+patch passes tests, calls and arguments,
+database state and response,
+verify tests,
+checkpoints in final state.
+So, which ones would you use for our
+travel agent? I picked Tau bench as the
+main outcome test because it has a user,
+a policy, and real rights. I added BFCL
+as a component test to see whether a
+drop in Tau bench comes from back tool
+calls. And honestly, I'd build my own
+tasks from my own airline's policies
+because no public benchmark knows our
+rules.
+The course notes say the same thing.
+Pair one outcome benchmark with a
+targeted diagnostic and don't average
+unrelated scores into one number. That
+number doesn't mean anything.
+So far, I've made benchmarks sound
+pretty solid. Now, let's talk about why
+agent evaluation is hard and how it's
+still changing.
+The first problem is data leakage.
+When people hear leakage, they think of
+one thing. The test questions ended up
+in the training data. For agent staff,
+four layers, and the first is only the
+start. Training leakage is the familiar
+one.
+The task or the human's fix for it was
+in the training data, so the model might
+just remember the answer. Environment
+leakage is new with agents. The agent
+has web search, so it can search for the
+issue and find the fix that was merged
+later.
+It didn't remember the answer. It looked
+it up during the test. Environment
+leakage, the sandbox itself gives away
+the answer. And this really happened. In
+2025,
+people found that on SWE-bench, agents
+running models like Claude 4 Sonnet and
+Qwen 3 Coder sometimes ran git log
+--all, which showed future commits
+including the actual fix. The SWE-bench
+team then rebuilt the images to strip
+out the future git history. It was rare,
+about 5 in 10,000 directories in their
+check, but it shows that anything you
+leave in the environment, the agent may
+find. Benchmark overfitting. The people
+building the agent tuned their prompt
+and scaffold on the public test set
+until the numbers go up. No single step
+is cheating, but the score stops meaning
+anything about new tasks. And look at
+the line at the bottom.
+Realistic tools are required for agent
+evaluation, but realistic tools also
+mean a bigger surface for leakage. If
+you give the agent the real internet,
+the benchmark answers are on the real
+internet. You can't fully avoid this
+trade-off.
+You have to manage it.
+This slide makes the same point more
+broadly. An agent's performance is a
+function of the LLM, the prompt, the
+scaffold, the tools, the retriever, the
+memory, and the environment. And every
+one of those can carry benchmark
+information. The base model might have
+seen examples in pre-training.
+Fine-tuning might have used benchmark
+solutions as training trajectories. The
+prompt might include few-shot examples
+taken from test tasks. The retrieval
+corpus might contain the answers. The
+memory might remember previous attempts
+at the same benchmark, which is a real
+wisp for the memory systems from lecture
+six. Web search might find published
+solutions. The environment might expose
+future commits.
+The scaffold might have hand-coded rules
+that only make sense for this benchmark.
+And the last row is the one that gets
+everyone, including honest researchers.
+The team looks at test failures, tweaks
+the system, reruns, looks again.
+After enough rounds, the test set has
+become a training set. The sentence at
+the bottom is the takeaway.
+Saying the model wasn't trained on the
+test set is nowhere near enough for
+agent evaluation. For our travel agent,
+here's what that means in practice.
+Keep a set of test conversations you
+never look at while developing. Tune on
+a separate development set. And if your
+agent has memory across sessions, wipe
+it between test runs, or you're not
+measuring what you think you're
+measuring.
+The second challenge is what I call the
+single-user turn. Most benchmarks hand
+the agent one complete, fully specified
+instruction.
+Prompt goes in, final state comes out.
+Nobody's in the loop. Real work isn't
+like that.
+Requests are vague.
+People correct the agent halfway
+through.
+Goals change.
+And here's the part that should bother
+you.
+Single-turn scoring rewards confident
+guessing. If the agent stops to ask a
+clarifying question, that costs steps
+and earns zero credit because there's
+nobody there to answer.
+So, benchmarks can push agents toward
+guessing. Think back to BFCL and the
+invented passenger ID.
+On a benchmark with no user, making
+something up and continuing can actually
+score better than stopping to ask. And
+in real life, that's exactly the
+behavior that books the wrong person on
+a flight.
+To show you how different real use
+looks, here's data from your own
+assignment one session logs.
+This chart is the length of the prompts
+you typed in characters. For scale, the
+sentence at the top of the chart is
+about 90 characters.
+Most of your prompts between about 20
+and 500 characters.
+A sentence or a short paragraph.
+Very few are long, careful
+specifications.
+That's how people actually talk to
+agents. Short and full of context that
+lives in their head, not in the prompt.
+And here's how many prompts you typed
+per session and how long the sessions
+lasted. Look at the top chart.
+40 sessions had just one prompt, but
+most had more, and dozens had over 25.
+Then look at the bottom chart, active
+time. Many sessions were under 10
+minutes, but 33 lasted 2 to 4 hours and
+23 lasted over 4 hours. So, real use is
+long back-and-forth sessions with many
+short messages, corrections, and
+follow-ups. That's very far from one
+perfect instruction then grade the final
+state.
+So, here are three things a benchmark
+should test that the single turn setup
+can't. Clarification, when the goal is
+underspecified, does the agent ask?
+Recovery, when the user corrects it
+halfway through, does it actually
+re-plan or does it keep going on the old
+plan? And memory, does it carry
+constraints across turns?
+If the customer said in turn two, "I
+can't fly before noon," does the agent
+still remember that in turn 15? Tau
+bench does some of this with its
+simulated user, and that's part of why
+it's valuable. But, there's a lot more
+room here.
+And there are more challenges.
+Let me go through these four. Cost and
+latency.
+Success rate alone isn't enough. Look at
+the example.
+One response model barely changes this
+I'd cost $40. Another takes 12 steps and
+costs 30 cents. If both succeed, a
+success rate leaderboard calls them
+equal. They obviously aren't. The paper
+AI agents at matter from Princeton in
+2024 made exactly this argument. When
+leaderboards ignore cost, people build
+agents that are needlessly complex and
+expensive, and they draw the wrong
+conclusions about what made the agent
+better. The course notes have a nice
+worked example. Two systems run on the
+same 100 tasks.
+System A succeeds on 70 and costs $100
+total. System B succeeds on 75 and costs
+150. So, B is better, right?
+While cost per successful task is about
+1.433
+for A and $2 for B. And if you look task
+by task, B solved 10 tasks A missed, but
+also failed five that A solved. So, B's
+extra $50 bought five extra completions,
+$10 each. Whether that's worth it
+depends on your business.
+Neither one simply beats the other.
+Nondeterminism.
+Run the same agent on the same task
+twice and you can get different
+outcomes.
+So, a single run is noise, not signal.
+This is why pass@k exists and why you
+should report results over multiple runs
+with error bars.
+There's a subtle point here that the
+course notes make well. Running the same
+tasks more times and adding more tasks
+answer two different questions. More
+runs per task tell you how much the
+agent varies on these tasks. More
+distinct tasks tell you whether the
+result holds on the kind of work you
+care about. If your test set has no
+basic economy customers in it, running
+it a thousand times will never tell you
+how the agent handles basic economy.
+And when you compare two versions of
+your agent, compare them task by task.
+That's called a paired comparison.
+Version B might win overall, but lose on
+a handful of tasks A used to get right,
+and those regressions are often the most
+useful thing to look at. Put your error
+bar on the difference between the two
+systems, not on each score separately.
+Anthropic's Evan Miller has a short
+paper on this called "Adding Error Bars
+to Evals", and his main point is simple.
+An evaluation is an experiment, so
+analyze it like one. Safety and side
+effects. Nothing in most scores
+penalizes the agent for deleting files,
+sending emails, or spending money on the
+way to a pass.
+For a travel agent, imagine it books the
+right flight, but first books and
+cancels two wrong ones, and the customer
+gets charged change fees. The final
+state looks fine, and the customer is
+furious.
+Metrics.
+There's attention here.
+If you only score the outcome, you'll
+pass runs that got lucky or did
+something unsafe along the way.
+But if you try to match the valid runs
+that just took a different path. Neither
+extreme works.
+And graders themselves have bugs.
+A 2025 paper called the Agentic
+Benchmark Checklist audited popular
+agent benchmarks and found, for example,
+that HowBench counted some empty
+responses as successes. So, an agent
+that did nothing could get credit on
+those tasks. And that SW Bench verified
+had cases with too few tests.
+Their estimate was that flaws like these
+can throw a score off by up to 100% in
+relative terms. So, when your agent
+passes, look at some of the passes, too,
+not only the failures.
+A pass can mean the check was weak. The
+Cores notes answer is to grade the
+specific behavior you require.
+Check the end state for the outcome, and
+check the trajectory only for rules that
+need it, like confirm before you write.
+And the box at the bottom. The Modus
+Operandi group is building a research
+platform for agent evaluation using real
+traffic. If you're interested and have
+20 plus hours a week, get in touch.
+Now, the evolution part.
+This slide shows how fast the frontier
+caught up on six benchmarks. Each little
+chart starts when the benchmark was
+released, and the dashed line is the
+human baseline. Look at the pattern.
+Glue from 20 models passed the human
+level 87.1 in 14 months. M Me 2020
+passed the expert level in 39 months.
+GPQA Diamond 2023, which is graduate
+level science questions, passed PhD
+experts in 10 months and is now at 96.
+SWE Bench Verified 33% to 95% in 22
+months. Air AGI-2 passed the average
+human in 11 months.
+And Arc AGI-3 from this year, from half
+a percent to about 63% in 6 months with
+an asterisk on the slide. So, treat that
+one as a preliminary number. The point
+is the time it takes.
+It used to be years. Now, it's often
+months.
+Building a good benchmark takes a lot of
+work and it can be used up within a
+year.
+This timeline shows the same thing for
+many benchmarks at once. Each bar starts
+from the benchmark was released. A dot
+at the end means it's saturated and an
+arrow means it's still open. The
+definition at the bottom, saturated,
+means the frontier reached the human
+baseline or top model stopped being
+distinguishable. Look at the colors.
+The early teal and yellow bars, narrow
+tasks and language understanding, are
+short and all ended. The blue ones,
+knowledge and reasoning, mostly ended,
+too. Look at the dark red bars at the
+bottom, the agent benchmarks. Most of
+them still have arrows.
+Web Arena, Terminal Bench, GDP val,
+SWE-Bench
+Pro, Remote Labor Index, Arc AGI-3,
+OSWorld 2.0, and OSWorld version 1 is
+already marked saturated. So, agent
+benchmarks are where the open problems
+are. But, if the history is any guide,
+many of those arrows will become dots,
+too, and we'll need the next generation.
+One response to this treadmill is to
+stop asking what percentage you get and
+ask how long a task can you handle.
+That's Metaculus' time horizon idea.
+They measure how long each task takes a
+skilled human, run the agent on many
+tasks of different lengths, and fit a
+curve of success against task length.
+The 50% time horizon is the human task
+length where the agent succeeds half the
+time. In the 2025 paper, the frontier
+model then Claude 3.7 Sonnet had a
+horizon of about 50 minutes, and that
+horizon had been doubling roughly every
+7 months since 2019.
+The nice thing about this measure is
+that it doesn't top out at 100%.
+You just add longer tasks.
+The catch, as the course notes point
+out, is that the number depends heavily
+on which tasks are in the suite. And
+they're mostly software and research
+tasks.
+And it's the human's time, not how long
+the agent runs.
+This table sums up how agent evaluation
+is changing.
+I'll go row by row quickly. What's being
+evaluated? It used to be the base model.
+Now it's the model plus the prompt plus
+the tools plus the harness. That's the
+theme of this whole course. Two teams
+with the same model can get very
+different scores. Interaction from
+static and single turn to stateful and
+long horizon. The grader from exact
+match or likelihood to tests.
+Environment state, humans or judge
+models. On judge models, one careful
+note. The empty bench paper from 2023
+found that GPT-4 as a judge agreed with
+human preferences over 80% of the time,
+about as often as humans agree with each
+other. But it also found biases. Judges
+can favor an answer just because of
+where it appears in the comparison.
+They tend to prefer longer answers, and
+they can favor answers that sound like
+their own.
+So, if you use an LM judge, freeze the
+judge version and the rubric, randomize
+the order, and spot-check against
+humans.
+The data set from fixed and public to
+fresh, hidden, dynamic all built with
+contamination in mind.
+The main metric from average accuracy to
+efficiency alongside success,
+reliability, quality,
+cost, and latency. And the primary
+concern from, "Does it generalize across
+examples?" to, "Does it complete the job
+reliably under realistic constraints and
+safety requirements?"
+Which brings us to assignment three,
+because you'll be evaluated on all three
+of these.
+Look at the triangle on the left,
+capability, cost, and speed.
+Together, they make an agent usable. A
+brilliant agent that costs $40 a task or
+takes an hour isn't usable for most
+things.
+Now, look at the chart on the right.
+Capability goes up, cost goes to the
+right, and better's the upper left. Each
+dot is one submission.
+Here's the rule for ranking.
+A dominates B if A is no worse on any
+metric and better on at least one. Rank
+one is the set of submissions that
+nobody dominates. That's called the
+Pareto frontier, the red line. Remove
+those, and the next frontier is rank
+two, and so on. Speed isn't drawn on
+this 2D plot, but it counts the same
+way. Here's what this means for you.
+You can't win assignment three just by
+being the most accurate. A cheap agent
+that's a bit less accurate can still be
+on the frontier as long as nobody is
+both cheaper and more accurate. So,
+think about where you want to be on this
+curve.
+And for our travel agent, this is
+finally the answer to the manager's
+question. Is it good enough to ship?
+Isn't one number. It's on tasks like a
+real customer's requests. How often does
+it succeed every time? Not just once.
+What does each successful conversation
+cost counting the failures? How long
+does the customer wait? And did it ever
+break a policy or make a right it
+shouldn't have even on runs that passed?
+If you can answer those four, you can
+answer your manager.
+Next class, we'll pick up the topic we
+skipped today, cost-effective agents.
+We'll do a case study, look at different
+types of agents, and talk about agentic
+frameworks. Today was how to measure
+cost. Next time is how to cut it, and
+that's what assignment three is about.
+That's it for today. Good luck finishing
+assignment two this weekend. And while
+you're testing your loop, try running
+the same task a few times and see if you
+get the same result.
+Go running.

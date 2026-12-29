@@ -1,0 +1,1681 @@
+Welcome back. Last time we opened up
+Claude code and looked at a single
+agent, the loop, the context, the
+permissions, memory. Today is part two
+of using agents and the question
+changes. Instead of how does one agent
+work, it's how do I get a lot more done
+with it? That means two things. First,
+how people package good habits into an
+agent, which we'll see through two real
+plugins.
+And second, how you go from one agent to
+many agents running at the same time and
+what that does to your job.
+A few reminders.
+Assignment one is due. There's a sign-up
+sheet if you want to share your
+assignment one work with the class. And
+please add me and the TFs to your repo
+so we can see it. And we have a new TF,
+Charles Wong. Welcome, Charles.
+Quick recap of last lecture because
+everything today sits on top of it. The
+agent loop got a context. The model
+proposes an action. The harness runs it.
+The result goes back in, repeat. State
+management came in two layers.
+The context window is the working memory
+and every prompt, every reply, every
+tool result gets appended to it. Then
+there's memory that survives across
+sessions, c l a u d e dot m d or agents
+dot m d in other tools, and auto memory,
+the notes Claude writes for itself. And
+tools.
+There are the built-in ones like read,
+edit, and bash. Then four ways to extend
+Claude code, skills, MCP servers, hooks,
+and plugins. Today, keep those four
+words in your head because the first
+half of the lecture is two case studies
+of people combining exactly those four
+pieces into something useful.
+Here's the plan. We start with two case
+studies, superpowers and Caveman. Then
+the big part of the day, how to become
+a, in quotes, 100x engineer or
+researcher by running multiple agents.
+After that, we step back and talk about
+what programming even means now, what I
+call programming 3.0, and why
+uncertainty becomes the central problem.
+And we end with evidence, two reports
+from OpenAI, from June and September of
+this year, on how people actually use
+their coding agent, Codex.
+First case study, superpowers.
+It's a plug-in for software development,
+written by Jesse Vincent, and you can
+install it with one command, the one at
+the top of the slide. I'm going to use
+one example for the whole lecture, and
+it comes straight from the superpowers
+slides. You're working on a small web
+app, and you type add authentication.
+Last time our example was fix the
+failing off test, a small bug. This time
+it's a whole feature.
+That matters because a feature has many
+more ways to go wrong than a bug fix
+does, and the tools we look at today are
+mostly about handling bigger jobs.
+Look at the yellow row at the top first.
+That's what a default agent tends to do
+with add authentication. It reads the
+feature request, starts coding right
+away, and then fixes things by trial and
+error until it seems to work. Now, look
+at everything below it. That's the same
+request with superpowers installed.
+Step zero, you type the prompt. Then
+planning, step one, clarify the problem.
+What kind of authentication?
+Passwords? Log in with Google? Do we
+need password reset? Step two, you
+approve a design. Then building, step
+three, write a detailed plan. Step four,
+build a test first. Step five, review
+and verify. And step six, ship finish
+the branch, merge it, or open a pull
+request. Now read the red line at the
+bottom because it's the whole point.
+Both agents have the same model and the
+same tools. The only thing that differs
+is the instructions. Nobody retrained
+anything. Someone wrote down a good
+engineering process as text, and the
+agent follows it. Keep that in mind
+because it's a cheap way to change
+behavior. You're changing text, not the
+model.
+This slide is marked optional, so I'll
+be quick. Superpowers is built out of
+skills, and here are nine of the
+important ones. A few to notice.
+Brainstorming turns a request into an
+approved design. Writing plans breaks a
+design into concrete tasks. Using Git
+work trees gives the work its own
+isolated copy of the repo, which we'll
+come back to later today. Test-driven
+development enforces red, green,
+refactor.
+Write a failing test, make it pass, then
+clean up. And verification before
+completion says the agent must show
+evidence before it claims success. That
+last one goes after a very common agent
+failure. Ways says done, all tests pass
+without having run them. The top one,
+using superpowers, is different. It
+isn't a step in the process. It's the
+rules for how to find and use all the
+other skills. Remember it because it's
+the key to the next few slides.
+Here's how the plugin is put together.
+On the left is the folder layout.
+There's a plugin.json, which is just
+metadata, name, version, description.
+There's a hooks folder with one hook,
+session.start. There's a skills folder
+with one subfolder per skill. And
+there's a tests folder, which tests the
+agent's behavior. On the right is the
+component map. Plugin metadata, the
+session hook, and the skill library all
+feed into one thing at the bottom, the
+agent's behavior.
+The line at the bottom is the sentence
+to remember. A plug-in is a distribution
+container. It's how you install and
+update the thing. The behavior itself
+comes from the skills and the hooks
+inside it.
+Let's open one skill, brainstorming. On
+disk, it's a folder with a skill.md
+file, an extra markdown file for a
+visual companion, and a scripts folder.
+Look at the skill.md on the right. The
+top part between the dashes is called
+front matter. It's metadata, a name,
+brainstorming, and a description, "Use
+before creative work." The description
+is what the agent sees all the time.
+Remember from last lecture, skills start
+as just a name and a short description
+in the context, and the full text loads
+only when the agent decides it needs it.
+The body is the procedure.
+Inspect the project. Classify the scope.
+Clarify requirements.
+Compare approaches.
+Present a design. Wait for user
+approval.
+And then step seven, invoke writing
+plans. So, for add authentication, this
+is the skill that makes the agent stop
+and ask you, "Passwords or single
+sign-on? Do you need sessions to expire
+before it writes a line of code?"
+So, what can a skill file contain?
+On the left are the six parts.
+Name, a stable identifier. Description,
+which says when the skill applies.
+Instructions, the procedure.
+Checkpoints, places where it needs
+approval before going on. References,
+extra detail that's loaded only when
+needed. And scuts for the steps that
+should be deterministic, meaning they do
+exactly the same thing every time, so
+you don't want the model improvising
+them. On the right is what a process
+skill can define, when it starts, what
+it must do, what it must not do, where a
+human has to approve, what has to be
+verified, and which skill comes next.
+That last item is the clever part.
+Look at the bottom line, each skill can
+name its successor. Brainstorming ends
+by saying, "Now load writing plans."
+Writing plans ends by pointing to the
+next one. So, nobody had to write one
+giant program for the whole workflow.
+Each skill just says what comes next,
+and the workflow is the chain of those
+handoffs.
+Now, here's a real problem.
+You've installed nine skills. Does the
+agent actually use them? Not
+necessarily.
+Installing a skill makes it available.
+It doesn't make the agent check for it.
+The agent sees a short description in a
+long list, and in the middle of a task,
+it may just start coding without ever
+looking at the list. Ask yourself how
+often you've had a tool installed and
+forgotten it was there.
+Agents do the same.
+So, Superpowers adds a hook, and you can
+see the configuration on the left. It's
+a session start hook. Look at the
+matcher, start up, clear, compact. That
+means it runs when a session starts,
+when you clear the conversation, and
+after compaction. And it runs a command,
+not a model, with async set to false, so
+the session waits for it to finish. The
+right side says what that buys you.
+It runs at a deterministic time, every
+session. It runs before the agent does
+anything. And it reruns after clear and
+after compaction.
+That last one matters a lot. Remember
+from last time that compaction
+summarizes old contexts, and things can
+get lost in the summary. If the rule,
+always check your skills, got summarized
+away. The hook puts it right back.
+Another optional slide, so briefly,
+here's what that session start script
+actually does. It finds where the plugin
+is installed. It reads the bootstrap
+skill using superpowers.
+It escapes that markdown so it's valid
+JSON, and it prints it back as something
+called additional context. Claude code
+takes that text and adds it to the
+context before your first message.
+So, the trick is very simple.
+It's a shell script that prints a file.
+But, because it's a hook, it's
+guaranteed to run, and the model can't
+skip it.
+Let's put it together for our example.
+Read the left column from top to bottom.
+Claude code starts the session.
+The hook reads the bootstrap skill.
+The agent now has the selection policy,
+the rules for when to use which skill.
+You type at authentication. The agent
+[clears throat] loads brainstorming and
+starts asking clarifying questions. You
+approve the design.
+The agent loads writing plans, and the
+right column is the rest of the chain.
+An implementation plan, an isolated work
+tree, a test-driven build, code review,
+verification, and finally merging the
+branch. Notice who did what. You type
+two things, the request and an approval.
+The hook guaranteed the rules were
+present, and the skills handed off from
+one to the next. No step needed the
+model to remember to do the right thing
+on its own.
+Optional slide, but it's a nice summary
+of the design. So, let me go through the
+reasoning. How do you represent complex
+behavior?
+As small skills that you can combine,
+not one huge prompt. How does the agent
+remember to use them?
+A bootstrap skill injected by a session
+hook. How do you keep context small?
+Only load a task skill when it's
+relevant. How do stages coordinate?
+Each skill names its approval gates and
+its successor. How do people install it
+as a plug-in? And the last row is my
+favorite. Does every plug-in need
+commands on MCP server? No.
+Superpowers has neither.
+Only add a mechanism when you need it.
+Our next case study uses all of them, so
+you'll see the contrast.
+Second case study, Caveman.
+The slide says five extension mechanisms
+plus a local proxy. The project's
+tagline is "Why use many token when few
+token do trick?" And that tells you the
+goal. It's all about using fewer tokens.
+First, why would you want to compress an
+agent's tokens? Three reasons on the
+left. Context fills up logs, diffs, and
+tool output crowd out the actual work.
+Every turn costs money and time in both
+directions for what the model reads and
+what it writes. And compaction loses
+detail. If you wait until the context is
+full and then trim, you lose things that
+mattered. Now look at the example on the
+right, and let's tie it to our
+authentication feature.
+Say the agent has written the auth code
+and runs npm test. Look at the before
+box, 786 lines of test output. A failure
+in a client test, a connection timeout
+at client.ts line 88, and then 776 more
+lines ending with three failed and 214
+passed. Now the after box, one line.
+Three tests failed. Each time it timed
+out at client.ts line 88.
+That one line has everything the model
+needs to decide what to do next. The
+other 785 lines would sit in the context
+for the rest of the session, and they'd
+get resent on every single call. And
+read the red line at the bottom,
+especially the end. Keep the original
+available for retrieval. Compression
+throws information away. Sometimes line
+400 turns out to matter. So, a good
+design is the agent get the full version
+back when it asks.
+Caveman compresses in two directions,
+and this diagram shows both.
+Top row, agent input. Logs, tool
+results, diffs, and files go through a
+local proxy and compression engine
+before they reach the model. So, the
+model reads less.
+Bottom row, agent output. The model's
+answer is shaped by a response skill
+that was put into the context earlier,
+which tells it to write tersely. So, you
+read less.
+The red line says it in one sentence.
+The skill changes how the model writes,
+and the proxy changes what it reads.
+Now, the numbers at the bottom, and I
+want you to read them carefully. The
+project reported 65% 65% fewer output
+tokens.
+But, the skill itself is text in the
+context, so it adds input tokens on
+every call. That means savings over a
+whole session are lower than 65%.
+Whenever you see a we saved x% claim,
+ask x% of what? Output tokens only?
+Over one reply or a whole session?
+Including the cost of the thing that
+does the saving?
+This optional slide walks through one
+request in order. You type Caveman
+Ultra,
+then run the tests and explain the
+failure.
+One, a hook stores that you picked Ultra
+mode.
+Two, a hook injects a reminder to answer
+concisely. Three, the agent runs the
+test command because the model asked for
+it. Four, the proxy compresses the noisy
+test output. Five, the model gets that
+reduced context. Six, the The returns a
+short diagnosis.
+And seven, if the agent needs the full
+output after all, an MCP tool retrieves
+the original on demand.
+Here's how Caveman is packaged. On the
+left, the folder, the plugin manifest,
+five skills, commands, hook scripts, an
+MCP server, the proxy, the compression
+engine, and agents. Compare this to
+superpowers, which has skills plus one
+hook. On the right is the manifest.
+It registers two hooks, one on session
+start and one on user prompt submit.
+We'll see why it needs both in a moment.
+Let's go through the pieces one at a
+time.
+The response skill.
+Look at what it says.
+Preserve technical terms, commands,
+paths, code errors, numbers, units, and
+negation. Remove filler, repetition,
+pleasantries, hedging, short sentences,
+active voice. Look at negation in the
+preserve list.
+Why would that be there?
+Because if you compress to not delete
+the user's table too aggressively, you
+can end up with delete the user's table.
+The one word you drop flips the meaning.
+So, the skill list is six lucky, what
+must survive.
+This piece changes how the agent
+communicates with you. It doesn't change
+what the agent reads.
+Commands give you explicit control.
+/caveman turns on the default mode.
+/caveman ultra is maximum compression.
+/caveman off turns it off. There are
+also commands for concise commit
+message, concise review findings,
+compressing a memory file, showing token
+statistics, and help. On the right is
+the command file itself.
+Notice it's just a markdown file with a
+description and an argument hint, and
+the body says, roughly, "Activate
+Caveman mode with these arguments. If no
+level is given, use full. If off, turn
+it off. So, a command is basically a
+saved prompt that you trigger by name.
+It's how you, the user, choose a mode on
+purpose instead of hoping the model
+picks it.
+Now, the hooks, and this is where the
+design gets careful. Here's the problem.
+You type caveman ultra once.
+20 turns later, does the model still
+remember to be terse? And what happens
+after compaction? A choice you made in
+one prompt tends to fade. So, there are
+two hooks.
+The session start hook decides the mode
+for the session, stores that state
+safely, injects the rules as hidden
+context, restores the rules after
+compaction, and cleans up old state. The
+user prompt submit hook runs on every
+prompt you type. It looks for things
+like caveman ultra or phrases like
+normal mode, and updates the session's
+mode. So, session start sets things up,
+and user prompt submit notices changes
+in the middle of the conversation.
+Together, they turn a one-time choice
+into a setting that sticks.
+Next, MCP.
+Caveman exposes compression as tools the
+agent can call. Five of them. Caveman
+does compress you something and gives
+back a recovery handle. Caveman mon a
+retrieve gets the byte exact original.
+Caveman on scores stats gives
+statistics.
+And two for tone, which stands for token
+oriented object notation. It's a more
+compact way to write JSON style data.
+For a list of records, you write the
+field names once as a header instead of
+repeating every key in every record.
+Look at the example tool. Result at the
+bottom right. The compressed text, three
+tests fail. Root error timeout. A ratio.
+And a recovery handle, C cruel
+underscore absy 123. That handle is the
+keep the original available idea from
+two slides ago made concrete. If the
+agent later needs line 400 of the test
+log, it calls retrieve with that handle.
+And finally, the proxy, which is the
+unusual part. Look at the top row,
+coding agent, then the local caveman
+proxy, then the model provider.
+The proxy sits on the network path, so
+every request to the model goes through
+it. The table on the left shows that it
+compresses by type. For logs, it keeps
+errors, stack traces, and the start and
+end. For code, imports, signatures,
+types. For diffs, the file and hunk
+headers and the changed lines.
+For JSON, the keys, the structure, and
+any error parts. And so on.
+On the right is the difference between
+the proxy and MCP.
+The proxy sees every request. MCP runs
+only when the agent decides to call it.
+The proxy is in between the agent and
+the provider. MCP sits off to the side.
+So, the proxy can change the context and
+MCP can't. Now, read the line at the
+bottom.
+Why do you need a proxy at all?
+Why not a hook?
+Because hooks fire at specific moments,
+like before a tool runs or when you
+submit a prompt. They can add context or
+adjust one tool call at its moment.
+But, they can't reach in and
+transparently rewrite the whole request
+that goes to the model, all the history
+that's already in there. For that, you
+need something on the wire. And the last
+line is a hint for assignment two. If
+you write your own harness, you control
+the request directly and you don't need
+a proxy.
+Here's the whole caveman stack on one
+slide.
+At the top, the package one plugin
+installed and updated as a unit. Then
+the mechanism, skills, commands, hooks,
+and an MCP server. Then the state and
+engine, the session mode, and the
+compression engine.
+And at the bottom of the proxy,
+each piece has one job. Skills give the
+concise style.
+Commands let you pick modes.
+Hooks activate the mode and keep it on.
+MCP does compression, retrieval, and
+stats on request. The plugin packages
+it. And the proxy intercepts requests to
+the provider. The lesson from both case
+studies is the same.
+Each extension mechanism does one
+specific thing. Suba powers needed two
+of them.
+Caveman needed all of them plus a proxy.
+Before you build, ask what each piece is
+for and use only the ones the job needs.
+Now the main topic.
+The slide opens with a joke. How do you
+finish the assignments in two hours?
+Step one,
+show up. Step two, stay awake in this
+lecture. Done before lunch. The serious
+version is the title, become a 100x
+engineer with multiple long-running
+agents. We'll go through four ways to do
+it in order of how much the system does
+for you. Parallel agents by hand, sub
+agents, agent teams, and dynamic
+workflows. And read the red line at the
+bottom because it's the catch for the
+whole section. Agents run out in
+parallel and so does the invoice. 10
+agents means roughly 10 times the
+tokens. Keep that cost in mind every
+time we add more agents.
+Before the tools, here's a way to think
+about them.
+There are three different directions you
+can scale.
+Parallel agents give you breadth. You
+run several independent tasks, each in
+its own working copy. What that buys you
+is throughput. You finish sooner in wall
+clock time. But notice the words not
+answer quality. Five agents working on
+five tasks don't make any single answer
+better. Sub agents give you breadth and
+depth. You hand a bounded task to a
+fresh context and get back a summary.
+That buys throughput and also focus
+because the parent agent never sees the
+messy intermediate work. And
+long-running agents give you duration.
+One agent carries a bigger job across
+many steps.
+That buys you scope, more work with less
+of your intervention. Agent teams and
+dynamic workflows at the bottom combine
+these. Keep this picture in mind when
+you reach for one of today's tools, ask
+which of the three you actually need.
+Let's start with the simplest version,
+which you can do today, parallel agents
+by hand. The idea is one task per
+session and each session in its own Git
+work tree. A work tree is a separate
+working directory on its own branch that
+shares the same repository history. Look
+at the two commands.
+In terminal one, Claude-w
+feature-payments builds a payments
+feature on its own branch. In terminal
+two, Claude-w bug-fix-auth fixes an auth
+bug and it's untouched by the first. For
+our example, one terminal builds the
+authentication feature, another fixes
+that flaky timeout test we saw in the
+caveman output. Edits in one never touch
+the files in the other.
+No stashing, no second clone of the
+repo.
+And in the desktop app, you can give
+every new session its own work tree. One
+practical detail. When Claude code
+creates a work tree with -w, by default
+it puts it under .claud/worktrees
+in your repo on the new branch named
+after it.
+And a work tree is a fresh checkout, so
+files get ignores like your .env with
+local secrets aren't there. Claude code
+has a file called dot work tree include
+to copy those over. If your test fail in
+a new work tree for no obvious reason,
+check that first.
+Here's a picture of what a work tree is.
+On the left, one repository, one dot git
+folder with the history, branches,
+objects, and remotes.
+On the right, three checkouts.
+Repo main on main where agent one
+reviews.
+Fit odd on feature {slash} odd where
+agent two builds. And fix flaky on fix
+{slash} flaky test where agent three
+debugs.
+Why not just clone the repo three times?
+You could, but then you have three
+separate histories to keep in sync. With
+work trees, a commit made in one is
+immediately visible as a branch in the
+others because they share one dot git.
+And why not switch branches in one
+folder?
+Because then two agents would be editing
+the same files at the same time. One
+shared history, three checkouts, no
+branch switching, no stashing.
+So why not just open 20 terminals?
+The slide says it well. A few sessions
+is a productivity win. 20 needs a clone
+of yourself.
+Here's why.
+First, you hold the plan. Every handoff
+and every next step lives in your head.
+Second, the sessions can't see each
+other. If the odd agent discovers that
+the user table needs a new column, the
+payments agent won't know unless you
+tell it. Third, you reconcile the
+branches. What order to merge in and how
+to resolve conflicts is your job. And
+fourth, it doesn't repeat. Nothing about
+the run is written down, so you can't
+run it again the same way next week.
+Look at the picture on the right. With
+three sessions, you can hold the plan.
+With 20, you need a clone. And since we
+can't clone you, the rest of this
+section is about moving those four jobs,
+holding the plan, passing findings,
+merging, and recording from your head
+into the system.
+The first step is sub-agents.
+A sub-agent is a specialized assistant
+with its own context window, its own
+tools, and its own permissions. Why use
+one?
+Five reasons on the slide.
+One, it preserves context. The logs,
+search results, and file dumps stay in
+the sub-agent's window, not yours. Two,
+it enforces constraints. You can limit
+which tools it can use and which model
+runs it. Three, you can reuse it a
+focused prompt for one domain shared
+across projects and teams. Four,
+parallelization, independent sub-tasks
+run at the same time, so the total time
+is set by the slowest one, not the sum.
+The example is a style checker, a
+security scanner, and a test coverage
+checker all running at once. And five,
+cost, you can send simple tasks to a
+faster, cheaper model like Haiku just by
+writing model Haiku in the sub-agent's
+file. The first reason is the one that
+matters most, and it connects straight
+back to last lecture. Your main context
+is the scarce resource. A sub-agent can
+read 50 files to find where sessions are
+created and send back three sentences.
+Your main conversation only pays for the
+three sentences.
+Claude code comes with three built-in
+sub-agents and it delegates to them on
+its own. Explorer is a read-only search
+of the code base. Write and edit are
+denied, so it can look, but not touch.
+And you can set how thorough it should
+be on each call. Plan does research
+during plan mode, so the exploration
+stays out of your main window. And
+general purpose is for complex
+multi-step work that needs both
+exploring and acting. Look at the line
+at the bottom.
+Explore and plan skip c l a u d e .mdn
+git status to stay fast and cheap.
+That's a deliberate trade.
+They don't get your project rules
+because for find where login is handled,
+they don't need them. And every token
+they skip makes them faster. But it also
+means if your c l a u d e .md says
+something important like the real auth
+code is in a legacy folder, explore
+won't know that. You'd have to put it in
+the request.
+You can define your own sub-agent and
+it's just a markdown file. Look at the
+example called reviewer. The front
+matter has a name, a description,
+reviews code for quality, a list of
+tools, read, glob, and grep, and a
+model, sonnet. Then the body, you are a
+code reviewer. Analyze the code and give
+actionable feedback. The body becomes
+its system prompt. Notice the tools.
+This reviewer can read and search, but
+it can't edit and it can't run commands.
+So it can't fix the code it's reviewing,
+which is what you want from a reviewer.
+And the description isn't just a label.
+It's what the main agent reads when it
+decides whether to delegate. So write it
+as when to use me. A vague description
+means the agent won't know when to call
+it. Where do you put the file? In
+.claude/agents
+inside your project, which you check
+into version control so your team shares
+it. Or in the agents folder in your home
+directory, which makes it available in
+all your projects.
+Sub-agents can also spawn their own
+sub-agents.
+To allow it, you give a sub-agent that
+agent tool in its tools list. Look at
+the front matter, my orchestrator.
+Tools, read, grep, and agent. On the
+right, the parent sub-agent makes an
+agent tool call, which creates child
+one, which can make another call, which
+creates child two. The slide says up to
+five levels are allowed. The current
+Claude code docs set the default limit
+at three levels below the main
+conversation, and you can change it with
+an environment variable. Either way,
+look at the more useful line, two to
+three levels is the sweet spot. Each
+level adds latency because a new agent
+has to gather context from scratch, and
+each level loses detail because only a
+summary comes back up. Go too deep, and
+the top agent is working from a summary
+of a summary of a summary.
+Here's a common way to use those levels,
+and it fits our authentication feature
+well. At level zero is the main agent,
+and it owns the plan. At level one, all
+three sub-agents, an implementer, a
+debugger, and a code reviewer. At level
+two, the implementer has a test writer
+under it, and the code reviewer has a
+verifier under it. So, for ad
+authentication, the main agent holds the
+plan. The implementer writes the login
+and session code, and hands test writing
+to a test writer. If something breaks,
+the debugger investigates.
+The reviewer reads the change, and the
+verifier actually runs the checks. Read
+the line at the bottom. Every level
+starts with fresh context and returns
+only a summary. That's why the main
+agent can coordinate all this and still
+have room in its context.
+How do you actually get Claude to use a
+sub-agent? Usually, it delegates on its
+own.
+When it doesn't, you have three ways to
+push, and they go from least to most
+control. One, natural language.
+You say, "Use the test runner sub-agent
+to fix tests," and Claude decides
+whether to do it. That affects one
+request. Two, an at mention like at
+agent code reviewer, look at the oft
+changes. Now it's guaranteed to run for
+that one task. Three, the dash dash
+agent flag. We start Claude dash dash
+agent code reviewer and the whole
+session takes on that sub agent's
+prompt, tools and model.
+So when should you delegate and when
+should you just keep working in the main
+conversation? The top line gives the key
+fact, a sub agent starts fresh. It sees
+none of your history and it pays a
+latency cost to gather context again.
+Keep work in the main conversation when
+it's back and forth with you, when
+several phases share the same context,
+when it's a quick targeted change or
+when you need it fast. Delegate when the
+output is verbose and you won't reuse
+it, when you want to restrict tools or
+permissions, when the work is
+self-contained and the summary is
+enough, when tasks are parallel and
+independent or when the work is simple
+enough for a small model. Here's a quick
+test for our example. Find every place
+in the code that reads the session
+cookie is a great sub agent task. Lots
+of searching, short answer. Let's
+discuss whether to use JWTs or
+server-side sessions is not. You'd lose
+the whole discussion every time you
+handed it off. And the bottom line, if
+what you want is a reusable workflow
+that runs in your main context, that's
+not a sub agent. That's a skill, like
+the superpower skills.
+Let's level up, agent teams. This is one
+of today's required readings. An agent
+team is several Claude code sessions
+working together, one lead and several
+teammates. The docs list four good uses.
+Review, where teammates look at
+different angles and then challenge each
+other's findings. Independent modules,
+where each teammate owns a separate
+piece, debugging where teammates test
+competing hypotheses in parallel, and
+cross-layer work where front end, back
+end, and tests each have an owner. The
+debugging one is worth a story.
+So, after we ship authentication, users
+report they get locked out after one
+request. One agent on its own tends to
+find the first plausible explanation and
+stop. Maybe the cookie expires too
+early.
+The doc suggests something different.
+Spawn several teammates, give each one a
+hypothesis. The cookie, the session
+store, the load balancer, the clock. And
+tell them to try to disprove each
+other's theories, like a scientific
+debate. The theory that survives, that
+is much more likely to be the real
+cause. But, tread the pink box.
+It's not free. Coordination overhead and
+token cost grow with the team. For
+sequential tasks, edits to the same file
+or work with lots of dependencies, use
+one session or sub agents. And at the
+bottom, this is experimental and off by
+default. You turn it on with an
+environment variable.
+How is a team wired?
+Four parts.
+The team lead is your main session. It
+spawns teammates, coordinates the work,
+and puts the results together. Teammates
+are separate Claude code instances, each
+with its own context window. The task
+list is a shared list of work items that
+teammates claim and mark complete. And
+the mailbox, each agent has its own
+inbox, which is literally a JSON file on
+disk. A couple of details from the docs
+that make this concrete.
+Tasks can depend on other tasks, and the
+task can't be claimed until the ones it
+depends on are done. When two teammates
+try to claim the same task at once, file
+locking makes sure only one gets it. And
+read the gray box because people trip on
+it. Teammates do not inherit your
+conversation. They load c l a u d m dot
+m t m c p servers and skills on their
+own. But everything you discuss with the
+lead is gone.
+So put the task details in the prompts
+you give each teammate. If you spend an
+hour deciding on server-side sessions,
+the teammate building the login page
+doesn't know that unless the spawn
+prompt says so.
+Here's the difference between sub agents
+and teams in one picture. On the left,
+sub agents. The main agent sends work
+down. Each sub agent produces a result,
+and the results go back up to the main
+agent. Sub agents don't talk to each
+other.
+On the right, a team.
+The lead sits above a shared task list.
+And the teammates claim tasks from that
+list and message each other directly
+with those red arrows between them. You
+can also message any teammate yourself.
+There's one safety detail in the docs
+worth knowing. When one agent sends
+another a message, Claude code tells the
+receiver that the message came from
+another agent, not from you. A teammate
+can't approve a permission on your
+behalf.
+And if one teammate is denied an action,
+it can't ask a different teammate to do
+it instead. It's the same permission
+boundary from last lecture, now applied
+between agents.
+Here's the same comparison as a table.
+Context, sub agents have their own
+window and send results to the caller.
+Teammates have their own window and are
+fully independent. Communication, sub
+agents report back to the caller only,
+while teammates talk to each other.
+Coordination with sub agents, the lead
+manages the work. With a team, there's a
+shared task list. Best for sub agents,
+for tasks where only the result matters.
+Teams for work that needs discussion.
+And token cost. Sub agents lower, teams
+higher because each teammate is a full
+cloud session. The bottom line is the
+rule, teams cost more, so use them only
+when the work actually needs discussion.
+Same table again.
+One practical number from the docs, they
+recommend starting with three to five
+teammates. And they note that three
+focused teammates often do better than
+five scattered ones. Teams also have
+limits.
+Teammates can't spawn their own
+teammates and resuming a session doesn't
+bring back in process teammates.
+Now, the next step, the dynamic
+workflow. This is a JavaScript script
+that orchestrates many sub agents in the
+background.
+When do you need it? When a task needs
+more agents than one conversation can
+coordinate. The examples on the slide, a
+bug sweep across the whole code base, a
+migration that touches 500 files,
+research where sources have to be
+cross-checked against each other, and a
+plan drafted from several independent
+angles. There are two ways to start one.
+Type the word auto code in your prompt.
+And Claude writes a workflow for that
+one task. Or set {slash} effort auto
+code and Claude decides on its own when
+a task deserves a workflow for the rest
+of the session. Here's the key idea and
+it's why this is the answer to the you
+need a clone problem from slide 30.
+Whips up agents and teams, the plan
+lives in the model's context. The model
+decides turn by turn what to do next.
+With a workflow, the plan lives in code.
+The script holds the loop, the
+branching, and the intermediate results
+and variables.
+Only the final answer comes back to your
+conversation. And you can read the
+script afterward, save it, and run it
+again. For our example, the docs have
+almost exactly our case, audit every API
+endpoint for missing auth checks. The
+script lists the route files, runs one
+agent per file, has other agents try to
+disprove each finding, and returns one
+report. There are limits, and they're
+about cost. By default, at most 16
+agents run at once, and one run can
+spawn at most 1,000 agents. And to make
+reruns repeatable, the runtime makes the
+clock and the random number functions
+throw an error inside the script. That
+way, if you relaunch, the script makes
+the same calls in the same order, and
+agents that already finished return
+their saved results instead of running
+again.
+So far, we've scaled out more agents at
+once. Now, let's scale in time, one
+agent running longer. The first tool is
+{slash} goal.
+You hand over an end state that can be
+checked, and Claude keeps working until
+it's true. The example, {slash} goal npm
+run lint exits with zero errors. For us,
+it might be all tests in test {slash}
+auth pass, and lint is clean. Three
+parts.
+You define done as a condition Claude
+can test, like tests passing or zero
+lint errors. It checks itself after each
+turn. An evaluator checks the condition,
+and if it's not met, sends Claude back
+in. And it stops itself when the goal is
+met, or when it runs out of tries. A
+detail from the docs that's worth
+knowing, the evaluator is a separate
+small fast model, not the one doing the
+work. So, done is decided by a fresh
+model, not by the worker grading itself.
+But that evaluator doesn't run commands
+or read files. It only judges what
+Claude has shown in the conversation.
+So, the condition has to be something
+Claude's own output can prove, like test
+results printed in the transcript. The
+slide shows a max tries limit.
+In the current docs, you get the same
+effect by writing a limit into the
+condition itself, like or stop after 20
+turns, and read the red box. Verifiable.
+All integration tests pass works.
+Refactor the code doesn't, because
+nobody can check when it's true. This
+idea of a check that agent can't fake
+will come back in the C compiler story
+in a few minutes.
+The second tool is flash loop.
+It reruns a prompt on the schedule, and
+it keeps going until you stop it. The
+example, {slash} loop 5m check CI fix
+whatever broke. It's a trigger, not a
+test. You set the interval, and the same
+prompt runs again each time. You end it,
+for example, by pressing escape while
+it's waiting between runs. And you can
+put a default prompt in {dot} Claude
+{slash} loop.md. The docs add a few
+things.
+If you leave out the interval, Claude
+picks how long to wait each time between
+a minute and an hour.
+Loops only run while your session is
+open. And recurring tasks expire after 7
+days, so a loop you forgot about doesn't
+run forever. The line at the bottom is
+the difference. {slash} goal stops when
+the condition holds, and {slash} loop
+stops when you tell it to.
+Here's the summary of this section. On
+the left, four ways to get more agents
+at once. Parallel agents by hand, where
+you reconcile everything yourself.
+Subagents, where Claude delegates and
+the results come back to it. Agent
+teams, where a lead supervises peers
+over a shared task list. And workflows,
+where a script holds the plan instead of
+the chat. On the right, two ways to keep
+one agent going longer. {slash} goal
+runs until a verifiable end state holds.
+{slash} loop reruns on a schedule until
+you stop it. Each step on the left moves
+one more of your jobs into the system.
+Sub agents take over passing findings
+back. Teams take over the shared to-do
+list and the talking. Workflows take
+over holding the plan and making it
+repeatable.
+The next few slides are optional, but
+it's the best example I know of what
+this looks like at full scale. It's from
+Nicholas Carlini at Anthropic, published
+in February. 16 agents built a C
+compiler in Rust from scratch that can
+build the Linux kernel.
+Look at the scale on the left. 16 agents
+in parallel.
+About 1,000 sessions over 2 weeks.
+2 billion input tokens and 140 million
+output tokens. In just under $20,000 in
+API cost. And the result on the right.
+About 15 7 to load the model.
+It builds Linux 6.9 on x86, arm, and
+risk-v. It compiles QEMU, FFmpeg,
+Postgres, Redis, and of course Doom. And
+about a 99% pass rate on major compiler
+test suites. Look at the token numbers
+for a second.
+2 billion in, 140 million out. That's
+roughly 14 tokens read for every token
+written. Agents spend most of their
+tokens reading over and over files, test
+output, their own history. That ratio is
+exactly why the caching and serving
+topics in part two of this course
+matters so much.
+How did 16 agents coordinate? The
+surprising answer is with plain
+infrastructure. Containers, Git, and
+text files. Each agent ran in its own
+container with its own Git checkout.
+Tasks were claimed with simple lock
+files. Git was the coordination and
+integration layer. When a fresh session
+started, it read progress documents to
+get its context back. There were
+specialist agents for documentation,
+performance, code quality, and removing
+duplicate code. And automated tests gave
+the agents a signal of progress. The
+harness itself was tiny, a shell loop
+that starts Claude, and when that
+session ends, starts a fresh one with
+the same prompt. Most of the author's
+effort went into the tests and the
+environment, so the agents could tell on
+their own whether they were making
+progress.
+Here's the loop each agent ran.
+Read the repo, clone it, scan the docs
+and logs, claim a task by writing a lock
+file in a folder called a current
+underscore tasks. Implement and test it
+in its own container, then merge, push,
+and unlock, pulling everyone else's
+changes first. There was no chat between
+agents and no manager agent. Each agent
+just picked the next most obvious task.
+And conflicts settled themselves. If two
+agents claimed the same task, Git's own
+synchronization forced the second one to
+pick a different task. And the artifacts
+carried the context.
+Readiness progress tasks and CI failures
+told new sessions where things stood.
+Remember, every session started with an
+empty context. The repo was the memory.
+Compare this to the agent teams feature.
+It's the same four parts. A task list,
+claiming with locks, isolated workers,
+and shared state. Here they were built
+from Git and text files.
+And it was successful, but not
+completely.
+The slide says it, agents aren't perfect
+yet, and there's more work for you.
+Merge conflicts were frequent.
+Parallelism stopped helping once every
+agent hit the same kernel failure.
+Here's the story behind that one.
+With a test suite, there are hundreds of
+separate failing tests, so each agent
+picks a different one. But building the
+kernel is one giant task.
+All 16 agents hit the same bug, all
+fixed it, and overwrote each other's
+fixes. The fix was clever. Use GCC, the
+standard compiler, as a known good
+reference. Compile most of the kernel
+files with GCC, and a random subset with
+the new compiler. If the kernel breaks,
+the bug is in that subset.
+Now, each agent can chase a different
+file again.
+The compiler still relies on GCC for
+part of 16-bit x86, the code that boots
+the machine, and its output is less
+efficient than GCC's, even with GCC's
+optimizations turned off. Two harness
+lessons from that post are worth
+stealing for your own work. First, the
+test harness should print only a few
+lines and write everything else to log
+files, with the word "errored" on the
+same line as the reason, so the agent
+can find it with grep. That's the
+caveman idea again, built into the
+tests. Second, the agent can't tell
+time. Left alone, it will happily run
+the full test suite for hours. So, the
+harness had a fast option that runs a
+small random sample of tests. And the
+author ends uneasy, not triumphant. He
+says it's easy to see tests pass and
+assume the job is done, when that's
+rarely the case. Keep that in mind.
+Let's step back from tools now and ask a
+bigger question. What is programming
+becoming?
+The note at the top says, "This is my
+own term, different from Andrej
+Karpathy's, which is on the next slide."
+I call it programming 3.0.
+Look at the three rows. Programming 1.0,
+a human writes explicit machine
+instructions or assembly, and that runs
+on the hardware.
+Programming 2.0, a human writes in a
+programming language, a compiler turns
+it into a the instructions, and those
+run on the hardware. Programming 3.0. A
+human writes natural language. An agent
+turns that into a programming language,
+then the compiler and the hardware take
+over as before. Now, look at the arrow
+on the left. Going down, you get higher
+productivity, and you also get more
+uncertainty. Each step adds a
+translation layer.
+The compiler in 2.0 is very reliable.
+The same C code gives you the same
+program every time.
+The agent in 3.0 isn't. Add
+authentication can turn into many
+different programs.
+Here's Karpathy's version. From his
+talk, Software is Changing Again, which
+he gave at Y Combinator's AI Startup
+School in June 2025.
+It's one of today's readings.
+Look at the table.
+In Software 1.0, the program is source
+code, and you create it by writing
+Python or C++. In Software 2.0, which he
+named back in 2017,
+the program is the weights of a neural
+network, and you create it by collecting
+data and running an optimizer. In
+Software 3.0, the program is the prompt
+to an LLM, and you write it in natural
+language.
+He has a nice example from his time at
+Tesla. On autopilot, the neural network
+kept taking over jobs that used to be
+handwritten C++ code.
+The 2.0 stack grew, and the 1.0 stack
+shrank. He sees the same thing happening
+now with 3.0.
+The difference from my version and his,
+the prompt itself is the program, and
+the LLM produces actions directly.
+In mine, the agent produces ordinary
+code, and that code is what runs.
+Both are true in practice.
+Some products run on prompts, and some
+use agents to write normal software. The
+line at the bottom is the practical
+skill. Knowing where to draw the
+boundary between 1.0, 2.0, and 3.0
+is an important engineering skill.
+Take our architecture.
+Checking a password hash should be plain
+code, software 1.2, deterministic,
+tested. Deciding which login attempts
+look suspicious might be a trained
+model, 2.0. And the agent that wrote the
+code is 3.0. Don't put a prompt where a
+line of code would do. And one more idea
+from his talk that sets up the rest of
+today, the autonomy slider.
+A product doesn't have to be either AI
+suggests or AI does everything.
+You can choose a point in between and
+move it as you learn to trust it.
+Here's the theme for the rest of this
+part.
+In programming 3.0, uncertainty becomes
+the central issue. And you have to learn
+to live with it.
+But is uncertainty new? Not really.
+The same source code not giving the same
+output happened a long time ago.
+Look at the table row by row. Hardware.
+In 2.0, code behaved differently on
+32-bit versus 64-bit machines or with
+different byte orders. We solved that
+with fixed-width types,
+cross-compilation, and virtualization.
+What 3.0 adds, GPU computation itself
+isn't fully deterministic. Some kernels
+give slightly different floating-point
+results from run to run. So, the same
+prompt can produce different text.
+Environment. In 2.0, we had concurrency
+and unreliable networks, and we handled
+them with memory consistency models and
+item potent APIs, meaning calls that are
+safe to repeat. What 3.0 adds, the agent
+interacts with the environment while it
+writes the code. It runs tests, reads
+files, calls tools, and what it writes
+depends on what it sees. Software.
+In 2.0, compiler versions changed and
+dependencies drifted and we handled that
+with thorough tests before upgrading. In
+3.0, the compiler is the model. A new
+model version, different kernels,
+different sampling, and you get
+different code. So, the takeaway,
+engineers have handled uncertainty
+before with types, protocols, and tests.
+We need the same discipline now for a
+much bigger source of uncertainty.
+And there's a bit more uncertainty
+that's easy to miss. The step from what
+you want to what you get. Top row, the
+1.0 and 2.0 world. A human, say a
+product [clears throat] manager, has a
+need.
+A programmer with knowledge of the
+environment and the code base, writes a
+program and program produces a result.
+Look at the labels on top. The gap
+between the need and the programmer
+existed, but we mostly ignored it in
+computer science. Between the programmer
+and the program, there's formal
+verification, which can prove a program
+matches its specification. And the
+program to result step is what we just
+covered on the previous slide. Bottom
+row, 3.0.
+The human's need goes straight into an
+LM agent and the red arrows mark where
+it's uncertain. The big new problem is
+in the label below, ambiguous input,
+because it's a single prompt. Add
+authentication is five words carrying a
+lot of unstated assumptions. A human
+programmer would come back with 10
+questions. An agent might just guess.
+And the arrow at the bottom says it
+honestly, more research is needed here.
+This is part of why Superpowers starts
+with a brainstorming skill that ask
+questions.
+So, here's every layer where uncertainty
+enters from top to bottom. Natural
+language gives semantic uncertainty.
+Words mean different things to different
+people. Retrieval and contexts give
+drift. The index changes. Documents get
+chunked differently. Context gets
+truncated. Model generation gives
+probabilistic variability from two
+sources. One is sampling, picking the
+next token with some randomness. The
+other is non-determinism in the software
+and hardware, like those GPU kernels.
+The agent and tool loop adds trajectory
+and environment non-determinism. A tool
+fails or the environment changes between
+runs.
+And the last row is good news.
+The generated program is usually
+deterministic once it's generated.
+Unless it calls models or tools when it
+runs. So, one practical way to reduce
+uncertainty is to get the agent to
+produce normal code, test that code, and
+then run the code, not agent, in
+production.
+So, what do you do about it?
+Six practices in three groups
+to define.
+State assumptions up front. Have the
+model confirm anything ambiguous before
+it executes. And specify outcomes, not
+prompts. Give requirements, invariants,
+constraints, and acceptance tests. For
+our example, not add authentication, but
+users log in with email and password.
+Passwords are hashed. Sessions expire
+after 30 minutes. Be spy tests must
+pass. Control. Separate proposal from
+execution. Agents propose plans, and you
+validate them before anything is
+committed. That's plan mode, and its
+superpower is approval gate. And manage
+context explicitly. Own your memory.
+Know where each piece of information
+came from, and throw out stale
+information. Verify and govern. Tighten
+the generate and verify loop. Many cheap
+frequent checks beat one expensive
+review at the end. And measure one level
+deeper. Write tests, track several
+metrics, and use synthetic workloads you
+can actually reason about. Don't just
+trust one number.
+If you remember one sentence from this
+part, make it this one. Don't expect the
+agent to be deterministic. Make the
+system around it dependable.
+And under it, match autonomy to risk.
+The more autonomy you give, the more
+uncertainty and risk you take on.
+Letting an agent loop on lint errors
+overnight is low risk. Letting it run
+database migrations on production
+unattended is not. Let's carpet these
+autonomy slider again. You choose where
+to set it task by task.
+Last part, evidence from the field. How
+are people actually using coding agents?
+We have two sources, both from OpenAI.
+One is a paper from June 2026 on Codex
+usage. The other is a September 2026
+post about how OpenAI's own researchers
+use agents. One caution up front, both
+are a company measuring itself. So, read
+them with that in mind.
+The paper is called the shift to agentic
+AI, evidence from Codex. And the slide
+starts with the basic shift. On the
+left, conversational AI,
+a human asks a question, the model
+answers, and the human does the work.
+The human is the one executing. In the
+middle, agentic AI, like Codex, the
+human delegates a task.
+The agent plans, calls tools, edits
+files, runs commands, and hands back an
+artifact or an action.
+Now, the human reviews and integrates.
+On the right, how many people used Codex
+in the last 28 days?
+Among individual users, less than 1%.
+Among users in organizations, 17.3%.
+Among OpenAI's own workers, nearly all.
+So, inside the company that makes it,
+it's universal. Outside, it's still
+early. You can read the inside numbers
+as a possible preview of where outside
+usage is heading. And at the bottom,
+active users grew more than five times
+in the first half of 2026.
+Delegated tasks are getting much bigger.
+The paper estimates how long each
+request would take an experienced human.
+Look at the left pair of bars.
+In December 2025, 35.4%
+of individual users sent at least one
+task that would take a human an hour or
+more.
+By May 2026,
+70.2%.
+It doubled.
+Now, the right pair, which is the
+striking one. Tasks of eight human hours
+or more, a full work day. In December,
+2.1% of users sent one. By May, 25.6%.
+That's the 12 times on the slide.
+So, in about five months, one in four
+users went from asking small questions
+to handing over a full day of work in
+one request.
+One human, many agents.
+This is the picture of how the job
+changes.
+One human at the top, and three agents.
+Agent A builds a feature. Agent B runs
+an analysis. Agent C debugs and tests.
+And the human's job, in the teal bar,
+review, integrate, redelegate.
+Look at the numbers at the bottom, all
+from OpenAI employees. 28.6%
+run five or more agents at once at some
+point in a week. The median employee had
+about two and a half agent hours of run
+time per day
+and at the 99th percentile about 71
+agent hours per day. There are only 24
+hours in a day, so 71 means about three
+agents running around the clock. And
+that top group grew 88% since April. The
+line at the bottom, the human role
+shifts to planner, delegator, monitor,
+reviewer, and integrator. Look at that
+list. Those are the same four jobs from
+slide 30, holding the plan, passing
+findings, reconciling branches, plus
+checking the work. The people at the top
+of these numbers are doing exactly those
+jobs.
+Now the September post, research
+acceleration, the view inside OpenAI.
+One of today's readings. This chart
+measures agent work against human work
+in OpenAI's research organization. They
+add up the total time agents were
+running, converted into eight-hour work
+days, and divide by the work days of the
+human researchers. Look at the line. In
+May, it's around half agents did half a
+work day for every human work day.
+Before June, agent time was still below
+human time. Then it crosses one and
+keeps climbing. By mid-August, it's
+about 3.1 agent work days for every
+human work day. The slide rounds it to
+3.14.
+And the note at the bottom, most
+researchers now run four or more
+workflows at the same time. But be
+careful how you read this. Run time
+isn't output. An agent running for eight
+hours didn't necessarily do eight hours
+of useful work. The post itself admits
+that their compute also grew a lot over
+the same period. So some of the increase
+is just more machines available. Read
+this as how much agents are used, not
+how much more gets done.
+This one says engineers are shipping
+almost eight times faster. Look at the Y
+axis. It's lines of code changed per
+active contributor compared to the
+average before 2025,
+which is the dashed line at one.
+For years it's around one.
+Then at the start of 2026 it shoots up
+and the last bar is around seven.
+Two cautions.
+Lines of code is a rough measure.
+An agent can write a lot of lines and
+more lines isn't the same as more value.
+And look at the last bar, which is
+shaded differently from the others, so
+treat it as less certain than the rest.
+Still, the direction is clear and it's
+sudden.
+This chart is the most honest one, so
+let's spend a minute on it.
+Each bar is a group of tasks sorted by
+how long they take a human. From under
+15 minutes on the left to 64 to 128
+hours on the right. The dark blue part
+is succeeded with zero human
+interventions.
+The light blue part is succeeded, but a
+human had to step in at least once.
+Red is failure. Look at the dark blue.
+For the shortest tasks, it's 86%.
+Agents just do them.
+As tasks get longer, it drops. 61%
+then 43% for four to eight hour tasks
+and down to 16% for the longest ones.
+Meanwhile, the light blue grows.
+For four to eight hour tasks, more than
+half of the successes needed a human to
+step in.
+So the title says it, agents solve more
+and more complex tasks, but human
+intervention is still needed. Success on
+long tasks mostly comes from a human
+steering partway through. That's why the
+review, integrate, redelegate job
+doesn't go away.
+This is spending.
+Daily inference cost per researcher at
+API prices. On the left, the median
+researcher near zero in February and by
+August over $600 a day. On the right,
+the 90th percentile researcher over
+$7,000 a day.
+Remember the line from earlier, agents
+fan out and so does the invoice. Here's
+the invoice.
+$7,000 a day is more than many people
+earn in a month. That tells you two
+things.
+First, at the frontier lab, compute is
+cheap compared to research a time, so
+it's worth it to them. Second, this is a
+huge serving workload.
+Making those tokens cheaper and faster
+is what part two of this course is
+about. The post also classifies what the
+agents are doing using six phases of
+research. Decide, design, build, run,
+analyze, and communicate. In January,
+writing research and infrastructure code
+was the biggest category. Since then,
+other kinds of work grew, too,
+especially technical help and monitoring
+and training runs. But, high-level
+planning, deciding what to research, is
+still a tiny fraction of what agents
+produce.
+People still set the direction.
+Let me end this part with a ladder.
+Five levels of how you use AI. Level
+one, chatbot, the AI answers and you do
+the work. Level two, assistant, you and
+the AI work on the task together. Level
+three, agent, you delegate a whole unit
+of work. Level four, multi-agent worker,
+you coordinate several agents. And level
+five, systematize workflows, skills, and
+agents run whole processes.
+The note says OpenAI's workforce sits
+near the bottom of this picture. The
+ladder is drawn with level one at the
+top, so the bottom means levels four and
+five. People running several agents at
+once and turning their processes into
+skills and workflows. And look at how
+today's lecture maps onto it.
+Superpowers is level five. A whole
+development process written down as
+skills. Parallel sessions, sub agents,
+and teams are level four. My suggestion,
+figure out which level you're working at
+now, and try going one step down this
+semester.
+Assignment one puts you at level three
+watching one agent work. Assignment two
+has you building the loop that all of
+these levels run on.
+Next class is agent design I, where we
+switch from using agents to building
+them, starting with context management
+and tool design.
+And a reminder, find a TF to get your
+participation score.
+The last two slides are optional.
+They were a quick survey of other coding
+agents besides Claude Code.
+This comes from a mid-2026
+survey of command-line coding agents,
+and it sorts them into four groups.
+Model labs, where the model and the
+harness come from the same company.
+Claude Code, Code XC LI, and agents from
+Google, XAI, Mistral, Moonshot, and
+Alibaba. Platform CLIs that live inside
+a developer tool stack, like Copilot
+CLI, Cursor CLI, and Amp.
+Open-source tools where you bring your
+own API key, like Open Code, Goose, Ada,
+Klein, and Open Hands. And minimal
+cores, small enough to read and audit,
+like Pi and Mini SWE agent. Everything
+we said today applies across all of
+them. They all run the same loop. They
+differ in the harness around it.
+And here are five ways they differ.
+Open versus closed source. Locked to one
+vendor's models versus bring your own
+key, where according to the survey, Open
+Code supports more than 75 providers,
+and Kilo more than 500 models.
+A real operating system sandbox versus
+permission prompts. Code X CLI and
+Copilot CLI use an OS sandbox,
+while Clock Code and most others merely
+ask you for permission. Local first with
+no telemetry versus handing off work to
+the cloud. And maximal versus minimal,
+some include everything while others
+have only four tools. The slide notes
+that Mini SWE agent is about 100 lines
+of Python. That last one is a good place
+to end because it's a reminder for
+assignment two.
+The core loop really is small.
+Everything else we talked about today,
+the skills, the hook sub agents, teams,
+workflows, goals, is harness built
+around it. Thanks and see you next time.
+Ha.

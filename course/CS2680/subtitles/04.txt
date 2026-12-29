@@ -1,0 +1,1537 @@
+Welcome back. For the last two lectures,
+we were users.
+We watched Claude code work. We looked
+at what it puts in its context, and we
+ran a bunch of agents in parallel.
+Today, we switch sides. Starting today,
+you're the person building the agent.
+This is the first of the agent design
+lectures, and it's about two things: the
+tools you give an agent, and how you
+manage what goes into its context
+window. Those two topics sound separate,
+but by the end of today, I hope you'll
+see they're really one topic. Everything
+a tool returns lands in the context, so
+every tool decision is also a context
+decision.
+Quick logistics. Assignment one is due
+this Sunday. Share your repo and fill in
+the Google form.
+And sign-ups for presenting your
+assignment one findings open this
+Thursday.
+Here's a plan.
+We'll start with the agent loop, the
+react loop, and look at it as code you
+could actually write. Then tools, how an
+agent should find code, how it should
+edit code, and how it should run things.
+Then context management, which has two
+halves. The older half is prompt
+engineering, meaning how you word the
+instructions. The newer half is context
+engineering, meaning what the model sees
+at each step and what you throw away.
+I'm going to use one running example all
+day, and it comes from the slides.
+A user reports that logging into your
+app times out. You open your agent and
+type, "Fix the login timeout." We'll
+follow that one request through the
+loop, through search, through editing,
+through running tests, and finally
+through what happens to the context
+window as the run gets long.
+Let's start with the loop. React is from
+a 2022 paper by Shunyu Yao and
+colleagues at Princeton and Google, and
+it's one of your readings today. The
+name comes from reason plus act. The
+loop has three steps. Thought, the model
+writes in plain text what it knows,
+what's missing, and what it should do
+next. Action, it emits a structured
+call, something the environment can
+actually run, like search for this or
+run this command. Observation, the
+environment answers with facts, and
+those facts get added to the context.
+Look at the three rows in the middle of
+the slide because they tell you why you
+need both halves. Reason only means the
+model thinks but never checks anything.
+Nothing ever tests its reasoning. So, a
+small wrong belief early on gets carried
+all the way to a confident wrong answer.
+Act only means the model calls tools but
+has no plan. And what you see in
+practice is that it repeats itself. Same
+search, same search, same search. React
+puts them together.
+The thought decides the next action and
+the observation corrects the next
+thought. In our example, the thought
+might be a login timeout is probably a
+timeout constant or a retry setting in
+the auth code. So, let me search for
+timeout. The action is the search. The
+observation is the list of hits. And
+that list changes what it thinks next.
+The bottom line on the slide is easy to
+skip and it's important. Repeat until
+the observations answer the question or
+until a stopping rule ends the run. You
+need both. A model that's allowed to
+loop forever will sometimes loop
+forever. How well did this work in the
+paper? On two benchmarks where the model
+has to act, a text-based household game
+called AlfWorld and a simulated shopping
+site called WebShop, React beat the
+paper's imitation learning and
+reinforcement learning baselines by 34
+and 10 percentage points in success
+rate. And it did that with just one or
+two examples in the prompt, while those
+baselines have been trained on far more
+data.
+Here's that loop as code. On the left is
+the flowchart. On the right is roughly
+20 lines of Python. And this is
+basically the skeleton of assignment
+two. Walks through it with me.
+You start with a list called messages.
+The first message is the system prompt,
+"Solve the task using the tools." The
+second is the user's request, "Fix the
+login timeout." Then there's a for loop
+over a maximum number of steps. Each
+step you call the model with the
+messages and the list of tools.
+You append whatever it said to the
+messages. If the model give a final
+answer, you return it and you're done.
+If not, the model asked for one or more
+tool calls. For each one, you validate
+the arguments, you execute the tool, and
+you append the result as a new message
+with the role tool. Notice that the
+result carries a tool call ID.
+That's how the model knows which result
+belongs to which request, which matters
+when it asked for three things at once.
+And look at the very last line.
+If you run out of steps, you raise an
+error, "Agent exceeded its step limit."
+That's the stopping rule from the last
+slide written as code. It's boring and
+you must not leave it out.
+Here's the thing I want you to notice.
+The loop is short.
+Getting a basic agent running is a
+weekend.
+What makes the agent good or bad is the
+stuff hiding inside those function
+calls. What's in the messages list?
+Which tools exist? What validate checks?
+And what serialize does to a tool result
+before it goes back in?
+This slide says the same thing more
+directly.
+Look at the right column. What you will
+do as an agent harness designer. The
+harness, remember from lecture two, is
+all the code around the model.
+There are four jobs and each one sits at
+a spot on the loop. You write the tool
+definitions, meaning the names,
+descriptions, and argument schemas the
+model sees. You assemble the context,
+meaning what goes into the messages
+before each model call. When a tool call
+comes back, you validate the request,
+check whether it's allowed, and run it.
+And afterward, optionally, you process
+the result and manage the context,
+meaning you decide how much of that
+result to keep. The rest of today is
+those four jobs, one at a time.
+Here's another way to cut it.
+A coding agent has three components.
+One, the model plus the agent loop. The
+model proposes a action, sees the
+result, and repeats until done. An agent
+is a model plus a loop. Two, tools and
+guardrails. The tools are search, read,
+edit, run tests, run shell commands. The
+guardrails are permissions, sandboxing,
+and approval prompts. Tools decide what
+the agent can do. Guardrails keep that
+safe. Three, state, meaning the context
+and memory. What's in the window right
+now, plus whatever the agent carries
+forward between steps. Look at the
+subtitle, three components, one context
+window. Design them together. That's the
+key idea of today. If you design a such
+tool that returns 500 lines per call,
+you've also made a context decision,
+because those 500 lines now sit in the
+window for the rest of the run. If you
+add 40 tools, you've made a context
+decision, because 40 tool descriptions
+get sent on every call. So, you can't
+design the tools first and worry about
+context later.
+Now, a question for the room, and the
+red badge in the corner. Hands up equal
+score means participation counts. What
+tool should we give an agent? Ask
+yourself before you look at the list.
+For our login timeout, what does the
+agent need to do? It needs to find the
+relevant code, so search and read. It
+needs to change the code, so edit and
+write. It needs to check it's fixed, so
+it needs to run things like the test.
+And then there's others, which we'll get
+to.
+OpenAI's guide, one of your readings,
+source tools a bit differently into
+three types. Data tools fetch
+information.
+Action tools change something in the
+world. And orchestration tools are other
+agents used as tools. That split is
+worth keeping in mind because the data
+tools are safe to call many times, and
+the action tools are the ones where you
+need to be careful.
+Let's start with the first category.
+How should an agent find relevant code?
+Think about how you'd do it yourself in
+a code base you've never seen.
+You might search for a word.
+You might ask a colleague who knows the
+code. You might look at the error
+message.
+You might use go to definition in your
+editor. Each of those turns into a
+different kind of tool, and the next
+four slides go through them.
+The first approach is the simplest, that
+the agent use ls, glob, and grep, the
+same commands you type in a terminal. ls
+lists a folder.
+Glob matches file names by pattern, like
+every TypeScript file under an auth
+folder. Grep searches inside files for a
+string. Look at the example at the
+bottom because it's our running example.
+Step one, the agent greps for timeout
+across the source folder and gets 37
+hits in 12 files.
+That's too many to read. Step two, it
+uses glob to narrow down to files under
+an auth folder and lands on
+auth/retry.ts.
+Step three, it reads that file, finds
+reg 3ms = 500, meaning a retry delay of
+500 milliseconds, and patches it. Why is
+this a good default? There's nothing to
+build and nothing to keep in sync. Grep
+always looks at the files as they are
+right now, including the edit the agent
+made 30 seconds ago.
+This is the style Claude code uses. As
+you saw in lecture two, the repo stays
+on disk and the model searches for
+pieces.
+What's the cost?
+Two things.
+First, it burns turns and context.
+Every grep is a model call, and every
+result goes into the window. Those 37
+hits are now sitting in the context for
+the rest of the run. Second, grep
+matches letters, not meaning.
+If the code never uses the word time
+hype because the author called it
+session expiry or deadline, grep won't
+find it. The slide calls that lexical
+matching misses paraphrase.
+The second approach is semantic search.
+Here's how it works.
+Ahead of time, you split the code base
+into chunks, maybe one function each.
+You run each chunk through an embedding
+model, which turns a piece of text into
+a list of numbers, a vector. The useful
+property is that pieces of text with
+similar meanings get vectors that are
+close together. Then at query time, you
+embed the question and grab the nearest
+chunks.
+Look at the example. "Where do we rate
+limit?" returns throttle.ts on the first
+query. The file never says rate limit,
+it says "throttle", and the vectors
+still land close together.
+That's exactly the case grep misses.
+The right side shows a different kind of
+index, a structural one.
+This is Aider's repo map. Aider is an
+open-source coding agent, and its repo
+map is a compact outline of the
+repository, the files, the classes, and
+the function signatures without the
+function bodies.
+Aider ranks the files with a graph
+algorithm where files are nodes and
+edges connect files that depend on each
+other. So, the most connected code shows
+up first. By default, it budgets about
+1,000 tokens for this map. So, the model
+gets a table of contents for the whole
+repo at a small fixed cost.
+The catch with both kinds of index is on
+the slide. Fast at query time, but you
+pay for building it and re-syncing it.
+And here's what makes that worse for
+agent specifically. An agent edits the
+code. So, the moment the agent changes
+retry.ts,
+your index describes the file that no
+longer exists in that form. You either
+re-index after every edit or you live
+with an index that's slightly out of
+date.
+The third approach uses what the slide
+calls extrinsic signals. That means
+evidence from outside the source code,
+stack traces, failing tests, Git
+history. Look at the example. A crash
+report on checkout. Step one, read the
+signal.
+The stack trace says cart.ts line 88 and
+it names three frames, meaning three
+functions in the chain of calls. Step
+two, open exactly those places, here
+lines 20 to 60 of tax.ts, where a
+function called apply tax rounds wrong.
+Step three, patch and rerun the test.
+Green. And notice the last line. No
+search used at all. For our login
+timeout, the equivalent is if the user's
+report came with a log line request to
+off service timed out after three
+retries, or if there's a failing test
+called test login timeout. Then you
+don't need to guess what to grep for.
+The signal points straight at the code.
+This is the highest precision signal
+when you're debugging, and the obvious
+catch is the last bullet. It only helps
+when such a signal exists. Add dark mode
+doesn't come with a stack trace. So, a
+builder's lesson here, if there is a
+signal, put it in front of the agent
+first. Don't make it search for
+something the error message already told
+you.
+The fourth approach is the language
+server. A language server is the program
+that powers go to definition and find
+all references in your editor. The
+language server protocol, LSP, is a
+standard way for any editor to talk to
+any language's server. Microsoft created
+it so that each language only needs one
+server, instead of every editor writing
+its own support for every language. The
+key point is that a language server
+doesn't guess. It uses the compiler's
+own understanding of the code, which
+function a name actually refers to, what
+type of variable has, where every call
+site is. Look at the example. Rename a
+function called charge to capture. With
+grep, you'd search for charge and get
+false hits, like a variable called
+recharge or a comment that says free of
+charge.
+And you'd miss call sites where someone
+imported it under a different name. With
+LSP, step one is a references request,
+and you get exactly 42 call sites in
+seven files. Step two is a rename
+request that handles the alias imports,
+too. Step three, type check, no
+unresolved symbols. The cost, you need a
+live server running for each language,
+and they can be slow to start. Since on
+a big repo, the server has to analyze
+the whole project before it can answer.
+Here's the comparison table.
+Let me fill it in on the next slide.
+I won't read the table to you.
+Just look at the best when column,
+because that's where the decision lives.
+Grep is best when you know or can guess
+the name. A semantic index is best when
+the words in your question won't match
+the words in the code. Extrinsic
+sentinels are best when a report already
+points at the code. And a language
+server is best when your edit has to
+follow every reference, like a rename.
+Then look at the bottom line, which is
+the actual advice. Start with grep and
+reach for an index or LSP when names run
+out. Grep is cheap, always up-to-date,
+and models are very good at it. For our
+login timeout, grep plus glob found the
+file in two steps. You add the fancier
+tools when you see the agent failing to
+find things, not before.
+Now the agent has found auth/retry.ts.
+How should it edit the code? Ask
+yourself how you'd want a model to
+describe a change.
+Should it type out the whole new file?
+Write a diff?
+Point at a line?
+Each choice has a different failure
+mode, and the next four slides are four
+answers.
+The first answer is the simplest whole
+file rewrite. The model outputs the
+entire new file, and the tool overwrites
+the old one. Look at the example. Add a
+retry to the API client. The agent reads
+client.ts 120 lines into the context. It
+writes the whole file back out, and only
+four lines actually changed.
+And it applies on the first try. The
+good part is that there's no patch
+syntax to get wrong. Every edit applies
+cleanly because there's nothing to
+match. The cost is in the last bullet.
+First, the model's output scales with
+the file size, not the change. For a
+change lines cost you 120 lines of
+output. And output tokens are the slow
+and expensive kind. On a 2,000 line
+file, that's painful. Second, untouched
+code can drift. When the model retries a
+16 lines it didn't mean to change, it
+may quietly change some of them anyway.
+A reworded comment, a deleted blank
+line, or worse, a deleted function. A
+known version of this is the model
+getting lazy and writing a comment like
+rest of the code unchanged instead of
+the actual code. If your tool overrides
+the file with that, the code is gone.
+The second answer is a unified diff,
+also called a patch. This is the format
+Git uses.
+The model outputs only the changes and a
+separate tool applies them. The example,
+bump the retry limit in two files. The
+agent reads client.ts and api.ts to get
+line numbers. Then it emits a patch.
+That strange line at that minus 41,3
++41,3
+at at
+is a hunk header.
+It means in the old file starting at
+line 41, three lines, in the new file
+starting at line 41, three lines. Then
+you apply it with Git apply and both
+hunks go in. The good part, it's
+compact, it's easy to review, and it's
+the format humans and CI systems already
+use. The cost is on the slide. Hunks
+fail when line numbers or context drift.
+Language models are not good at counting
+lines. And if the agent made an earlier
+edit higher up in the file, all the line
+numbers below it have shifted, so a
+patch written against the old numbers
+won't apply. There's a nice data point
+from Ada here. They found GPT-4 Turbo
+was lazy with their search and replace
+formats, writing those rest of code here
+comments, and scored only 20% on their
+laziness benchmark. When they switched
+to a unified diff style format, the
+score went to 61%.
+But, here's the important detail. Their
+version dropped the line numbers
+completely because, in their words, GPT
+is terrible at working with source code
+line numbers.
+So, what helped was the familiar diff
+style, not the line numbers.
+The third answer is search and replace,
+and it's the one you've already watched.
+It's how Claude Code's edit tool works.
+The model gives an exact snippet of the
+existing code, the anchor, plus what to
+replace it with.
+The example is our login fix.
+Step one, locate the anchor, grep for
+retries equals three, one unique match.
+Step two, replace it with retries equals
+five, one tool call, no rewrite. Step
+three, read back the block to verify,
+and the rest of the file is untouched.
+The output is proportional to the
+change, not to the file, and there are
+no line numbers to get wrong.
+The fair amounts are on the slide,
+ambiguous, stale, or white space off
+anchors. Ambiguous means the snippet
+appears more than once. If retries
+equals three shows up in two functions,
+which one did you mean? Stale means the
+text changed since the model last read
+it. White space off means the model
+typed four spaces where the file has a
+tab. And here's a good example of what
+we'll later call an error that teaches.
+Anthropic's text editor tool, when the
+anchor matches more than once, doesn't
+just say error, it says something like
+found three matches for replacement
+text. Please provide more context to
+make a unique match.
+That tells the model exactly how to fix
+its next call, include a couple more
+lines around the anchor.
+The fourth answer is structured edits
+using the abstract syntax tree. An AST
+is the tree a compiler builds when it
+parses your code. This is a function,
+these are its parameters. This is a call
+to it.
+Instead of editing text, the model names
+an operation on that tree. The example
+added timeout parameter to a function
+called fetch user. The model says add
+param fetch user timeout default 5
+seconds. The tooling rewrites the
+signature and all 18 colors.
+Then it parses and type checks and is
+valid by construction, meaning it can't
+produce broken syntax because it never
+edits raw text. It's also immune to
+formatting.
+Tabs versus spaces don't matter because
+the tool walks on the tree, not on
+characters.
+The cost you need tooling for each
+language and you can only express edits
+someone built an operation for. Rename
+and add a parameter are easy. Rewrite
+this retry logic to use exponential
+backoff isn't an operation.
+So in practice, AST edits are a
+specialized tool next to a general one,
+not a replacement. The slide links to
+resources on ASTs and language servers
+if you want to go deeper.
+Here are all four on one chart.
+The vertical axis is token cost. The
+horizontal axis is robustness, meaning
+does the edit land where it was meant
+to? Whole file rewrite is top left,
+expensive and on long files it drifts.
+Unified diff is bottom left, cheap but
+it breaks on stale lines. Structured
+edits are bottom right, cheap and
+robust, but limited language coverage.
+And search and replace is highlighted in
+the middle right, a moderate cost, quite
+robust as long as you get an exact
+unique match. Thus why search and
+replace has become a common default for
+general coding agents. It's not the best
+on any single axis, but its failure is
+loud and fixable. When it fails, the
+tool says so and tells the model why and
+the model tries again with a better
+anchor. Compare that to whole file
+drift, which fails silently. A loud
+failure that the agent can fix is much
+better than the quiet one nobody
+notices.
+The tool category, execution. In
+practice, an execution tool is a shell.
+The slide says it plainly, the most
+powerful but also the most dangerous
+tool. Look at the four properties.
+Composition, one call can chain, filter,
+loop, and retry. For our login fix, one
+command can run the auth tests, pipe the
+output through grep for AV, and show
+only the first 20 lines. That's three
+tool calls collapsed into one. Reach,
+the shell can touch the file system, the
+network, package managers, and any
+program installed on the machine.
+Git, Python, a database client, your
+project's own scripts. None of those
+need to be built as separate tools.
+Persistence, files and processes outlive
+the individual call. If the agent starts
+at the F server, it keeps running after
+the tool returns.
+If it writes a temp file, the file is
+still there next at. And blast radius,
+whatever the shell can do, the agent can
+do, which includes deleting your home
+directory, pushing to main, or sending
+your API keys to some website. That's
+why lecture two spent so long on
+permissions.
+So if you give an agent a shell, here
+are five things you have to design.
+These are all harness decisions, which
+means they're your job in assignment
+two. Isolation, where does the code run
+and what can it reach? A container or
+sandbox that can't see your real files
+or the network is the safe choice.
+Running directly on your laptop is the
+convenient one. Failure signal, errors
+the agent can act on. At minimum, return
+the exit code and the error output, not
+just the normal output. A test run that
+printed nothing and exited with code one
+is very different from one that printed
+nothing and exited with code zero. And
+the agent can only tell them apart if
+you tell it. Output enough, but not too
+many. A full test log can be tens of
+thousands of lines. You need to truncate
+it, and ideally tell the model how to
+get the part it cut off, like output
+truncated showing the last 200 lines,
+rerun with a filter to see more. For a
+reference point, Claude code caps tool
+responses at 25,000 tokens by default.
+Duration, long-running and background
+processes. A dev server never exits.
+If your tool waits for the command to
+finish, the agent waits forever. You
+need timeouts and a way to start
+something in the background, check on
+it, and stop it. Budgets, when to stop
+retrying and hand back. If the local
+test fails six times in a row with the
+same error, the seventh try probably
+won't help. OpenAI's guide makes the
+same point, set limits on retries, and
+when the agent goes past them, escalate
+to a human.
+Beyond search, edit, and execute, here
+are five more tools you'll see in almost
+every serious agent. I'll give each one
+a sentence on why it exists. Memory and
+notes, the agent writes its findings to
+a file. Root cause, retro EMS too low,
+fix applied, still need to update the
+docs.
+When the context gets compacted, the
+summary might lose that, but the file
+doesn't. We'll go deep on memory in
+lecture six. Subagents and delegation,
+send a helper agent to explore and get
+back a short list instead of 40 file
+reads in your own context. Anthropic's
+context engineering post says a subagent
+typically returns a condensed summary of
+maybe one to 2,000 tokens, even if it
+read far more. That's the parallel
+sessions idea from lecture three used
+for context, and it's the topic of
+lecture five. Web search and fetch.
+Useful, but look at the advice. Read the
+installed source first, then the web.
+The web might describe version four of a
+library while your project has version
+two installed. The installed code is the
+truth for your project. Browser and
+visual feedback for front-end work. Take
+a screenshot of the rendered page and
+feed it back. Text can't tell you that a
+button is off the screen. And asking the
+user one cheap question beats a
+confident wrong patch. If fix the login
+timeout could mean make a timeout later
+or make login faster so it doesn't
+timeout. Asking costs a few seconds.
+Guessing wrong costs a whole run.
+Now some general best practices for
+designing any tool. Few orthogonal
+tools. Orthogonality means they don't
+overlap. If you have search code, find
+in files and grep, all doing nearly the
+same thing, the model wastes effort
+choosing between them and picks
+inconsistently.
+Purpose-built, not generic. The slides
+example is a search orders by customer
+ID tool beating a raw run SQL tool. With
+raw SQL, the model has to know your
+schema, write a correct query, and might
+dump a million rows. A purpose-built
+tool does the right query and returns
+the right shape. Anthropic's tool
+writing guide has a similar example.
+Give the agent search contacts rather
+than list contacts because an agent
+reading the whole contact list one entry
+at a time is wasting its context. Token
+cheap output, truncate, paginate,
+summarize. And look at the parenthesis
+on the slide. Tool design is context
+design. That's today's theme again.
+Anthropic's guide shows a tool with a
+response format option, concise or
+detailed. In their example, the concise
+answer was 72 tokens and the detailed
+one was 206.
+Let the agent ask for detail only when
+it needs it. Errors that teach. Return
+the fixed hint, not just invalid
+argument.
+We saw this with the found three matches
+provide more context message. And
+idempotent by default. Idempotent means
+calling it twice has the same effect as
+calling it once.
+Set the retry count to five is
+idempotent. Add two to the retry count
+isn't. Agents retry all the time after
+timeouts, after errors, after getting
+confused. If retrying a tool is safe, a
+whole class of bugs goes away.
+Here's a provocative question.
+Can we just provide the shell tool?
+Forget all the special search and edit
+tools and give the model bash. The chart
+in the corner is from the SWE agent
+paper from 2024.
+SWE agent is a coding agent from
+Princeton. And the paper's argument was
+that the interface between the agent and
+the computer matters. The way a user
+interface matters for a human. The
+numbers are on SWE bench light, a set of
+real GitHub issues the agent has to fix
+using GPT 4 Turbo. Look at the bars.
+The full SWE agent setup with its
+purpose-built tools solved 18%.
+Each gray bar removes or changes one
+piece.
+Showing the full interaction history
+instead of collapsing older tool outputs
+and keeping only the last five in full
+dropped it to 15%. Showing whole files
+instead of a window of 100 lines at a
+time dropped it to 12.7.
+Giving it only a shell dropped it to 11.
+And taking away the special editing tool
+dropped it to 10.3. So on GPT-4, the
+answer was no. That's what the red text
+on the slide says. No on GPT-4.
+A plain shell was clearly worse.
+But notice the on GPT-4. Models have
+changed a lot since then. The same
+research group later released Mini SWH
+Agent, which is about 100 lines of
+Python, has no tools except bash, and
+reports over 74% on SWE bench verified
+with recent models. That's a different
+benchmark from the one in the chart, so
+don't compare the numbers directly. But
+it tells you that with a strong model, a
+plain shell can go a long way.
+And Philip Schmiedt's post in your
+readings argues the same thing.
+Frontier models are now very good at
+bash, so let the shell route to the
+tools already installed, and move the
+safeguards like truncation, exit codes,
+and sandboxing into the harness. So
+which is right today?
+The slide's answer is, find out when you
+work on the assignment. And that's
+honest, because it depends on the model.
+And you measure it yourself.
+That's tools.
+Now the second half of today, context
+management. We'll do prompt engineering
+first, then context engineering.
+Here's a timeline of buzzwords. And read
+the note in the top right first. The
+instructor is telling you, people love
+coining terms. I use them so you'll know
+what they mean when you encounter them.
+But that doesn't mean I agree or like
+them. So treat this as vocabulary, not
+as a theory. Each term is really a
+question.
+Prompt engineering, around 2023 to 2024.
+How should we instruct the model? That's
+wording. Examples output formats.
+Context engineering 2025 to 2026. What
+should the model see? That's retrieval
+memory history compaction. Harness
+engineering 2026.
+How should the agent operate? That's the
+loop tools sandbox retries stopping. And
+what's next? Goal engineering. What
+counts as success? Objectives criteria
+constraints trade-offs. Notice each one
+contains the one before it. You still
+need good wording inside a well-managed
+context, inside a well-built harness.
+The questions just get bigger.
+Here are eight prompting techniques
+you'll see named everywhere. Zero-shot
+few-shot roll on persona chain of
+thought on the left. Tree of thoughts,
+self-consistency,
+prompt chaining, and meta prompting on
+the right. The next slides take each one
+with a short example.
+The examples here use a support ticket
+classifier instead of our coding agent
+because they're easier to see in a small
+prompt. But every one of these shows up
+in agents too and I'll point out where.
+Zero-shot means instruction only, no
+examples.
+Look at the example prompt on the right.
+You are a support triage assistant.
+Classify the ticket as one of billing,
+bug, feature, other. Reply with JSON
+only.
+If unclear, use other. And for crashes,
+when I export a PDF, it says bug.
+Two things to notice.
+First, the output format is spelled out
+JSON with one field, so your code can
+read the answer. Second, if unclear, use
+other. That gives the model a safe exit
+so it doesn't invent a label when it's
+unsure.
+Most bad zero-shot prompts leave that
+out.
+When do you use zero-shot?
+When the task is common and the format
+fits in words, classifying tickets is
+something the model has seen a million
+times. When do you move on?
+When the rule is tacit, meaning you know
+it when you see it, but you can't easily
+write it down, then you show examples.
+Few-shot means instruction plus a few
+worked examples. "Charged twice this
+month" is billing.
+"Can you add dark mode?" is feature. And
+look at the third one, "Ask D Tav Jr."
+is other. That example teaches something
+that's awkward to say in words. Keyboard
+mashing goes to other, not to bug. Then
+the real ticket, "Crashes when I export
+a PDF" with a question mark. The idea
+that a big model can learn a task from a
+few examples in the prompt was the
+headline of the GPT-3 paper in 2020.
+Language models are few-shot learners.
+The catch is that models copy the
+surface of your examples as well as the
+rule.
+If all your examples are short, the
+answers on long tickets might go
+strange. If three of four examples are
+billing, you might get more billing. So,
+pick examples that cover the range.
+Use it when the output shape is unusual
+or the rule is easier shown than said.
+Move on when the task needs steps.
+Role and persona prompting. Give the
+model a role. You are a senior SRE
+reviewing a postmortem for an exact
+audience.
+SRE site reliability engineer, the
+people who run production systems. Flag
+evidence gaps. Never speculate. Be
+direct. At most five bullets.
+And the output is one tight line. The
+timeline omits the fourth one's 12 alert
+acknowledgement, which is an evidence
+gap, not a cause.
+Here's what I want you to notice.
+The title senior SRE isn't doing most of
+the work. The constraints are who the
+audience is, flag gaps, don't speculate,
+at most five bullets. The role is a
+short way to set the tone and the level
+of judgment, but the specific rules are
+what actually shape the answer.
+In an agent, this is your system prompt.
+You are a careful software engineer
+working in this repository is a role.
+Run the tests before you say you're done
+is the constraint that actually changes
+behavior.
+Chain of thought, make the steps
+explicit, reasoning first, answer last.
+The example, work through it in numbered
+steps, then end with answer.
+Three features a week for four weeks,
+then five a week for two weeks.
+One, 3 * 4 is 12. Two, 5 * 2 is 10.
+Three, 12 + 10 is 22. Answer, 22.
+Why does writing steps help? The model
+produces one token at a time and each
+token is conditioned on everything
+before it. If it writes 12 and 10 first,
+then the final answer is an easy
+addition of two numbers already on the
+page.
+If it has to blurt out 22 immediately,
+it has to do all of that in a single
+step. Notice also the end with answer
+colon. That's for your code so you can
+find the answer without parsing the
+reasoning. Use it when the task
+genuinely has steps and errors come from
+skip to work. Hold on to this one
+because in a few slides I'm going to
+tell you it has partly expired.
+Tree of thought, branch, score, prune.
+Instead of one chain of reasoning, you
+explore several and keep the good ones.
+The example, propose three ways to cut
+checkout latency, score each from one to
+five on impact and effort, then expand
+the best. A is cache warm up, impact
+three over two. B is dropping a
+third-party script, impact five effort
+four.
+C is lazy loading an asset, impact four
+effort one. So, expand C first, then B,
+and prune A.
+Tree of Thoughts is a 2023 paper, also
+from Shunyu Yao, the React author. On a
+puzzle called game of 24, where you
+combine four numbers with arithmetic to
+get 24, GPT-4 with chain of thoughts
+solved 4% of the problems, and with tree
+of thoughts it solved 74%.
+That's a puzzle where a wrong first step
+dooms the whole chain, which is exactly
+where branching helps.
+The cost is more model calls, one per
+branch and per score. Use it when
+several routes are plausible and you can
+score them cheaply. And look back at our
+agent, picking between grep, an index,
+and LSP for a search is a small branch
+and score decision.
+Self-consistency, sample several times,
+then vote. Same prompt, five at
+temperature 0.7.
+Temperature controls randomness. Above
+zero, you get different answers on
+different runs.
+The question, is this invoice a
+duplicate?
+Answers, yes, yes, no, yes, yes.
+Majority, yes, four out of five, 0.8.
+Then look at the last two lines, which
+are the clever part.
+Floor 0.8,
+answer. If three out of five route to a
+human instead, so the vote isn't just a
+way to get a better answer. The
+agreement rate also tells you how
+confident to be. Unanimous, go ahead.
+Split, ask a person.
+This comes from a 2022 paper by Zushi
+Wang and colleagues at Google. On GSM8K,
+a set of grade school math word
+problems, it improved chain of thought
+accuracy by about 18 percentage points.
+The cost is five calls instead of one.
+Use it when there's one right answer and
+a wrong call is expensive.
+Prompt chaining, one job per call with
+validated handoffs.
+Look at the example.
+Stage one extracts email text in vendor,
+amount, and date out. Stage two
+validates and enriches adding a vendor
+ID. Stage three drafts a reply with a
+subject and body. And the orange line at
+the bottom fail scheme uh retry that
+stage only. That's the main benefit.
+Each stage has a checkable output. If
+stage two produces something that
+doesn't match the expected format, you
+redo stage two, not the whole thing.
+Notice this isn't an agent in the strict
+sense. The steps are fixed in your code.
+The model doesn't choose them.
+Anthropic's building effective agents
+post on the optional list calls this a
+workflow as opposed to an agent where
+the model decides the steps.
+And OpenAI's guide makes the related
+point that a lot of tasks should stay
+deterministic workflows and don't need
+an agent at all. A good builder asks
+that question first.
+Meta prompting.
+Let the model write the prompt. Here is
+my prompt, 10 test cases, and the three
+it fails. We write the prompt to fix
+those three without breaking the other
+seven. Return only the new prompt and
+version two as an explicit refusal rule.
+Going from eight out of 10 to 10 out of
+10 on the eval set. The thing that makes
+this work is the eval set, meaning the
+10 test cases with known right answers.
+Without it, "Make my prompt better" is
+just vibes.
+With it, you can measure.
+The catch, 10 cases is tiny. If you keep
+rewriting until all 10 pass, you might
+get a prompt that's tuned to those 10
+and worse on everything else.
+So, keep some test cases the model never
+sees while rewriting and check those,
+too. We'll talk much more about
+evaluation in lecture seven.
+Here's the summary of how to choose.
+Start simple, zero-shot as the baseline,
+few-shot if the output shape is unusual
+or the rule is tacit, a role when tone
+or judgment matters. Add reasoning when
+the task needs it, chain of thought for
+steps, tree of thought when several
+paths are worth scoring,
+self-consistency when you want to vote,
+and engineer the system, chaining when
+there are separable stages,
+meta-prompting when the prompt itself is
+the thing you're improving. The order
+matters. Each step up costs more calls
+or more complexity, so only climb when
+the simpler version fails.
+And now the twist, some of these
+techniques have already expired. Here's
+what that means.
+Take chain of thought. Today's reasoning
+models already think step-by-step
+internally before they answer. OpenAI's
+guide for its reasoning model says
+directly to avoid chain of thought
+prompts because asking them to think
+step-by-step is unnecessary.
+The same guide says to try zero-shot
+first because reasoning models often
+don't need few-shot examples.
+Another example from Anthropic's
+prompting docs. Older models sometimes
+fail to use a tool when they should
+have, so people wrote prompts in capital
+letters. Critical, you must use this
+tool when. Newer Claude models follow
+the system prompt more closely, so that
+same shouting now makes them overuse the
+tool. Anthropic's advice is to just
+write, use this tool when. So, a
+technique that helped one model can hurt
+the next. Which ones are expired for the
+model you use? You'll find out in the
+assignment.
+Here are four prompt design practices
+that have held up. One, start simple
+then iterate.
+Add context only when you need it and
+when you see a specific failure. Two,
+partition the prompt into sections,
+context, instructions, tools, output
+spec. Look at the example on the right.
+There's a header, instruction, then the
+instruction translate the text below to
+Spanish, then a delimiter, then the
+data, hello.
+The note says instruction, delimiter,
+data in that order. Separating them
+matters because if your data contains
+something that looks like an
+instruction, the model needs to know
+it's data.
+Anthropic recommends XML tags for this,
+like an instructions tag and a document
+tag. Three, be specific and concise.
+Clever phrasing buys nothing.
+Run the auth tests before you say the
+timeout is fixed. Beats, please be
+extremely thorough.
+Four, split big tasks in to subtasks.
+Don't front load complexity.
+And the orange bar at the bottom,
+prompting advice, is model specific. So
+retune whenever you switch models.
+That's the lesson from the last slide
+made into a rule.
+Now we move from prompt engineering to
+context engineering. Here's the quote
+that popularized the term from Andrej
+Karpathy posting on X in June 2025.
+Context engineering is the delicate art
+and science of filling the con- text
+window with just the right information
+for the next step. Two phrases matter.
+Just the right information, which means
+not everything and not too little. And
+for the next step. In an agent, the
+context changes every step. What was
+right when the agent was searching for
+the timeout code isn't what's right when
+it's running the tests. So this is a
+decision you make again at every turn of
+the loop, not once at the start.
+Why not just put everything in?
+Because context is a finite resource and
+it costs you in three ways. Cost.
+Every step resends the whole window.
+Remember from lecture two, each model
+call includes everything so far. If the
+window holds 100,000 tokens and the
+agent takes 50 steps, you've paid for 5
+million input tokens. Prefix caching
+makes a repeated part cheaper, but every
+turn still pays again. Latency. Bigger
+prompts take longer to prefill and
+decode. Prefill is the phase where the
+model reads the whole input before
+writing the first output token.
+Decode is generating the output one
+token at a time and that also gets
+slower when there's a long context to
+look back at. Since an agent makes many
+calls, a slower call means a slower loop
+every turn. We'll go into how serving
+systems handle prefill and decode in
+part two of the course.
+Attention.
+Recall fades as the window fills and the
+middle gets missed.
+So more context does not mean better
+answers. The next slide shows the data.
+Two charts, two effects.
+The left chart is about length.
+It's based on Chroma's context rot study
+from July 2025, which tested 18 models
+including GPT-4.1,
+Claude 4, Gemini 2.5, and KwaiMan 3. The
+X axis is how many tokens are in the
+input, from 1,000 up to 400,000.
+The blue line is a simple lookup task
+and it falls slowly to the low 70s.
+The red line is the same task, but with
+distractors in the context, meaning
+passages that look similar to the answer
+but aren't, and it falls much faster
+down to the mid-40s.
+So length alone hurts and length with
+near misses hurts a lot more.
+And for an agent, near misses are
+everywhere. Those 37 grep hits for Tai
+Homp are 36 distractors and one answer.
+One more finding from that study
+surprised me. Models did better when the
+surrounding text was shuffled nonsense
+than when it was a coherent, logically
+flowing document. So, you can't assume a
+nicely organized context is easier for
+the model. The right chart is about
+position.
+It's from Lost in the Middle by Nelson
+Liu and colleagues. They gave the model
+20 documents, one of which contains the
+answer, and moved that document from
+first to last. Accuracy is highest when
+the answer is first or last, and lowest
+in the middle, a U shape. And here's the
+striking part.
+In the paper's worst case, GPT-3.5 Turbo
+answered worse with the right document
+buried in the middle than with no
+documents at all, where it scored 56.1%
+Giving it the answer in the wrong place
+made things worse than giving it
+nothing. The builder's lesson: put what
+matters most at the start or the end of
+the context. That's one reason agents
+restate the task near the end of a long
+context.
+Here's an illustrative budget for one
+agent turn. System prompt about 2,000
+tokens.
+Tool definitions about 6,000. Retrieved
+context like file contents about 25,000.
+Project environment like cleude.md
+and git status about 8,000.
+And message history, the user, model,
+and tool results about 80,000 and
+growing. Look at which bar is big and
+orange. It's the history.
+The other four are roughly fixed.
+The history is the one that grows with
+every step. In our login timeout run,
+every grep, every file read, every test
+log is still in there.
+So, the question at the bottom is the
+one for the rest of today. What do you
+do when the context becomes too large?
+Here are the four strategies in order.
+Admission, guard the gate. Offloading,
+keep things outside. Transformation,
+prune in place. And compaction, the last
+resort. Look at the arrow underneath,
+from preventive and lossless to lossy
+and irreversible.
+Admission and offloading lose nothing.
+They just decide what comes in and what
+waits outside. Transformation drops
+things, but in a predictable way.
+Compaction asks a model to summarize,
+and whatever the summary leaves out is
+gone. So, you try them in that order.
+The cheapest token to manage is the one
+you never let in.
+Admission means guarding what enters the
+context window. Look at the example on
+the right.
+An agent fetches a web page to read some
+prices.
+The raw page, the full HTML structure
+called the DOM, is 48,000 tokens, and it
+shoves the task work to the edge of the
+window. Shape it at the door, so only
+prices and headings get through, and
+it's 900 tokens. 98% smaller. Same
+answer.
+The four techniques on the left.
+Targeted retrieval, query narrowly,
+fetch fields, not whole documents. Read
+lines 30 to 60 of retry.ts, not the
+whole file. Tool output shaping, the
+tool itself drops the noise and keeps
+the extract. For our test run, return
+two failed, 48 passed, plus the two
+failure messages, not all 50 test names.
+Truncation kept the size, but only when
+shaping can do the job. Because
+truncation is blind and might cut the
+one line you needed. And isolation, hand
+the raw payload to a sub agent, let it
+read the 48,000 tokens in its own
+context, and get back the 900 that
+matter. Notice the theme from earlier.
+Most of these are decisions inside the
+tool. Tool design is context design.
+Offloading, don't load it until you need
+it. Keep it retrievable, not resident.
+Resident means it sits in the context on
+every call. The example, an agent
+connected to many tools has 60 tool
+schemas sitting in the context, 42,000
+tokens before it does any work. Instead,
+keep a small index and fetch schemas on
+demand. Index plus three schemas is
+3,100 tokens, 93% smaller, and all 60
+tools are still reachable.
+This isn't hypothetical.
+Anthropic described a setup with five
+MCP servers, GitHub, Slack, Sentry,
+Grafana, and Splunk, whose tool
+definitions took about 55,000 tokens
+before the conversation even started.
+Their tool search feature, which loads
+definitions on demand, cut token usage
+by about 85%. The other techniques on
+the left, progressive tool definitions,
+load the full schema only when needed.
+That's exactly how skills work. As you
+saw in lecture two, a short description
+is always present, and the full
+instructions load only when the skill is
+used. Tool output offload, instead of
+pasting a big result into the context,
+save it to a file and return a handle,
+like full log saved to test output.txt,
+4,000 lines, and let the agent read the
+parts it wants. An externalized task
+list, keep the plan in a file on disk,
+not only in the conversation. And
+persistent memory, write notes out and
+keep a small index in context. That's c
+a u d e dot m d and auto memory from
+lecture two, and the topic of lecture
+six,
+transformation, selectively drop parts
+of the history without summarizing. The
+example, every tool results kept 96,000
+tokens and a lot of it is stale
+snapshots. Mask and a duplicate, keep
+only the newest state and you're at
+24,000.
+75% smaller, nothing summarized.
+Three techniques.
+Deduplication, keep the newest state of
+each object. In our run, the agent read
+retry.t,
+edited it, read it again, edited it
+again. Four copies of the same file are
+in the history and only the last one is
+true. The older ones aren't just wasted
+space, they can actively mislead.
+Observation masking, strict tool results
+older than n steps. Keep the agent's own
+thoughts and actions, but replace all
+tool outputs with a short placeholder
+like output omitted.
+You saw this already as WE agent kept
+only the last five observations in full
+and that beats full history 18% versus
+15.
+And the 2025 paper from JetBrains
+research called the complexity trap
+found that simple observation masking
+cut cost roughly in half and matched,
+sometimes slightly beat, the solve rate
+of having an LM summarize the history.
+Sliding window, keep only the head,
+meaning prompt and the task plus the
+most recent turns. One trade-off to keep
+in mind, which matters for assignment
+three and lecture eight. Prefix caching
+only works if the beginning of the
+context stays exactly the same from call
+to call. If you edit something early in
+the history, everything after that point
+has to be processed again at full price.
+So mask in batches, not a little bit
+every step or you'll save tokens and
+lose your cash.
+Compaction, the LLM as the last resort.
+When the history fills the window, you
+ask a model to summarize it. Three
+flavors on the left. Rolling summary,
+summarize all tool results as you go.
+Full summary, rewrite the whole history
+when you hit the limit. That's what
+Claude code's compaction does, which you
+saw in lecture two. And auto memory,
+persist key facts outside the window.
+So, they survive no matter what the
+summary drops.
+Now, look at the warning box because
+each line is a bug people have shipped.
+Reserve headroom for output. If you
+compact only when the window is
+completely full, there's no room left
+for the model to write the summary or
+its next answer. Trigger before the
+limit. Preserve the system prefix.
+Don't summarize the system prompt and
+tool definitions. Keep them exactly as
+they were. Otherwise, the agent can lose
+its roles and you also throw away the
+cost prefix. Reinject critical facts
+after.
+The summary might drop the user set
+don't touch the database migrations. So,
+after compacting, put the critical facts
+back in explicitly. Anthropic's context
+engineering post describes Claude code
+doing a version of this. The summary
+keeps decisions and unresolved bugs and
+the agent continues with the summary
+plus the five most recently accessed
+files. Why last resort?
+Because it costs a model call and it's
+lossy in a way you can predict. You
+don't know what the summary dropped
+until the agent needs it.
+Here are five ways to context fails.
+The point of naming them is in the
+subtitle. Name the failure and the fix
+becomes obvious. Four of these come from
+Drew Breunig's 2025 post, how context
+fail and how to fix them.
+And the fifth drift is added on this
+slide. Poisoning, a hallucination enters
+the window and is later cited as fact.
+Brönnink's example is from Google's
+report on Gemini 2.5 playing Pokémon.
+The agent sometimes hallucinated
+something about the game state, wrote it
+into its goals, and then kept chasing
+goals that couldn't be achieved. In our
+run, the agent writes in its notes, "The
+timeout is set in config.yaml", which is
+wrong, and from then on it keeps going
+back to config.yaml. The fix is to
+verify before writing to notes, and to
+let fresh observations overrule old
+notes. Distraction, the history grows
+until the agent imitates its own past
+actions instead of thinking fresh. The
+same Gemini report noted that beyond
+about 100,000 tokens, the agent tended
+to repeat actions from its history
+rather than come up with new plans. Fix,
+trim the history. Confusion, irrelevant
+tools and documents steer the answer, of
+course. Brönnink cites where a small LLM
+model failed a benchmark when given 46
+tools, but succeeded with just 19.
+Fix, load fewer tools, which is
+offloading. Clash, new information
+contradicts old and both stay in the
+context unresolved. Brönnink points to a
+Microsoft and Salesforce study where
+giving the same information piece by
+piece over several turns instead of all
+at once dropped performance by 39% on
+average. The model's early guesses, made
+before it had all the information, stay
+in the context in conflict with the
+later facts. Fix, when something is
+superseded, remove or mark the old
+version. That's deduplication.
+And drift, the real goal gets buried and
+swapped for a nearby subgoal. 2 hours in
+two fix the login timeout. The agent is
+refactoring the whole retry library
+because that's what the last 20 steps
+were about. Fix keep the original goal
+written down and reinstate it near the
+end of the context.
+Here's the claim the whole lecture has
+been building toward agent equals model
+times harness. The model's capabilities
+sets the ceiling.
+The harness determines how much of that
+you actually get. And notice it says
+times not plus.
+A weak harness doesn't just subtract a
+bit. It multiplies everything down. A
+great model with a harness that floods
+it with stale logs performs like a much
+weaker model.
+is evidence.
+This is from a paper by Sydney Lewis
+posted this August called same model
+different harness different coding agent
+results. Same model two harnesses. One,
+the basic harness keeps the full history
+in order. The other, the improved
+harness compacts all tool outputs, keeps
+recent observations visible, detects
+repetition and stalls, and intervenes
+when the agent is stuck.
+On 169 SWE bench verified tasks,
+complete solutions went from 43 to 72.
+On 316 SWE bench pro tasks, from 31 to
+72. That's about 2/3 more on verified
+and more than double on pro.
+One caveat when you read it. According
+to the paper, the verified setup used a
+deliberately tight context window about
+20,000 tokens with a time limit. That's
+where context management matters most.
+With a huge window, the gap would likely
+be smaller. But the conclusion on the
+slide holds some apparent model failures
+are actually context failures and
+control loop failures. And if you
+compare two models with different
+harnesses, you're not really comparing
+the models. Look at the what changed box
+and notice every item is something from
+today transformation. Keeping recent
+observations, the stopping rule from the
+react slide and budgets.
+So, agent equals model times harness and
+you're going to experiment with this
+yourself in the assignment. The agent
+loop, the prompt, the tools, context
+management, and failure handling all
+matter. In assignment two, you'll build
+the loop. Try a shell only agent against
+one with purpose-built tools. Try full
+history against observation masking.
+Measure, don't guess.
+Next class is agent design two,
+persistent agent memory, cost-effective
+agents, safety and security, and
+multi-agent designs.
+The last slide is optional reading for
+after class.
+This optional slide shows that react
+isn't the only loop shape. Look at the
+four rows.
+React loops every step, thought, act,
+observe again. That's what we built
+today.
+Reflection loops after a failure,
+attempt, evaluate, critique, retry. The
+key idea is that the critique is written
+in plain language and stored, so the
+next attempt reads, "Last time I forgot
+to handle the empty case." and does
+better. Nothing about the model's
+weights changes.
+In the 2023 paper, this reached 91% on
+the human eval coding benchmark versus
+80% for GPT-4 at the time. For our login
+fix, the tests fail, the agent writes
+down why, and tries again with that note
+in front of it. Plan and execute loops
+on deviation. Make a full plan first,
+execute the steps, and only replan when
+something doesn't go as expected. It
+makes fewer model calls than react since
+it doesn't rethink after every step, but
+it's slower to notice when the plan is
+wrong. And tree search has no loop at
+all.
+It's one wide pass from the current
+state, branch into several options in
+parallel, score them, keep the best, and
+throw the rest away.
+Does tree of thoughts apply to actions?
+It costs more calls, but it can recover
+from a bad first move. All four are made
+of the same parts, model calls, and two
+actions.
+They differ in when they loop back.
+That's a harness decision, which means
+it's yours.

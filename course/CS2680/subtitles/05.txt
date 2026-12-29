@@ -1,0 +1,1369 @@
+Welcome back. Today is the second
+lecture on agent design and the topic is
+what happens when you go from one agent
+to many. Last week we spent a whole
+class inside a single agent. What goes
+into its context and how to design the
+tools it calls. Today we take that
+agent, make several copies of it, give
+them different jobs and ask how they
+should be organized, how the work gets
+split between them and how they talk to
+each other. And by the end I want you to
+be able to look at a task and say with a
+reason whether it needs more than one
+agent at all.
+A few logistics first. Claude code
+premium seats are being set up.
+Assignment one goes in through Canvas
+with your repo URL and your mini product
+and assignment two is out and due in
+about two weeks, so please start it.
+Office hours are next Thursday 3:30 to
+5:00 in SEC fall 0.308 and the
+pre-proposal for your project is coming
+up.
+Here's the plan. Most of today is
+multi-agent design in three parts
+architecture, which is how the agents
+are arranged, coordination, which for us
+mostly means how a task gets broken into
+pieces, and communication, which is how
+the pieces talk. Agent memory is listed
+here too, but we'll pick it up properly
+next class together with reliability.
+Before we start, I want you to keep a
+question in your head for the whole
+lecture. Every time we add an agent,
+what did we gain and what did we just
+pay for?
+So from one agent to many. One thing up
+front,
+multi-agent systems are not a new idea.
+People in AI and distributed computing
+have studied them for decades, long
+before large language models. To give
+you two quick examples, there's a
+protocol from 1980 called the contract
+net where a manager announces a task and
+other agents bid for it. And there's an
+old style of system called a blackboard
+where many specialists share one
+workspace. We're going to see both of
+those ideas again today with LLMs
+inside. We won't go through that
+history, but when an idea today sounds
+familiar from your distributed systems
+class, that's not a coincidence. Let me
+give you the example we'll use the whole
+way through. Imagine your manager asks,
+"Should our company move its inference
+stack to a new GPU called a GPU-Y?"
+That's a real question companies ask,
+and it's on one of the later slides. To
+answer it well, someone has to search
+the web for benchmarks, actually run
+some benchmarks on your own models, pull
+your current serving costs out of a
+database, estimate what the new hardware
+would cost, and then put all of that
+into one recommendation. That's a lot of
+different work.
+It's exactly the kind of task where
+people say, "Let's use a team of
+agents." So, let's see whether they're
+right.
+This slide says, "Hands up." So, ask
+yourself first, when would you actually
+split work across several agents? I'll
+give you a second to think.
+Here are the four reasons on the slide,
+and I want to explain each one with our
+GPU question. The first is
+specialization.
+Different agents can have different
+models, different prompts, and different
+tools. The agent that searches the web
+for benchmark numbers needs a search
+tool and a prompt about sources.
+The agent that estimates cost needs a
+spreadsheet-style tool and a prompt
+about pricing. You could put all of that
+into one giant prompt, but then every
+step pays for instructions that only
+matter for some of the steps. The second
+is isolation, meaning different agents
+get different privileges.
+This one is about safety.
+The agent that runs benchmarks on your
+machines needs to execute code. The
+agent that reads random web pages should
+absolutely not be able to execute code
+because a web page could contain text
+that tries to trick it. If they're one
+agent, they share one set of
+permissions. If they're two, you can
+lock each one down to what it needs.
+Remember from lecture two that
+permissions live in the harness.
+Splitting into agents is one way to give
+different parts of the work different
+permissions. The third is parallelism.
+If subtasks don't depend on each other,
+they can run at the same time. Searching
+for public benchmarks and pulling your
+internal cost data have nothing to do
+with each other. So, why wait for one to
+finish before starting the other?
+The fourth is context management, and I
+think it's the most underrated one.
+Don't give every agent the whole
+trajectory. The web search agent might
+read 30 pages to find two useful
+numbers. If that happens in the main
+agent, all 30 pages are now sitting in
+its context for the rest of the task,
+crowding out everything else. If a
+separate agent does the reading and
+hands back just the two numbers, the
+main agent stays clean.
+That's the same idea as last week's
+lecture on context.
+Just done with a second agent instead of
+a summary. Notice what's not on this
+list because a team sounds smarter. Each
+of these four reasons is a specific
+concrete benefit. If you can't name
+which one you're getting, you probably
+don't need the second agent.
+Now, whenever you look at a multi-agent
+system, there are three questions you
+can ask, and each one is really a graph.
+The first is the control graph. Who
+coordinates?
+Is there one boss, a chain of bosses, or
+nobody in charge? And does that change
+while the task runs? For example, one
+agent can hand the conversation off to
+another. And now the second one is in
+charge. That's called the handoff.
+The second is the task graph. How is the
+work decomposed? A planner could split
+everything up front. Agents could bid
+for pieces.
+Or the split could just emerge as agents
+follow simple local rules. The third is
+the communication graph. How do they
+talk? Direct messages from one agent to
+another, a broadcast to everyone, or a
+shared place where everyone reads and
+writes. The reason I like these three
+questions is that they're separate. You
+can have one boss, but agents that talk
+through a shared folder. You can have no
+boss at all, but a fixed plan. When
+someone shows you a diagram of their
+multi-agent system, ask these three
+questions about it, and you'll
+understand it much faster than by
+staring at the boxes.
+Here are eight common architectures.
+Look at the little pictures: supervisor
+and worker, hierarchical, pipeline,
+blackboard, committee, market, swarm,
+and dynamic topology. We're going to go
+through them one by one. And for each
+one, I'll tell you what it's good at,
+how it breaks, and what it would look
+like for our GPU question. At the bottom
+of each slide is a line that answers the
+three questions from the last slide: the
+task, the control, and the
+communication, so you can compare them.
+Number one, supervisor and worker. This
+is the one you'll see most.
+One agent plans out the work and puts
+the results together. The workers only
+see their own subtask. For the GPU
+question, the supervisor would say,
+"Researcher, find public benchmarks for
+GPU Y. Coder, run our model on it and
+measure throughput.
+Reviewer, check the numbers."
+Each worker does his piece and reports
+back, and the supervisor writes the
+recommendation. This is actually how
+Anthropic built their research feature,
+one of today's readings. There's a lead
+agent that plans the research and starts
+several sub agents to search in
+parallel, and each sub agent sends back
+a condensed result rather than
+everything it read. And when they
+compared this setup against a single
+agent on their internal research
+evaluation with Claude Opus 4 as the
+lead and Claude Sonnet 4 as the sub
+agents, it did about 90% better than
+Opus 4 working alone. That's a big
+number, and it's for research where you
+really can search different things at
+the same time. It's best when sub tasks
+are independent and can run in parallel.
+Now, look at the weakness in red. The
+supervisor is the bottleneck.
+Every result comes back to it, and it
+has to read every result.
+So, its context grows fastest of anyone
+in the system, and in a big run, the
+supervisor is the agent most likely to
+run out of room. Anthropic mentioned
+this in their post. Their lead agent
+saves its plan to an external memory
+because once the context goes past
+200,000 tokens, it gets cut off, and
+they don't want the plan to be lost.
+Number two, hierarchical. This is
+supervisor and worker applied again and
+again. Supervisors manage sub
+supervisors who manage workers.
+The example on the slide is building a
+feature, a feature manager, a back end
+lead and a front end lead under it, and
+then API, database, UI, and end-to-end
+testing under those. This fits tasks
+that already break down that way, like a
+big software project with a storage
+layer, a query engine, and tests.
+The challenge is the question at the
+bottom. Where does the splitting happen,
+and how much context crosses each
+boundary? Think about what the API agent
+knows. The feature manager talked to the
+user. It told the back-end lead a
+summary.
+The back-end lead told the API agent a
+summary of that summary.
+Every level is a place where detail gets
+dropped. So, if the user said something
+important, like this has to work on
+mobile, there's a good chance the API
+agent never heard it. In the summary
+table later, the weakness listed for
+this one is errors amplify, and this is
+why. A mistake made at the top flows
+down to every branch below it.
+Number three, the pipeline, also called
+a DAG, which stands for directed acyclic
+graph.
+That's just a fancy way of saying the
+stages run in a fixed order and never
+loop back. Each stage has a typed
+contract at its boundary, meaning stage
+two knows exactly what shape of data
+it'll get from stage one. The example is
+invoice processing. Read the scanned
+invoice with OCR, extract the fields,
+match it to a purchase order, approve
+it, post it to the ledger.
+One of the optional readings, MetaGPT,
+is a pipeline for software. A product
+manager agent writes a requirements
+document. An architect agent turns that
+into a design. Engineers write code from
+the design, and so on. Each one handing
+a structured document to the next.
+Here's what's great about pipelines.
+They're the cheapest to debug.
+If the ledger has a wrong number, you
+look at each stage's output in order and
+find the first one that's wrong. Errors
+stay in one stage.
+The weakness is that there's no way
+back. Stage four, con say to stage one.
+Your OCR got this number wrong, try
+again.
+It just gets bad inputs and does its
+best.
+Now, look at the red arrow at the
+bottom, from approve back to OCR. The
+note says, "One retry edge beats one
+more agent." I love this line. When
+people see the pipeline failing, a
+common instinct is to add another agent,
+a checker, a validator, a supervisor.
+But often the fix is much simpler.
+Let the approval stage send the invoice
+back for one more try.
+One arrow, no new agent. Keep that in
+mind as a design habit.
+Number four, blackboard and shared
+memory. Here the agents don't send
+messages to each other at all.
+They coordinate through shared state.
+That shared state could be a database, a
+vector store, a folder of files, a Git
+repository, or a task list. The example
+is several agents sharing a Git repo, a
+feature agent, a refactor agent, and a
+test agent. None of them talks to the
+others directly. They read the task list
+and the commit history, do their work,
+and commit. If you use Claude code agent
+teams in lecture three, a shared task
+list that agents claim work from is very
+close to this.
+The upside is that agents can join or
+leave without rewiring anything. A new
+agent just reads the board.
+And the shared state is durable and you
+can inspect it. If something goes wrong,
+you can read the Git log and see who did
+what. But look at the list of challenges
+because every one of these is a database
+problem. Consistency, two agents write
+the same file, both edit it, and one
+overwrites the other.
+Concurrency control, who gets to write
+when? Provenance, who wrote this and
+based on what? Versioning, which version
+did the test agent actually test? And
+garbage collection, who cleans up old
+nodes that nobody needs anymore and that
+are now confusing every agent that reads
+them? Shared memory sounds simple and
+then you have to solve all of these.
+Number five, committee or debate.
+Several agents answer the same question,
+maybe discuss, and then a judge or a
+vote settles the disagreement. The
+example is grading an essay.
+Greta A and Greta B each graded, and the
+judge decides. For our GPU question, you
+might have two agents each write a
+recommendation, and a third agent
+compare them. This helps on tasks that
+need judgment, where one answer might be
+off, and a second opinion catches it.
+Now, look at the failure mode, because
+it's subtle.
+Agreement without independence. If both
+graders are the same model with the same
+prompt reading the same essay, they'll
+often make the same mistake. They agree,
+the judge sees agreement, and everyone
+is confident. The two copies of the same
+blind spot isn't two opinions, it's one
+opinion counted twice. If you want a
+committee to help, make the members
+actually different. Different models,
+different prompts, different evidence.
+Otherwise, you're paying for several
+agents and getting one.
+Number six, market or auction. This is
+the Contract Net idea from 1980 I
+mentioned. A task gets announced, and
+agents bid on it based on what they can
+do, what they charge, and how fast
+they'd be. The agents can be really
+different from each other, different
+models, tools, machines, and costs. Look
+at the example.
+A trading job comes in, and the rule is
+cheapest bid that can finish in under 5
+seconds wins.
+The T4 node is cheapest at 5 cents, but
+it would take 10 seconds, so it's out.
+The H100 is fastest at 1 second, but it
+costs 40 cents. The A1's 100 is 20 cents
+and 3 seconds, so it's the cheapest one
+under 5 seconds, and it wins.
+Nobody had to plan that.
+The work landed on the cheapest agent
+that could do it. The weakness is that
+bids are self-reported.
+An agent can say, "I can do this in 3
+seconds." and be wrong or just be
+optimistic. With machines, you can
+measure them.
+With LM agents, an agent saying, "I'm
+great at this." is not a measurement.
+So, if you build one of these, check the
+bids against history. Did this agent
+actually deliver what it promised last
+time?
+Number seven, the swarm.
+There's no permanent coordinator. Agents
+negotiate and share findings directly
+with each other. The example is
+warehouse robots deciding among
+themselves who picks which order. And
+the good part is real. There's no
+coordinator to become a bottleneck or to
+crash. If one robot drops out, the
+others keep going.
+But look at the cost. To make this work,
+you need protocols for finding each
+other, addressing each other, staying in
+sync, deciding when you're done, and
+deciding who to trust. And the
+communication grows as n squared. Here's
+why.
+With four agents, there are six pairs
+that might need to talk. With 10 agents,
+45 pairs.
+With a hundred, almost 5,000.
+With LLM agents, every one of those
+messages costs tokens and lands in
+somebody's context. That's why the slide
+says this is rarely used in products.
+Number eight, dynamic topology. Agents
+get added, removed, or rewired while the
+task is running. The example is a
+support bot.
+A routine ticket, "How do I reset my
+password?" is handled by the support bot
+alone. Cheap.
+But when a ticket escalates, say a
+customer was double-billed and the logs
+show an error. The system adds a billing
+agent and a log agent. So, the system
+spends more only when the problem is
+harder. Simple tickets stay cheap. The
+weakness is that every run looks
+different. If a ticket went wrong
+yesterday, today's run of the same
+ticket might add different agents and
+not show the bug at all. Failures are
+hard to reproduce.
+When we get to agent evaluation in
+lecture seven, keep this in mind. The
+more freedom the system has to reshape
+itself, the harder it is to test.
+In practice, real systems are mixes.
+Look at this one.
+A supervisor on top, so that's
+hierarchy. A planner that builds a task
+dag, so that's a pipeline. The coder,
+researcher, and tester all work in a
+shared Git repository, so that's a
+blackboard. And there's a reviewer at
+the bottom with a red arrow that goes
+back up to the planner, replan if
+needed. That's the retry edge from the
+pipeline slide, now at the level of the
+whole plan. About a GPU question, this
+is pretty much what you'd build. A
+supervisor that owns the question, a
+planner that lays out the steps, workers
+that drop their results into a shared
+folder, and a reviewer who can send the
+plan back if the numbers don't add up.
+So, the eight patterns aren't a menu
+where you pick one. They're parts you
+combine.
+Here are all eight in one table.
+I don't want to read it. Just look at
+the two right-hand columns, best for and
+weakness, because that's where the
+decision lives. And notice the grouping
+on the left. Supervisor, hierarchy,
+pipeline, and market are centralized,
+meaning something is in charge or the
+order is fixed. Blackboard, committee,
+and swarm are decentralized. Dynamic
+topology is the hybrid.
+Here's why that grouping matters, and it
+comes from one of today's readings,
+Towards the science of scaling agent
+systems by a group from Google research,
+Google DeepMind, and MIT. What they did
+that's unusual is that they held
+everything else fixed. Same prompts,
+same tools, same compute budget. They
+only changed how the agents were
+arranged. A single agent, independent
+agents that each work alone and then get
+combined, a centralized setup with an
+orchestrator, a decentralized setup
+where everyone talks to everyone, and
+the hybrid. Then they ran that across
+six benchmarks and three model families,
+260 configurations in total. And the
+results go both ways by a lot.
+On the financial analysis benchmark,
+where the task splits up nicely, the
+centralized setup beat the single agent
+by about 80%. On the planning benchmark,
+where every step depends on the step
+before it, independent agents did 70%
+worse than one agent. So, more agents
+isn't good or bad.
+It depends on whether the task actually
+splits.
+They also measured how much errors grow
+inside each setup. With independent
+agents, where nobody checks anybody,
+errors grew about 17 times more than
+with one agent. With a central
+orchestrator that reviews the work, it
+was about four and a half times. Having
+someone in the middle who checks the
+work holds errors down a lot.
+One more finding I want you to remember.
+When a single agent was already getting
+more than about 45% on the task, adding
+more agents tended to make things worse.
+The coordination cost was bigger than
+the room left to improve. So, the better
+your single agent is, the less a team
+helps.
+That brings us to the second part,
+coordination and specifically task
+decomposition. The picture is simple.
+A complex task gets split into subtasks.
+They get done and the results get
+merged. The interesting questions are
+all hidden in those arrows. How do you
+split?
+How do you describe each piece? And what
+can go wrong when you put them back
+together?
+First, there are different ways to cut a
+task and the slide lists six. By data,
+each agent gets a subset of the
+documents or records.
+By expertise, one agent looks at
+security, one at performance, one at
+correctness. By stage, plan, implement,
+test, review. By hypothesis, several
+agents each chase a different
+explanation for a bug and you see which
+one holds up. By tool, one uses the web,
+one uses the database, one runs code.
+And by authority, agents that work in
+different administrative domains, like
+one inside your company's network and
+one outside it. Look at the example at
+the bottom, a 200-file pull request.
+First, you split by data, groups of
+files, so no reviewer has to hold 200
+files in its head. Then within each
+group, split by expertise, so one agent
+checks security and another checks
+performance. You can stack cuts. For our
+GPU question, the natural cut is by
+tool. The web agent for public
+benchmarks, a coding agent that runs our
+own benchmarks, a data agent for our
+current costs.
+That's the picture you'll see on the
+communication slide in a few minutes.
+Here's a slide I want you to take
+straight into assignment two.
+When the supervisor creates a subtask,
+what does it need to say? Look at the
+list. The objective, the inputs and
+relevant context, the boundaries, what's
+out of scope, which tools and
+permissions the worker has, the expected
+output format, a completion test so the
+worker knows when it's done, a budget
+and deadline, and any dependencies on
+other tasks. Now, look at the example at
+the bottom. The poor subtask is research
+storage systems. Ask yourself what a
+worker does with that. It doesn't know
+which years, what to return, or when to
+stop. It will search for a while, write
+something long, and stop whenever it
+feels like it. The better one says,
+"Find storage papers from 2026, return
+title, date, contribution, evaluation
+scale, and a primary source link, and
+leave out database query optimization."
+Now, the worker knows exactly what done
+looks like, and the supervisor can check
+the results. Anthropic learned this the
+hard way.
+In their post, they say that early on,
+the lead agent gave short instructions
+like "Research the semiconductor
+shortage," almost the same as the poor
+example here, and subagents misread the
+task or ran the exact same searches as
+each other. One subagent went off to
+study the 2021 car chip crisis, while
+two others both investigated 2025 supply
+chains, duplicating each other. Their
+fix was to teach the lead to give each
+subagent an objective, an output format,
+guidance on tools and sources, and clear
+boundaries.
+That's basically this slide.
+For our GPU question, "Look into GPU-Y"
+is the bad version. The good version is
+something like "Find published inference
+benchmarks for GPU-Y on models between 7
+and 70 billion parameters from 2025 or
+later. Return model, batch size, tokens
+per second, and source link. Exclude
+training benchmarks. Stop after 10
+sources."
+Now, how big should each piece be?
+This is the granularity trade-off. If
+tasks are too big, you get little
+parallelism.
+The work basically stays sequential, and
+you've added the overhead of multiple
+agents for nothing. If tasks are too too
+the overhead takes over. Every subtask
+needs a spec written, an agent started
+up with its own context, a result sent
+back, and the result merged. The formula
+in the middle says it plainly.
+The total time for a multi-agent run is
+roughly the planning time plus the time
+of the longest chain of work that has to
+happen in order, which is called the
+critical path, plus communication time
+plus merge time. Parallelism only
+shrinks the critical path. It does
+nothing to the other three, and it often
+makes them bigger. So, splitting only
+helps if the work you save on the
+critical path is bigger than the
+planning, communication, and margin you
+add. If you've seen Amdahl's law, this
+is the same idea. The part that can't be
+parallelized limits how much faster you
+can get. Look at the example. 21 line
+lookups, starting 20 agents, each with
+its own system prompt and tool
+definitions, which from lecture two we
+know can be 10,000 tokens or more. To
+answer one line each is wasteful.
+Batch them into four subtasks of five
+lookups each, and the overhead stays
+smaller than the gain. Anthropic's post
+has a version of this, too. They tell
+the lead agent to scale effort to the
+question. A simple fact-finding question
+gets one agent with a handful of tool
+calls, a comparison gets two to four
+sub-agents, and only really complex
+research gets 10 or more. And one early
+failure they mentioned was the lead
+starting 50 sub-agents for a simple
+question.
+Next, when does the splitting happen?
+The slide gives four styles.
+Static means the split is known before
+you start.
+Summarize each of these five PDFs. Five
+PDFs, five tasks.
+It's predictable and easy to evaluate.
+Dynamic means agents create new tasks as
+they discover things.
+A worker heads to dead link and that
+spawns a new task to find the paper
+somewhere else. Recursive means workers
+can delegate, too. A review agent starts
+one sub agent for each sub field.
+Opportunistic means idle agents grab
+whatever is available. An agent
+finishes, looks at the queue, and picks
+up the next unlabeled document. Now,
+look at the warning at the bottom
+because it's the important part. Once
+agents can create tasks, and especially
+once they can create agents, you need
+limits, how many agents can be started,
+what the budget is, how deep the
+delegation can go, and when to stop.
+Without them, delegation can grow out of
+control. Each agent thinks, "This is
+complicated. I'll get three helpers."
+And each helper thinks the same thing.
+Here's a real example of a depth limit.
+In Claude code, sub agents can start
+their own sub agents, but by default,
+only up to three levels below your main
+conversation. At that depth, Claude code
+just stops giving them the tool to start
+more. That's a hard limit in the
+harness, not a polite request in a
+prompt, and that's the right place for
+it.
+Don't trust the model to stop itself.
+Put the limit in the code.
+Now, let's look at what goes wrong. This
+slide and the next show six common
+decomposition failures. Let me go
+through them with our GPU question.
+One, overlap. Two agents do the same
+work.
+On the slide, two agents summarize the
+same paper. For us, the web agent and
+the coding agent both go benchmark the
+same model, and you pay twice. That's
+exactly what happened in Anthropic
+semiconductor example. Two, gap. Look at
+the timeline.
+One agent gets 2020 to 2020, another
+gets 2020's right to 2026, and nobody
+gets 2024. Each agent did exactly what
+it was told. The bot is in the split, so
+no worker will ever notice it. Three,
+hidden dependency. Pricing needs sizing,
+but you only find that out while it's
+running. For us, the finance agent can't
+estimate the cost of switching until it
+knows how many GPUs you'd need, and that
+depends on the throughput numbers from
+the coding agent. If the planner thought
+those were independent and ran them in
+parallel, the finance agent would either
+guess or make up a number. Four,
+unmergeable outputs.
+One agent returns a paragraph of text,
+the other returns JSON, and the merge
+step can't line them up. This is why the
+output format belongs in the subtask
+spec from two slides ago.
+Two more.
+Five, lost global context.
+Every section of the report looks fine
+on its own.
+Section one is correct. Section two is
+correct. Section three is correct. But
+the whole report contradicts itself. For
+us, the benchmark section assumes you're
+serving at large batch sizes, and the
+cost section assumes small batches for
+low latency. Each section is fine, and
+the recommendation built on both makes
+no sense. This is the central point of
+Cognition's essay. Don't build
+multi-agents. Their example is a team of
+sub-agents asked to build a Flappy Bird
+clone. One sub-agent builds a background
+that looks like Super Mario.
+Another builds a bird that doesn't look
+or move like the Flappy Bird one. Each
+did a reasonable job on his own piece,
+and the pieces don't fit. Their way of
+putting it is that actions carry
+implicit decisions. Every time an agent
+does something, it makes small choices
+nobody wrote down, like the art style or
+the batch size. When two agents make
+those choices separately, they'll make
+different ones, and the merge exposes
+it. Six, the straggler.
+Six agents finish in about 20 seconds
+and one takes 4 minutes. Since the merge
+waits for everyone, the whole job takes
+4 minutes. This is a very old problem.
+Google's MapReduce paper from 2004 calls
+these slow tasks stragglers and in their
+sort benchmark, turning off their fix
+made the whole job take 44% longer.
+Their fix was to start back up copies of
+the last few running tasks and take
+whichever finishes first. For agents,
+you can do something similar. Put a
+deadline on each subtask and when it's
+hit, either use a partial result or
+start a second attempt. You've seen this
+before in the critical path formula.
+The straggler is the critical path.
+That's coordination. Now, the third
+part, communication. Here's the picture
+for our GPU question. The user asks the
+research agent. The research agent sends
+forth to the web agent, the coding
+agent, and the data agent. The results
+come back and become the final answer.
+Every arrow in that picture is a message
+and every message is a place where
+something can get lost, misunderstood,
+delayed, or delivered twice. So, let's
+look at how to design both arrows.
+There are four dimensions to agent
+communication.
+Topology is who can talk to whom. That's
+set by the architecture, which we just
+covered. Supervisor and worker,
+peer-to-peer, and so on. Medium is what
+the information travels through,
+messages, shared memory, files, a
+database. Channel is the pattern of
+delivery. One agent to one agent, a
+broadcast to everyone, publish and
+subscribe, shared state, or request and
+response. And format and semantics is
+what a message looks like and what it
+means. Is this a delegation, a report, a
+question, a handoff, a cancellation?
+We'll take the last three, one at a
+time.
+First, the medium. There are three main
+options.
+Message passing, agents send explicit
+messages over a queue or a bus. The
+coder posts its result to the
+orchestrator's inbox. Shared memory, one
+state object that every agent reads and
+writes. A shared task list that gets
+updated as work finishes.
+Files and artifacts, which includes a
+database. Work gets handed over through
+storage.
+The researcher writes notes.md and the
+writer opens it. Files deserve a special
+mention for LLM agents.
+If the coding agent's benchmark produces
+a big table of results, you don't want
+that whole table copied into a message,
+then copied into the supervisor's
+context, then copied into the next
+message. Anthropic recommends the file
+approach in a post. Sub-agents store
+their work in an external system and
+pass back a lightweight reference. The
+supervisor gets a short summary and a
+path, and only opens the full file if it
+needs to. That's the load the short
+version first, full version on demand
+idea from lecture two, used between
+agents.
+Next, channels.
+Here are six, each with an example.
+Direct point-to-point, the planner hands
+a task spec to the coder. Broadcast, the
+orchestrator tells every agent the build
+failed.
+Publish and subscribe or pub/sub, agents
+subscribe to a topic like new ticket and
+react to whenever something is posted
+there.
+The shared blackboard, everyone reads
+and writes one finding scratch pad.
+Request and response, an agent asks a
+retrieval agent for documents and waits.
+And artifacts passing, one agent writes
+report.md and the next one reads it.
+Here's a thing to think about with LLM
+agents. A broadcast to 10 agents means
+the message lands in 10 contexts, and
+each of them pays tokens to read it and
+might react to it.
+In a regular program, a broadcast is
+cheap.
+Here, it costs in proportion to how many
+agents hear it. We'll see the rule of
+thumb for this in a moment.
+Now, message format. You have two
+choices, and both have a problem.
+Natural language is flexible. An agent
+can say anything,
+but it's ambiguous.
+If the web agent writes, "GPU Y looks
+about 30% faster." Faster at what?
+Throughput? Latency? On which model?
+Structured messages are easy to check,
+but less expressive. You can't fit every
+nuance into a fixed set of fields.
+So, this slide says a practical design
+uses both. And look at the example.
+There's a task ID, a type that says,
+"This is a result." A status that says,
+"It's complete." And then the claim in
+plain English, "The regression began
+after commit X."
+Then the confidence of 0.82, a list of
+evidence, a pointer to the full artifact
+on disk, and a flag saying whether
+anyone needs to reply. Look at how much
+the structure buys you.
+The orchestrator can check that task T
+band 7 is complete without reading the
+prose. It can see the confidence and
+decide whether to send it to a reviewer.
+It can follow the evidence links.
+And the actual finding is still in
+natural language, where it can say what
+it needs to say. For our GPU question,
+the coding agent's report might have the
+claim, "GPU Y gives about 1.3 times the
+throughput on a 70 billion parameter
+model at batch size 32." With evidence
+pointing at the benchmark log, and an
+artifact path to the full results.
+This slide pushes that idea further.
+Messages should carry meaning that the
+runtime can understand. By runtime, I
+mean the code that moves messages
+around, not the LLM. On the left is the
+bad version. Everything in one string.
+Message, some text. To figure out what
+to do with it, the system would have to
+ask an LM, "What does this message
+mean?" That's slow. It costs tokens, and
+sometimes the answer will be wrong.
+Better version separates control from
+content. There's a message ID, a task
+ID, who it's from, who it's to, and the
+type. Here, delegate. And then the
+payload with the actual content.
+On the right is a small vocabulary of
+operations the runtime knows. Delegate,
+query, report, hand off, update, cancel,
+acknowledge, error, complete. With
+those, the runtime can route a message,
+retry it, or stop a task without asking
+an LM what the message meant. If the
+user says, "Never mind, cancel that."
+The run time sends cancel to every task
+under that request. No model call
+needed, and no chance the model decides
+the cancel was a suggestion. The line at
+the bottom is the summary. Natural
+language for content, structured
+protocol for coordination. It's like how
+an HTTP request has a method and headers
+that servers act on, and then a body
+that can be anything.
+Here's the communication design space on
+one slide with a rule of thumb for each
+dimension.
+Topology. Mirror the task's
+dependencies.
+If the finance agent needs the coding
+agent's numbers, there should be a path
+between them, and if two agents don't
+depend on each other, don't connect
+them. Medium. One medium per link.
+If the coder sometimes sends results as
+messages and sometimes drops them in a
+file, the supervisor will eventually
+look in the wrong place.
+Channel. Broadcast only when everyone
+must know. Remember, every broadcast
+lands in every context. Formats route on
+the fields, not the pros.
+Decisions about where message goes
+should be made from the structured
+fields. And the line at the bottom,
+every choice trace latency, context, or
+reliability.
+There's no free option.
+Now, I want to change how you think
+about all of this for a minute.
+Communication between agents is a hard
+distributed systems problem. Look at the
+example.
+Agent A sends Agent B a message,
+"Purchase eight GPU instances." In our
+story, the recommendation came back
+positive, and now an agent is acting on
+it. And then there's a network timeout.
+No reply.
+Did B do it? A has no idea. Maybe the
+message never arrived.
+Maybe bought the instances and the reply
+got lost.
+Maybe B is still working on it.
+So, what does A do? Look at the
+questions on the left. Retry or give up.
+If A retries and B already bought them,
+you now have 16 GPU instances. If A
+gives up and B never got the message,
+you have zero. This is the classic
+choice between at most once delivery,
+where you never retry and might lose the
+action, and at least once delivery,
+where you retry and might do it twice.
+And exactly once, which is what you
+actually want, usually isn't available
+over an unreliable network. The standard
+fixes are on the right. An idempotency
+key on the task ID. Idempotent means
+doing it twice has the same effect as
+doing it once. So, A sends the purchase
+with task ID T42, and B remembers, "I
+already did T42." So, the retry does
+nothing new. That's at least once
+delivery plus deduplication, which gives
+you the effects of exactly once. And the
+compensation or rollback path, if you
+did end up buying 16, there's a defined
+way to cancel eight.
+And the last question, who pays for a
+double purchase, is a serious one.
+Somebody has to decide that before it
+happens, not after. This connects back
+to lecture two. An action that changes
+the world,
+like spending money, should get much
+more care than an action that just reads
+something.
+And this is just one problem.
+Distributed systems are hard in general,
+and look at the list on this slide. The
+network is unreliable. Messages get
+delayed, dropped, reordered, or
+duplicated. There's no global clock.
+Different machines disagree about what
+time it is, so which happened first is
+hard to answer. Many machines change
+state at the same time.
+And partial failure, you can't tell a
+slow agent from a dead one. That one
+matters a lot for LLM agents, because a
+healthy agent can easily take 5 minutes
+on a hard subtask.
+When it's quiet, is it thinking or is it
+gone? Then there's consistency among
+copies of the same data, where you have
+to trade consistency against
+availability, partitions, and latency.
+If you've heard of the CAP theorem,
+that's the first part. The latency part
+is from an extension called Paxos. Even
+when nothing is broken, keeping everyone
+perfectly in sync costs you time. And
+finally, debugging many requests, logs
+on many machines with clocks that
+disagree.
+The line at the bottom is the point.
+Multi-agent systems inherit all of
+these. Putting an LLM inside each node
+doesn't make any of these problems go
+away. It adds a few new ones, which is
+the next two slides.
+When you run many agents, you also have
+the problems of an operating system,
+scheduling who runs next and for how
+long,
+resource allocation, the models, the
+CPUs, the GPUs, and other shared
+resources.
+If five agents all want the same model
+endpoint at once, someone waits. And
+state management checkpoints, so a
+crashed agent can resume. Memory
+provenance, meaning where each piece of
+information came from, and versioning.
+The note at the bottom is what makes
+this hard. There's no predetermined
+request flow. A web server knows roughly
+what a request will cost. A multi-agent
+system doesn't know which agents will
+need to run, for how long, or how many
+resources each one will use. The
+supervisor might decide halfway through
+to start four more agents. That
+uncertainty is exactly what we'll be
+dealing with in part two of the course,
+when we talk about scheduling and
+batching on the serving side. The
+serving system sees a burst of requests
+from a multi-agent run and has to handle
+it without knowing what's coming next.
+And it gets harder when you remember
+that each node is a black box LM. Look
+at the two rows. Context problems first.
+Information loss summaries drop what the
+worker knew. The coding agent knows the
+benchmark crashed twice before it got a
+clean run, but its summary just says 1.3
+times faster. Context pollution. As
+messages pile up, what matters gets
+buried. Stale information. Agent B is
+still acting on X = 3 after X changed to
+5. For us, the finance agent is still
+using last month's GPU price. And
+conflicting beliefs. A says it's safe. B
+says it's vulnerable. And nobody has the
+job of resolving it. Then, coordination
+problems. Observability and failure
+diagnosis. The final answer is wrong,
+but why? Which agent? Which message?
+Lost ownership. Every agent thinks some
+other agent owns the task, so nobody
+does it. And communication loops. A asks
+B, B asks C, C asks A, and they go
+around in a circle spending tokens.
+Cognition's essay is basically an
+argument that these problems are serious
+enough that for many tasks, you should
+avoid them altogether. Their first
+principle is to share context and share
+full agent traces,
+not just individual messages. Their
+recommendation is to start with a single
+agent that keeps one continuous history.
+And when that history gets too long, use
+a model to compress it into the key
+details, events, and decisions. They
+point out that Claude code's sub agents,
+at the time they wrote it, were mostly
+used to answer questions, not to write
+code in parallel, for exactly this
+reason. The read-only work splits
+safely. The work that makes decisions
+stays in one place. Anthropic, in the
+other reading, actually agree with a lot
+of this.
+They say most coding tasks have fewer
+truly parallel pieces than research. And
+that LM agents aren't yet great at
+coordinating with each other in real
+time. So, the two readings aren't as
+opposite as their titles make them
+sound. Both say, "Split when the pieces
+are truly independent and mostly
+reading, and keep things together when
+the pieces share decisions."
+Now, so far every agent in our system
+was built by us in one program. But what
+if the finance agent belongs to a
+different company? Maybe your cloud
+provider runs a pricing agent, and you
+want your research agent to ask it for a
+quote. Now, you need a standard way for
+agents from different builders to talk.
+That's A2A, which stands for agent to
+agent. Google announced it in April
+2025, and it's now hosted by the Linux
+Foundation.
+Look at the left side, the sequence of
+messages.
+Agent A first discovers what agent B can
+do.
+Then it sends a message, which creates a
+task.
+B sends progress updates as it works.
+And finally, B returns an artifact, the
+result. On the right is our example
+written out, analyze whether company X
+should move its inference stack to GPUs
+Y. The research agent finds other agents
+through their agent cards, which is the
+next slide, and sends a finance agent
+the job of estimating GPU cost, a search
+agent the job of finding benchmark data,
+and a coding agent the job of running
+the benchmarks data, and a coding agent
+the job of running the benchmarks.
+That's the same picture we've had all
+lecture, except now these agents might
+live on different servers run by
+different teams.
+How does research agent find out what
+another agent can do? Each A2A server
+publishes an agent card. It's a small
+JSON file at a standard address,
+/.well-known/agent-card.json.
+So, if you know an agent's domain, you
+know where to look. Look at what the
+caller learns from it on the right.
+Identity, the name and description.
+Skills, what it says it can do. Here,
+book a flight.
+Endpoints, where and how to call it.
+Capabilities, like whether it can stream
+updates.
+And auth, which kind of credentials you
+need. Notice one word there, skills are
+what it claims it can do. That's the
+same problem as the self-reported bits
+in the market architecture. A card is an
+advertisement, not a guarantee. You
+still have to check results.
+A2A has three main abstractions, and the
+line at the top connects them. A message
+starts a task and the task returns its
+results as artifacts. A message is one
+turn between the client and the agents,
+like book a flight to Boston. A task is
+a stateful unit of work with an ID and a
+life cycle,
+like task 42, which goes from working to
+completed. And an artifact is the output
+the task produces, like the itinerary
+PDF and the booking data. Look at the
+note at the bottom. Follow-ups join the
+same task. The agent asks, "Which date?"
+You say October 3, and that answer
+attaches to task 42 rather than starting
+a new one. That's important because it
+means the conversation has state.
+Remember the task ID in the structured
+message on slide 30? It's the same idea
+built into the protocol.
+Here's the task life cycle.
+A task is submitted, then working. From
+working, it can pause in input required,
+like when it needs the date, or auth
+required, when it needs you to log in or
+approve something. Then it goes back to
+working. And eventually it ends in one
+of four final states: completed, failed,
+rejected, or canceled.
+Why have all these states?
+Because each one tells the caller what
+to do. Input required means answer my
+question. Rejected means I won't do
+this, find someone else. Failed means I
+tried and it broke.
+If all you got back was a block of text,
+your agent would have to read it and
+guess which of these [clears throat]
+happened. The states let the code
+decide.
+That's slide 31 again. Let the runtime
+act on the fields.
+Tasks can run for seconds or for hours.
+So, how does the caller keep track?
+Three options.
+Polling. The client keeps checking until
+it's done. Simple and fine for short
+jobs.
+Streaming, the agent sends live updates
+over an open connection, which is good
+when you want to show progress as it
+happens. And push notifications, the
+client gives a webhook address and the
+agent calls us when something changes.
+That's for jobs that take hours where
+keeping a connection open makes no
+sense. Now, the line at the bottom is
+the most important thing on this slide.
+A2A standardizes communication, not
+orchestration.
+It tells you how to send a task and get
+results back. It does not tell you how
+to split the task, who to delegate to,
+or when to stop. All the hard decisions
+from the first two-thirds of this
+lecture are still yours in your harness.
+You've met MCP before in lecture two.
+MCP, the model context protocol, which
+Anthropic released in November 2024, is
+about connecting an agent to
+capabilities, not to other agents. Look
+at the picture.
+One agent and through MCP it reaches a
+file system, a database, GitHub, and a
+browser. What MCP standardizes is listed
+on the right. Tools, which are typed
+functions the agents can call.
+Resources, which are data the host can
+attach to the context. Prompts, which
+are reusable templates. One client can
+talk to many servers. And this one I
+want you to notice, the host, not the
+model, decides what gets exposed. That's
+the harness being in control again, just
+like with permissions. And the line at
+the bottom, MCP is the agent service
+boundary. One tool call, one result.
+So, how do MCP and A2A compare? Look at
+the table, especially the unit of work
+and internal state rows. With MCP, the
+unit of work is a single tool call, and
+the server just exposes an interface.
+It's like calling a device driver or an
+API. With A2A, the unit of work is a
+long-running task, and the agent on the
+other side is ideally opaque. You don't
+see its prompts, its tools, or its
+reasoning. You send a task and get an
+artifact.
+It's more like one service calling
+another service. And the line at the
+bottom shows how they fit together. One
+A2A remote agent may itself call 20 MCP
+servers. The cloud provider's pricing
+agent from our example is an A2A agent
+to you, but inside it's using MCP to
+reach its own pricing database and
+billing systems. You don't need to know
+any of that.
+In fact, Google's own A2A announcement
+describes it as complementing MCP, not
+replacing it.
+Let's finish with design principles.
+There are four, and I'll go through them
+with our GPU question one last time.
+One, is multi-agent really necessary?
+Often, a single agent is enough, and
+multiple agents just add overhead and
+complexity. I won't put a number on that
+overhead. Anthropic report that in their
+data, agents use about four times the
+tokens of a chat, and multi-agent
+systems use about 15 times.
+They also found that on a browsing
+benchmark, how many tokens were used
+explained about 80% of the difference in
+performance.
+So, part of why their multi-agent system
+does better is simply that it spends a
+lot more. That's worth it for a hard
+research question. It's not worth it for
+a question one agent could answer.
+Before you build a team for the GPU
+question, try one good agent with a web
+tool, a benchmark tool, and a database
+tool, and see how far it gets.
+Two, decide the topology. It should
+mirror the task dependencies and keep
+communication to a minimum. The finest
+agent depends on the benchmark numbers,
+so that's a sequence, not a parallel
+branch. Three, find the points where
+information gets lost. Any place where
+results get combined, like the
+supervisor reading summaries, is a place
+where detail drops. They decide on
+purpose what has to survive that step.
+For us, the batch size and the model
+size behind every number have to
+survive, or the final recommendation
+compares numbers that don't match. Four,
+find the failure boundaries. Make sure
+one stuck or crashed agent can't stall
+the whole system.
+Deadlines on subtasks, a way to continue
+with partial results, and the item
+potency keys from the GPU purchase
+example, and look at the note at the
+bottom. A dense mesh, where everyone
+talks to everyone, is rarely the best
+default. More communication can fill up
+context without adding useful
+information. More messages doesn't mean
+better coordination. If you take one
+thing away from today, take this. The
+number of agents isn't a measure of how
+good your system is. The question is
+always whether the task really splits,
+and whether what you gain from the split
+in parallel time, clean context,
+separate permissions, or specialization
+is more than what you pay in tokens,
+coordination, and lost information.
+Next class is agent design three, agent
+memory, which we didn't get to today,
+plus reliability and evaluation. Many of
+the failures we listed today, stale
+information, lost context, errors that
+compound, are exactly what that lecture
+is about.
+That's it for today.
+Thanks, and get started on assignment
+two.
