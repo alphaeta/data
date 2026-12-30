@@ -68,4 +68,4 @@ This course focuses on LLM-based AI agents: autonomous systems that use large la
 ### 22. How to Trust Your AI Agents  [slides](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l21-trust-agents/l21-%E5%B9%BB%E7%81%AF%E7%89%87.pdf) [subtitles](subtitles/22.txt) [courseware](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l21-trust-agents/README.md)
 
 
-### Summary [slides](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l22-agents-panorama/l22-%E5%B9%BB%E7%81%AF%E7%89%87.pdf) [courseware]([subtitles/22.txt](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l22-agents-panorama/README.md))
+### Summary [slides](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l22-agents-panorama/l22-%E5%B9%BB%E7%81%AF%E7%89%87.pdf) [courseware](https://github.com/zhuermu/cmu-11-768-zh/blob/main/l22-agents-panorama/README.md)
