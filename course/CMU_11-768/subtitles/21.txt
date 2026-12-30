@@ -1,0 +1,2163 @@
+So I'm very happy to talk about search
+today. Search is kind of one of these
+things that I think a lot of people in
+the AI community really like, but uh
+spoiler alert, it doesn't work super
+well in the context of LLMs. Um but it's
+one of these things that I think I
+really like a lot. So I think there's a
+lot of neat ideas in search. Um so I'm
+I'm quite glad to be able to talk about
+it in in some detail. Um and as usual,
+like feel free to ask questions during
+the the lecture. Um just raise your hand
+and ask.
+So um in the last lecture, Daniel
+described a lot of uh sampling and
+re-ranking techniques. So a lot of these
+methods were um variations of like pass
+at K or some uh sampling and re-ranking
+technique where you sample many outputs
+from a language model and and kind of
+like pick the best ones.
+Um and today we're going to talk a bit
+more about more structured search. So um
+you can think of search as a way to uh
+explore some very large uh space of
+possible answers. Um so most search
+algorithms, they work in a very similar
+way. You have a series of like partial
+solutions from your language model agent
+and you maintain a frontier of what you
+want to expand. So um I'll show some
+examples in a bit. But today we're going
+to talk about structured search. So how
+to learn these search policies, how we
+can predict uh action effects. So these
+are like world modeling um type things.
+And how you can coordinate uh LLM agents
+in a more um uh structured way to um as
+compared to like open-ended search.
+So this is an overview of the things
+we'll talk about today. Uh first of all,
+we'll talk a bit about classical search
+and learning. So search actually has a
+very long history in AI and computer
+science. Um we'll talk about search for
+LLMs, which is what people have been
+very excited about for the past couple
+of years.
+We'll talk talk about grounded search.
+So this is search for language model
+agents, which I think is a lot more
+relevant for this class. And it's kind
+of like really the only um search that
+kind of works for language models.
+We also talk a bit about world models,
+which are a way to enable search in real
+uh in real life and you know, to enable
+it to be practical in real scenarios. So
+I think this will be very clear as we go
+on like why you need world models and
+why world models can be important. Um
+and lastly, we'll talk about some uh I
+guess like I kind of think of them as
+like search adjacent techniques that
+decompose tasks and uh impose some kind
+of structure to um it it's it's a it's
+much more structured search compared to
+like tree search and and graph search.
+So, search and learning actually has a
+very long history. Um I think this kind
+of like started in the 1950s actually.
+Uh so it's a topic very popular in
+classical computer science.
+And in the 1950s and 60s, people try to
+use search for uh creating AI systems
+for chess. Um you know, Dijkstra and A
+star are also very classical search
+algorithms that you might have learned
+about in undergrad or um in previous
+classes. So, these are search algorithms
+that help you find shortest paths in in
+a graph or in a tree, right? In the
+1970s and um up until the 90s, there
+were many other methods that uh helped
+improve search efficiency by doing some
+kind of pruning.
+So, alpha beta pruning is this kind of
+minimax uh formulation that allowed them
+to make search practical for chess
+games. So, chess has a lot of different
+states uh and it's not really possible
+to like enumerate all possible states of
+a chess board starting from any given
+position. So, you know, people use this
+kind of like pruning techniques, uh, to
+create like stronger and more, uh,
+reasonable search algorithms. And this
+was kind of the first search algorithm,
+um, you know, it's not what we think of
+as like AI today, but it, um, it's like
+one of the first AI systems to beat, uh,
+Gary Kasparov at chess in 1997. So, this
+was like the world champion in chess and
+search techniques were underlying the
+system that allowed it to um surpass
+human human uh chess playing behavior.
+In the 2010s, I think search got a lot
+more popular as well because this was
+when people started using it for neural
+networks.
+So, AlphaGo and AlphaZero were kind of
+the canonical examples of this time and
+they use search on neural networks to
+achieve superhuman go performance. So,
+we'll talk a bit about this as well and
+it it's quite interesting, I think.
+And um fast forward to 2020s, which is I
+guess today, um people are still very
+excited about search for language models
+and language model
+Um and in this case, you kind of use
+search to uh do a bit more exploration
+and do a bit more inference time compute
+to allow the language models to um
+achieve better results.
+Um and as I kind of alluded to earlier,
+this doesn't work like super well. So
+it's not really I don't think it's like
+a core part of most frontier models, but
+I think it's still very interesting to
+think about and I do think it could be
+useful in the future uh as we come up
+with like better algorithms and um
+better ways of integrating search into
+agents.
+So, um I'll start with a brief recap of
+depth first search and breadth first
+search. I think most of us have seen
+this before in some form. Um but just a
+quick recap. So, depth first search is a
+search algorithm where at every state
+you pick uh a branch and you follow the
+branch as far as you can. So you go deep
+before you go wide. And the way that you
+can do this is it's implemented as a
+last in first out uh format. So at every
+part of the search state, you maintain
+this frontier, which is the set of nodes
+that you want to visit next, right? So
+if we start from A, our frontier will
+contain uh B and C.
+And we'll pick the next node in the
+frontier to visit. So in depth first
+search, it's implemented as last in
+first out. The last node that you add to
+the frontier is the next one that you
+will visit. And if you implement it in
+this way, you kind of like go deep
+before you go wide. Um so you can see in
+this animation, you go from A, B, D
+before you explore E before you explore
+C. So it's um you you expand to the leaf
+nodes before you look at other branches
+in the tree.
+And another form of search is breadth
+first search. So this is different from
+depth first search because you kind of
+look at every single node on the current
+uh level before you move on to leaf
+nodes.
+Um so this is implemented in a very
+similar way, but you just have to do
+first in first out. So the first node
+that you add to your frontier is the
+next one that you'll visit. And what
+this allows you to do is you explore uh
+very widely before you go deep down a
+single branch.
+Um and both of these methods have their
+uses. Um they're used in like kind of uh
+different um circumstances. Uh in the
+context of language models uh using
+search, I think breadth first search is
+a bit more common for for various
+reasons. But we'll talk a bit about that
+later on. And of course, there's more
+sophisticated search mechanisms, so
+we'll we won't go into a ton of detail
+about this.
+But Monte Carlo tree search is a very
+popular one. It's this kind of like
+probabilistic search method where you
+basically do a lot of sampling. So
+that's the Monte Carlo part, and you
+essentially get a better estimate of uh
+the values of taking different actions,
+right?
+Um so you start with a root root node,
+and this root node is typically the
+state of of the world or the state of
+the environment. So in the context of
+chess, a node would be like the state of
+the current board. It's the
+configuration of the current board and
+um each action would be one action that
+you can take on the on the in the game.
+So for example, I can sample multiple
+actions A, B, and C. All possible
+actions that I can take at every state.
+For example, um all the different moves
+that I can make for a given chess board.
+In Monte Carlo tree search, you'll pick
+one of these actions.
+You'll expand it. So what this means is
+that um for example, in the context of
+chess, you will roll out until uh the
+game ends. So you'll take um a move from
+that state, you'll sample more possible
+moves and and you'll repeat this until
+the game comes to a conclusion.
+Once the game has concluded, you can get
+some value estimation either from a
+model or in the case of chess, you kind
+of know whether you won or lost. So if
+you won, you will get a higher value
+than if you lost, for example.
+Um and then once you're done with this
+particular rollout from this branch, you
+will move to a different uh action, for
+example, B and and you'll repeat this.
+So um I think it's not super important
+to know the details. I think you just
+have to understand that this is some
+tree search procedure that is uh you
+know, the Monte Carlo part is like you
+sample a lot and the more you sample,
+the better estimates you have of the
+value of each action. So how good is
+each action and and you can kind of
+update your policy based on your
+findings to uh pick the best action
+condition on every state of the game.
+Yeah, and a lot of people um outside of
+using search, uh there's also this thing
+called expert iteration. So what you can
+do is that you can run this tree search
+procedure. Based on the results of the
+tree search, uh you can train the policy
+on the search decisions. So what this
+means is that I can run a very expensive
+search process. I get some um updated
+state. So for example, after running
+search, I know that action A is the best
+and I can basically update my policy so
+that it prefers action A condition on
+this state, right? Um so this is like
+expert iteration where search basically
+uh helps you improve the the model
+underlying the search process.
+And AlphaGo Zero uh uses a lot of these
+principles. So AlphaGo Zero, um many of
+you might have heard of it, was this
+model in 2017 that achieved superhuman
+go performance. So it was the first
+model to beat uh one of the world go
+champions, Lee Sedol on Go, and it
+worked um basically using an MCTS like
+approach. So at every state of the game
+board for Go, they sample many different
+actions. They um do some backup to
+determine the value of each action and
+they update the policy as follows.
+And I think the interesting thing is
+that for AlphaGo, um they did it in a
+self-play fashion. So you have uh the
+same model playing against itself,
+assuming like different uh players on
+the on the board. So Go is a two-player
+zero-sum game. So you can kind of do
+this thing where you roll out the model
+against itself and um find out uh
+basically figure out like which actions
+are optimal at every state.
+Um and you can like train this back into
+the policy. So it's a very neat way of
+like applying search. Uh you have this
+very expensive inference time procedure.
+You run the model against itself and you
+um use this as a learning signal to
+train the model to essentially like try
+to beat itself, right?
+Um so it was a very nice result. Um
+Uh it was a very nice result. Uh And
+ever since like this was this was
+released, I think a lot of people in the
+AI and LLM world have been trying to
+apply like search to um LLM systems
+because I think this is the first
+example of having a completely bootstrap
+system without human data achieve a
+superhuman performance.
+So this um AlphaZero was essentially
+trained on no human data. It's trained
+entirely through self-play um and it
+beat a human uh Go player. So I think
+for a long time, or not not that long,
+maybe for a couple years, people were
+really hoping that some kind of like
+search procedure would also allow LLMs
+and LLM agents to achieve superhuman
+performance without any human
+intervention. Um and before we move on,
+I'd like to uh you know, um hear some
+uh suggestions of why this might not
+work in the context of LLMs. So, you
+know, um does anyone have any ideas why
+this very interesting loop might not
+work for LLMs?
+Yeah, that's right. So, I think there's
+some very nice uh theorems in game
+theory as well that show that you can
+learn good optimas or equilibriums in
+zero-sum games and language is not
+usually zero-sum.
+Cool. Yeah, I think those are basically
+um all of the reasons. Uh you know,
+board games have very compact board
+configurations.
+Um you know, the simulator is like
+deterministic. It's also fairly cheap in
+some cases.
+For LLM agents, it's not really the case
+that it's cheap. So, for example, you
+can think of a coding rollout that is a
+lot more expensive than simulating a
+chess game, right? Um and yeah, uh
+language models have a lot more legal
+moves, uh meaning like tokens that you
+can generate compared to board games.
+And for language models, it's very
+difficult to tell whether something
+something is a good action or not,
+right? Um so for these reasons, it has
+been traditionally difficult to do
+search over LLMs, um but that has not
+stopped people from trying. So, we'll
+talk a bit about some of the interesting
+papers in this space that do search for
+LLMs, right? One of the first papers uh
+along these lines was actually released
+in 2023, so fairly early on.
+Um and it was kind of like a
+straightforward but very neat idea. So,
+the paper is called Tree of Thoughts and
+the basic idea is that you do some kind
+of like search mechanism uh powered by
+and evaluated by LLMs.
+So, the paper focuses on this game
+called Game of 24. Um it's also called
+countdown in some cases. So, the game is
+as follows. You have four numbers that
+you're given, like 1, 3, 4, and 6, and
+you have to compose some kind of
+mathematical equation that uses all of
+these numbers exactly once to make 24.
+Um I'm not sure why it's 24. I think 24
+has a lot of uh prime factors maybe. But
+uh the point is you have to create 24
+using these numbers. So, you're given
+these four numbers and this is kind of
+like the state, the current state of the
+So this is the current state. You have
+these four numbers, and you can propose
+like two possible ways to start off by
+using two numbers, right? So you can
+propose using one and three, and you you
+add them together to get four. Or you
+can take like three and four and divide
+them to get 0.75. And these are both
+valid actions starting from this node,
+and these actions are are proposed by
+LLMs, right? So you get an LLM to decide
+what possible actions you might want to
+take at every step. Um at this point,
+after using these uh numbers, you end up
+with the following. So you have you now
+have four, and you have not used four
+and six from the original set. So your
+state is 446, right? And for the second
+one, you have 0.75 and you haven't used
+one and six. So your state is one 0.75
+and six. So given this new state, 446
+and 10 0.75 and six, you basically have
+to decide like the next
+next moves uh in this search tree. Um
+what you need to do first is is you kind
+of need to decide like which of the
+nodes is useful to continue traversing
+down. So you can see that the one on the
+left is actually a dead end.
+Um you cannot possibly form 24 with uh
+446, right? But the one on the right is
+um you know, it's still possible. So you
+have to find a way to basically like
+prune the dead ends and and find which
+nodes you want to continue traversing
+down.
+So you basically in this search
+procedure, you evaluate the branches and
+you decide the next node that you want
+to continue on. So in this case, we know
+that uh it's it's pretty easy in this
+case. The the left one is not possible.
+So the only option I have is to continue
+searching from the branch on the right.
+Um from the right, you can uh start
+using like the number one. So one minus
+0.75 is 0.25. And then you can do
+another uh branch where you take six
+divided by that to get 24.
+So basically, this is a very simplified
+search tree, but um at every point, you
+decide what kind of operations you want
+to do starting from that state and you
+work your way until you get 24.
+So at the end, you have this equation
+that's like six over one minus three
+quarters equals 24. Um and you used all
+four numbers exactly once to produce 24,
+right? So tree of thoughts is exactly a
+method that attempts a game of 24 and
+some other problems, but um what it does
+is that you have it's a it's a very
+simple like breadth first search uh
+search algorithm.
+So, you have a frontier that stores like
+partial solutions. So, all of the
+candidates that you're considering at
+each point, um you have a controller
+which is an LLM that decides which
+branch you want to continue looking at.
+And you have some heuristic which is
+also an LLM that determines uh how good
+each state is. So, you have an LLM
+propose the next possible actions. For
+example, an LLM proposes that I'm going
+to look at uh 1 + 3, I'm going to look
+at 3 over 4, right? And you have a
+separate LLM that is the same model but
+prompted in a different way. Assign a
+value to each of these nodes. So, your
+LLM can tell you this branch on the left
+has a score of zero because it's not
+possible, and it can tell you the branch
+on the right has a score of one or maybe
+0.5, right? Um uh indicating that it's
+kind of that possible uh some states
+might be more feasible than others to
+get to 24. So, you have an LLM propose
+possible actions and you have another
+LLM decide like the score of each state.
+And at every point, you basically keep
+like the top K uh for for tree of
+thoughts, they keep the top K states.
+So, you roll out like three possible
+states, you keep the top two. Uh for
+each one, you roll out three possible
+states or more and you keep the top two
+and and so on.
+So, it's kind of a beam search. Um
+and at the end, once you're done, once
+you end up with a state where you think,
+when the LLM thinks that it's uh
+completed the task, um you return that
+as the output.
+So, it's still an LLM, but you have this
+kind of like explicit search procedure
+where you roll out actions and you score
+them and you you repeat uh um until you
+you get a final output.
+And they show that this kind of search
+procedure, this explicit search
+procedure does improve significantly
+over using the LLM uh just just to just
+provide a response.
+So, um this baseline chain of thought is
+actually the LLM just using like
+reasoning tokens to produce an answer.
+Um to be fair, I think this is a very
+weak baseline cuz this this model wasn't
+trained for reasoning. Um so, you know,
+take this with a grain of salt. But they
+did show that when you train the model,
+when you do inference with the model
+with this explicit tree of thought
+procedure, you actually get a much
+higher success rate on Game of 24.
+So you get from about 9% with just chain
+of thought to 74% if you do um this tree
+search procedure with with a breath of
+five. Meaning at every point, I sample
+five possible actions.
+I pick the best one, I sample five
+possible actions and I I repeat until
+I'm done. Right? So they do show that
+this actually gives you a very large
+boost in in performance.
+So I think this was probably one of the
+earlier papers that used search in the
+context of modern LLMs.
+Um and I think at that point it was kind
+of an obvious idea, but it's really nice
+that it it um works as well as it does.
+Yeah. And again, you could imagine that
+this is not really a realistic uh
+problem, right? Like Game of 24 is kind
+of a very specific type of problem that
+lends itself well to search, but um you
+know, it's interesting that it works uh
+on this problem at least.
+There was another follow-up work called
+Graph of Thoughts. So it's uh kind of
+very similar to Tree of Thoughts, but
+this is a graph because uh well, we'll
+see why it's a graph. So Graph of
+Thoughts adds an aggregation operator on
+top of Tree of Thoughts.
+So the the the example that they show in
+this case is this example of like
+sorting the list. So you're given this
+list of numbers and your job is to sort
+it in an ascending order, right? Um so
+you can split this up into two subtasks.
+You can sort half of the list, you can
+sort the other half of the list. And at
+the end, the the main thing that Graph
+of Thoughts adds on top of Tree of
+Thoughts is you have this aggregation
+operator. So you can take like multiple
+nodes and you can aggregate them into a
+into a node. So this is no longer a tree
+because you kind of have um uh nodes
+that can depend on multiple parents. But
+um so so it becomes a graph, which is
+why it's called Graph of Thoughts. Um
+but you have this operator that allows
+you to merge stuff. So it's dependent on
+on its parents, right? And you know, you
+could look at this and think it's a bit
+strange that we're basically reinventing
+uh like sorting algorithms with LLMs.
+But um I think these these are mostly
+like just toy data sets to show that
+these kind of methods could be
+potentially useful for LLMs, right?
+So they show that with Tree of Thoughts,
+you actually Tree of Thoughts is
+actually not able to sort lists at all.
+Um I think the the the depth required to
+actually do like proper sorting is is
+too is too deep. So Tree of Thoughts
+cannot do it with a fixed budget. But
+Graph of Thoughts, because you can split
+up the work and you can aggregate it
+back, it's actually able to do sorting
+uh you know, in a reasonable way. Uh the
+error is only like 38%, which is still
+um you know, not great, but it does show
+that this kind of method could be useful
+for problems that can be decomposed and
+then aggregated.
+Yeah. So those are two kind of like um
+canonical examples for using search in
+the context of LLMs. Um and we'll see
+some other methods that look a bit
+closer to modern uh reasoning models
+soon.
+But um I'll pause a bit for any
+questions about Tree of Thoughts and
+Graph of Thoughts.
+Yeah.
+>> Have you seen any continuation of this
+methods? Cuz it's from like three ish
+years ago, which is ages ago
+>> Yeah.
+Yeah, that's
+uh I didn't realize it was three years
+ago actually. Um but so there there's
+some there's been some extensions. Um I
+think we'll talk about it later on. I
+think most of the extensions are towards
+agentic domains where search is actually
+a bit more useful.
+Um in the context of like language
+generation or math problems, I don't
+think there have been a ton of um
+improvements along these lines. Um I
+think people have converged on the
+reasoning paradigm where you kind of
+like generate tokens sequentially and
+that seems to like work a bit better.
+Cool. Um so the other paper that I want
+to talk about before we move on to other
+approaches is this one called Stream of
+Search. So Stream of Search, I think is
+a very elegant idea.
+Um the basic idea is that you take a
+search procedure like the ones you had
+before. So again, we're looking at Game
+of 24 here, right? Um you take a search
+procedure like ones you have
+and you encode all of the search process
+as text. So you have the current state
+represented in text. Uh you have the
+operation that you want to explore like
+4 * 6 and you have the resulting numbers
+after you execute this exploration.
+Um so you basically the the key idea is
+that you encode this entire search
+process in a series of text. So you have
+the current state, the operation, um the
+backtracking and and everything is
+encoded as text. So it's a long stream
+of text. Even backtracking is encoded as
+text. So you can see here that it finds
+that this this node has no solution, so
+it will move back into node uh number
+000, right? So all of the backtracking,
+all of the search process is encoded as
+a long stream of text. Um and the point
+of this is that um you could imagine if
+you encoded it in this way, your search
+process just becomes like language model
+sampling. So you just sample like new
+tokens and if the language model was
+trained right, it will learn to do
+search in its own token space. So it's a
+lot more elegant because you don't have
+this um for tree of thoughts, you can
+basically think of it as a uh uh like a
+for loop or react loop where you prompt
+the language model, you do some like
+Python operations to get the outputs and
+you So it's kind of cumbersome cuz you
+involve like stuff that is not the
+language model.
+But stream of search, you basically
+encode all of the search operations into
+the token space. So after you train this
+model, you can just sample from it and
+it will automatically do this search
+process to get to the final answer.
+And the question is like whether it is
+able to produce better answers if it
+learns to do this search process, right?
+Um and for stream of search, they
+actually do train the model as such.
+So they sampled 500,000 traces by
+running basically DFS and BFS and they
+kept the ones that succeeded. So given
+like a synthetic game of 24 example, you
+run BFS and DFS.
+You keep all of the results that have
+succeeded and then you encode them as a
+long uh stream of search. So you encode
+it into like the text format that we saw
+before.
+Um the key idea of stream of search is
+also that you keep the failed attempts.
+So you want to keep the attempts where
+you failed but can backtrack from. Um so
+even if you went a wrong search path uh
+and you backtrack from it and you result
+and you get a correct result at the end,
+that is still something that you should
+train on because it teaches your model
+to backtrack, right?
+Um they train a 250 million parameter
+language model, so fairly small model on
+all of these traces. And the point is
+that they train the model on all of
+these uh text traces. So the model
+learns to produce these like tokens that
+show what exploration is doing, what
+backtracking is doing, and what value it
+assigns to each state that it ends up
+in.
+Okay? Um so they train it in two two uh
+two stages. The first one is um expert
+iteration. So they sample like these
+BFS, DFS traces that we talked about.
+They filter to keep the ones that are
+successful and they train the model on
+it, right?
+And after you have this model that is
+trained on these uh traces, you can then
+do some kind of RL with it. So they run
+the model to mimic this search process
+at inference time and then they reward
+um the traces that produce a valid
+solution and penalize the ones that um
+may have produced unnecessary search
+expansions.
+So you basically reward the model for
+getting to a right answer and you reward
+it more if it got there in in fewer
+steps, right? So you can see now that
+this is actually uh kind of like similar
+to a lot of the reasoning stuff that
+we've been doing.
+But um they encode the search process
+explicitly in this case.
+They show that doing stream of search
+actually um outperforms uh you know, not
+not doing search and also if you only
+train on optimal paths.
+So optimal path training is if you only
+train the model to produce the correct
+result. So you only train it on like
+correct traces. It doesn't do any
+search. Given a problem, it just tries
+to produce the correct answer um
+immediately.
+Um they show that if you instead train
+it on the stream of search um tokens, so
+the model learns to do this search
+process, uh it actually does like almost
+double performance, uh more than double
+performance actually.
+And if you include the RL stage, then
+obviously improves performance even
+further. Um so it's a very nice paper I
+think because it basically
+puts the entire search process into the
+language model space. So it's a very
+clean where you after training, you just
+run the language model. You don't have
+any like explicit Python code or any
+search uh scaffold that you need to do
+for for for search.
+Um so yeah, that's stream of search.
+Again, I think one like drawback of all
+of these papers is that they mostly test
+on very toy data sets like Game of 24.
+Um again, because it's very easy to get
+uh the the state space is limited and
+you know what the final answer is. It's
+very easy to assign rewards and and so
+on.
+Yeah, so that's um I think basically
+most of the interesting ideas that
+people have tried within search for
+language models.
+Um now I want to talk a bit about like
+searching within environments because
+this class is about agents, right? So
+we'll talk a bit about uh you know, the
+actual environment that the model is
+interacting with. And I think that leads
+to more uh interesting and sophisticated
+um search mechanisms. Um but before
+that, um I guess any questions about
+tree of thoughts, graph of thoughts?
+Yeah, I think that's a great question.
+So I I also like to So uh you know, cuz
+I'm I'm older, I was there during, you
+know, three years ago when it happened.
+I think to provide some like historical
+context, I think a lot of people at that
+point in time felt that MCTS or some
+tree search like approach was the way to
+get uh was the way to crack like
+inference time compute.
+Um so I think a lot of people, yeah,
+speculated that O1 was using some sort
+of tree search approach. Um uh so
+>> At least during training time.
+>> Yeah, at least during training time. Um
+and then it kind of came out that they
+were not really doing that. They were
+just kind of doing this thing where they
+generated reasoning tokens and um did RL
+on that. Um so I think it's very
+interesting uh that they ended up that
+that ended up being the way to do it. I
+think this kind of approach, um my
+understanding is that it doesn't really
+work in cases where you have more um
+open-ended
+uh answers. So like for math, you can
+kind of do it, but for like general uh
+language model training, it's it's not
+really possible, which is why all of
+these papers test on like Game of 24.
+Um I do think it can still be useful,
+but at the same time, I think like
+stream of search kind of looks like a
+version of O1 and R1, right? So you
+could imagine that like O1 and R1 is
+just a more general way of doing this.
+In principle, the model could do stream
+of search if it wanted to and if that
+was optimal.
+Yeah.
+Cool. Um so I think one interesting
+thing to note is that um
+all of these approaches that we've
+talked about so far don't really have
+the notion of an environment or a state.
+You kind of have this state which is
+like a series of numbers or tokens, but
+it's not really a real environment in
+the sense of um uh like it's not really
+something you're interacting with,
+right? You cannot really make changes to
+the environment and get a response.
+Whereas for like chess and go, you can
+kind of make take an action and you can
+um basically tell whether you won or
+not. So you can get some kind of like
+feedback from the environment.
+So people have also tried to integrate
+uh similar forms of feedback. So one
+example, actually, this might be
+relevant to our our our discussion just
+just now, which is um, there's this
+paper called DeepSeek Prover, and they
+run this kind of like MCTS like approach
+during training time where the search
+procedure is over um, so so the problem
+here is that they're trying to create
+math proofs, right? And in math, there's
+this formalization language called Lean
+that basically um is is kind of like a
+formal verification process. So Lean
+will tell you whether the proof is valid
+or not, condition on some initial
+definitions and state.
+Um so what DeepSeek does is that they
+generate um they they they take an
+initial state, so you have a proof that
+is not complete. They run this MCTS
+procedure. So at every point, they
+basically uh search over possible
+continuations of the proof. So you add
+like a couple lines to the proof. Um
+what you do is after you generate uh a
+new a couple of new lines, you run Lean
+on it. So you run this formalization
+language and you check how many new
+states Lean accepts. So if Lean accepts
+like a lot more states that you
+generated, that is considered to be a
+better reward because you've extended
+the proof um you've like more steps of
+the proof. Um so you can kind of do this
+like search procedure where your
+environment is the math environment and
+your verifier is kind of like the lean
+verifier which tells you whether this is
+a valid proof or not.
+Um so this is one way to like integrate
+environment feedback. Uh you can query
+some sort of like ground truth verifier
+that tells you whether this is a good
+state or not.
+So DeepSeek Prover uh did this for math.
+Um there was another paper called Lats
+uh uh language agent tree search that
+basically did language agent it also did
+search but in the context of language
+agents. So language agents are different
+from language models because they act in
+some sort of environment and they
+receive some environment feedback. So
+language agent tree search basically um
+does tree search but it's conditional on
+environment states at every point.
+Uh so I'll give you a concrete example.
+Um we also had a paper on tree search
+out around the same time where uh it's a
+very similar thing. So you're acting in
+some sort of like web environment.
+Um yeah. So one example is uh in the
+context of like environment grounded uh
+tree search. Um we'll we'll look at the
+the context of computer use, right? So
+in computer use, I think of it as kind
+of like a canonical example of why
+search could be helpful but it's not
+very practical in real life. So imagine
+that you want to um the task here is to
+book a hotel uh for a trip.
+So your current state is that you're on
+some hotel page and your language model
+can produce several actions that you can
+take. So the first one is that you can
+open hotel A and you can also open hotel
+B. So these are separate actions that
+you can take on the current page.
+If I'm on the on the home page of a
+hotel uh booking site, I can look at two
+different hotels and I can try to find
+like which one is better, right? Um in
+the context so this is like analogous to
+Game of 24 where you can propose two
+different uh actions that you might
+take, except that the actions here
+involve like actually opening the
+website.
+So it becomes a lot more complicated
+when you have an environment like this.
+So in this case, like it's a bit more
+complicated because once you open hotel
+B, you need to have a way to backtrack
+back to the hotel's result page.
+Um Um not really like math where you can
+just discard state and pretend nothing
+happened. Um if you actually did
+something in the environment that is not
+always easy to backtrack from or or
+return to, right? Um so you know, you
+can try to do something like you can try
+to just click the back button on the web
+page and get back to the results page.
+This actually like kind of works well in
+some cases, but it doesn't always work
+in every single environment state that
+you you end up in. Um so you could
+imagine like if I'm buying an item on
+Amazon and I try to do search and one of
+my actions that I search over is like
+checking out the cart.
+Um you can't really like revert from
+that, right? Um so search becomes like a
+lot more uh complex if you want to deal
+with this these type of concerns.
+Um but what we showed in uh tree search
+for language model agents is that if you
+have this search procedure and you kind
+of like assume that you have some way of
+backtracking, you can actually get a lot
+better on um uh this like web navigation
+task if you apply search.
+So for the same model with and without
+search, we see that search can provide a
+30 to um uh 50 30 to 40% relative
+improvement on top of the base model.
+So the same model trained in the same
+way, just that one of them you apply
+this uh search procedure during
+inference time. So you do a similar tree
+search. You roll out many uh you roll
+out many states, you pick the best
+action and you repeat.
+Um this actually allows you to improve a
+lot of results and inference time, but
+there's a lot of problems, right? Like
+uh this search procedure adds a lot of
+latency. Um you you you cannot undo
+actions as we described.
+And a lot of the times um you don't
+always have like the full information
+when you do search on on an environment.
+So for example, there might be things in
+the back end that you're altering that
+you don't know about. So search can be
+like very complex and annoying to do in
+uh in these like agent scenarios where
+you have an environment to work off.
+Yeah, so concretely um when you do
+search in, you know, agentic
+environments, not not all, but some, if
+you do search on like computer use for
+example, you actually act on the real
+world. So you can change the state of
+the world, right? Like you can change,
+for example, if you have an agent doing
+search on Google Flights, uh you
+actually kind of like mess up dynamic
+pricing cuz even though you're not
+really booking flights, your agent can
+be searching like 100 different flights
+and um you know, that messes up like the
+real world cuz Google thinks that
+there's 100 people trying to book like
+flights from Pittsburgh to to to San
+Diego or whatever, right? So actions can
+really change the state of the real
+world. Um you obviously have a lot of
+latency when you start to consider
+agentic models, right? So um search is
+not really like math anymore where it's
+almost um instant when you when you
+transition to a new state and backtrack.
+Um there's a lot of latency that you
+add, so search is no longer uh fast.
+And lastly, I think the most important
+thing is that in agent environments, you
+cannot always backtrack.
+So for computer use, you definitely
+cannot backtrack for most actions. For
+coding and Swe, sometimes you can
+because uh it's kind of like offline. Um
+but in general, like backtracking
+doesn't always recover the original
+state. Um so once you cannot backtrack,
+uh search becomes very complex cuz you
+have to be very careful about which
+paths you go down.
+Um so to give you a concrete example, uh
+you have a checkout form.
+You perform an order, like you submit
+the order, right? You buy something on
+Amazon. Um and in the back end, your
+server already registers this order. So
+you buy an item, you know, it's loaded
+into the database in the back end.
+And then you try to backtrack. Uh so you
+try to backtrack from this search
+operation, you might end up at the
+checkout form and it looks like you
+didn't do anything, but in the back end,
+your order has already been submitted.
+Um so you know, there's many state
+changing actions that you cannot really
+backtrack from, which makes search very
+complicated in in real world and
+environment grounded scenarios.
+Um so naturally, a lot of people started
+thinking about whether you can kind of
+like predict what will happen instead of
+actually executing that action. And this
+is not really a new direction. Uh people
+in robotics especially have been
+thinking about this for decades.
+Um so robotics is another example where
+search can be very useful, but in
+robotics, you like definitely cannot
+backtrack, right? Like if your robot
+goes to a room, you can like get it to
+move back, but it it has already done
+that action. So for certain use cases,
+it's not easy to backtrack in in the
+real world. Um So there's another thing
+that I would like to highlight here,
+which is even though that these
+environment
+grounded search uh can be very annoying
+to do, it does provide some kind of
+learning signal that you don't get from
+non-environment grounded search. So the
+point is that if you have an
+environment, you can take an action in
+the environment and that actually gives
+you very rich signal about whether the
+search process is useful or not. So for
+example, if I'm trying to look for a
+hotel in in uh San Diego, right?
+And I have multiple options that I can
+click on, clicking on each of them
+actually gives me a very good signal
+about which one is the correct action.
+So this is why we kind of want to do
+search. Uh we still want to do search
+even though it's annoying because it can
+provide a very strong uh signal if
+you're able to do more exploration.
+Um so this is why like environment
+grounded search is a bit more useful
+than uh non-environment grounded, but
+it's also a lot more complex.
+Right? Um so the the answer to a lot of
+these problems, or one answer to a lot
+of these problems with backtracking is
+the idea of like world models. So can
+you instead of actually executing an
+action, can you predict what will happen
+after you execute that action and use
+that instead of um actually uh doing
+that.
+So in this case, um all of the search
+algorithms that we talked about, you
+have uh some sort of action that you
+execute and after you execute this
+action, you get some notion of success.
+So you get some idea of whether you
+successfully did the task. For example,
+from some like value function or from um
+you know, if you execute an action in
+chess, you immediately know whether you
+won, lost, or have not completed the
+game.
+So in all of these cases, we have this
+like verifier that we assume uh comes
+for free. In the case of world models,
+you don't actually execute the action
+that you want to do on the environment.
+So what you do is that given a current
+state, you can predict uh as before, you
+can predict actions that you want to
+execute.
+Um and what you can do instead of
+executing that action is that you can
+train a world model to predict what will
+happen if I were to execute that action,
+right? So if I was if I was on the
+Amazon checkout page and I click on this
+button, what is going to happen and what
+will I see? And what will be the state
+of the world and the reward of the world
+after I do that, right?
+h Um so it predicts a world model
+basically like predicts the effect of an
+action condition on the current state.
+Um so again, you have your current
+state, you have an action that you want
+to execute.
+Your world model will predict the next
+state and it will maybe also give you
+some notion of whether that was a good
+state or not, right? And I think the
+first paper to kind of explore this was
+this one from NeurIPS 2018.
+Uh it's just called world models. Um and
+what they do is that they train a bunch
+of visual uh generative models to mimic
+uh certain environments. So shown here
+is this game called VizDoom, which is
+like a simplified version of Doom.
+And um it's an RNN, I think. And what
+they do is that in this model, it takes
+in the actions that you want to execute
+and it predicts what will happen after
+you execute that action.
+So in this case, the the user is
+supplying like left and right actions
+and the model is kind of predicting like
+this is what I will see if I execute
+this action. Um so you can see it's like
+completely generative. Um you know,
+world models don't have to be generating
+images, but they often are generating
+images because um that can be a useful
+way to uh to measure like success uh
+state and um you know, it's a lot more
+cool to generate images, I guess.
+[snorts]
+Yep. Um Yeah, so uh that is like the
+high level idea of world models. Um any
+any questions about world models or
+environment search before we talk a bit
+more about world modeling?
+Yeah, so hopefully this is clear. I
+think the main idea is that if you have
+a world model, you don't actually have
+to execute actions in the real
+environment. And people in robotics have
+been thinking about this for a while
+because um in the physical world, it's a
+lot harder to actually do search and
+planning. So if you can do search and
+planning within a world model, it
+simplifies things greatly.
+So why is example of uh using world
+models for language models is this one
+called RAP. Um and what they do is that
+they have uh they have this model they
+have this language model agent that also
+acts on the real world.
+And in this case, it not only predicts
+the actions that it wants to take, but
+it predicts the state changes that will
+happen after it takes those actions. So
+for example, if I were to execute this
+action, what will uh be the result,
+right?
+Um another concrete example of world
+models in the context of computer use
+was this one called WebDreamer. Um so
+for example, the task might be find the
+cheapest 512 gigabyte disk in data
+storage.
+Uh you're given a state like you are on
+the store front and you are trying to
+find this uh this disk. So your model
+can sample multiple actions. So one
+action might be to click on office
+products, click on electronics category
+or type disk into the search bar. And in
+previous search procedures that we've
+seen, what you'll do is you'll actually
+execute these actions and you'll
+backtrack to get to the storefront and
+you'll repeat this uh until you can find
+like the appropriate item to click on.
+What WebDreamer does is instead for each
+of these actions, it predicts what you
+will see after you execute the action.
+So condition on the current home page,
+uh condition on this action like click
+office products, it predicts a short
+description of what you think you'll
+see. So it predicts that you will see
+office subcategories including
+electronics, right? If you click on
+electronics, it predicts that you'll see
+computers and accessories and then maybe
+data storage later on. And if you type
+disk, you will see a page of search
+results. So it's basically like
+predicting what it thinks you will see
+after you do these actions, which um you
+know, is fairly reasonable if you have a
+good world model. In this case, um you
+know, based on these predictions, you
+can kind of like guess uh which
+predicted path will lead you to the one
+that you want. So in this case, we're
+finding uh data storage. So you can look
+at all of these uh world model
+predictions and try to decide like which
+one I want to go down. Um so concretely,
+you would assign a score to each world
+model prediction.
+So condition on these model predictions,
+I assign a score. Um so 0.4 for the
+first one, 0.8 the second one and and
+0.1 for the third one, right? Um
+basically the score indicates how likely
+uh it is that that state is a good
+state.
+Um so in this case, we'll pick the one
+that has the highest score.
+And you can either um so so in this
+case, after sampling all of these, we
+will rank them and we'll pick the one
+that has the highest score. And once you
+have this, you can either like actually
+execute the action.
+So um in this case, like search is done
+and you've only done it for a single
+level. Um something you can also do is
+that you can have like um you can
+pretend to execute this action and then
+uh predict more actions from from that
+from that point on.
+Um so what I mean is you can you now
+have this world model that predicts the
+page changes conditioned on the current
+page and actions that you take. What you
+can do is that you can run the world
+model on the predicted page changes.
+Uh you you can run the agent on the
+predicted page changes to sample actions
+that you might take. And then you can
+run the world model on the new sample
+actions and the predicted page. So
+you're kind of doing it like one level
+further where you condition the world
+model on the predictions of the previous
+iteration and and you can kind of repeat
+this.
+Um so depending on how good your world
+model is, you might be able to do this
+for multiple steps. Um but the point is
+that you don't actually execute the
+initial actions in the real world. You
+execute them in your world model, you
+get some prediction of what you will
+see, you rate those predictions and you
+pick only the best one to actually
+execute. So in this case, you're still
+doing search, but you're searching in
+the world model space, so you don't
+actually execute anything and you don't
+affect the real world until you decide
+uh the actual final action that you want
+to do.
+So so first of all, it's not super clear
+that this kind of method would work,
+right? Because in in essence, um it
+depends on like how good your world
+model is. And one like common argument
+against this is that maybe your LLM
+agent already has this knowledge
+implicitly.
+So it might already be um you know,
+predicting good actions even if you
+don't do this extra stage of of world
+modeling. Um so WebDreamer did this for
+web navigation and what they show is
+that um so this reactive agent is the
+version that does not do any world
+modeling. It simply executes an action,
+gets the new world state, executes new
+actions and and repeats. And they show
+that if you instead do this like world
+modeling thing where you sample actions,
+you predict what you will see if you
+were to execute those actions, uh you
+rank those actions and you pick the best
+one.
+Um you actually get like a significant
+improvement. So you go from like 26% to
+37% if you do this uh once. So you do
+this once, you rate all your actions uh
+once and you pick the best one, you get
+a boost from 26 to 37.
+And interestingly, what they found is
+that if you try to repeat this more
+times, so you you try to do this rollout
+like two times, right? You um predict
+the next state once, you condition the
+world model on the predicted state and
+the new actions.
+Um if you do that for like two or three
+times, it actually gets worse. Um so the
+the reason is that errors actually
+accumulate very quickly. If your world
+model is not perfect, which it usually
+is not, then uh you know, its predicted
+state is not perfect and the resulting
+predictions also uh get get worse and so
+on.
+So the errors accumulate very quickly.
+But they did show that doing this like
+world modeling thing for one step
+actually does significantly improve
+results, which is a very nice finding
+because you basically uh essentially get
+get a free win during inference time.
+You're not affecting the real world, but
+you're doing this extra world modeling
+step so that your agent produces better
+better results.
+So another example of um people doing
+this is uh there was this big paper from
+Meta Fair last year called Code World
+Models.
+And this is essentially a model that was
+trained exactly to predict what would
+happen if um you were to execute a
+particular block of code. So um given uh
+you're given like Python execution and
+you're given um a new statement uh that
+you want to execute. And the goal of
+this model is to predict the next uh
+what the next framework include. So if I
+were to execute this statement, what
+will my state of the Python environment
+be now? So this is a trivial example,
+but if I were to execute n equals to
+zero, then um I will now have like a
+variable n that is equals to zero.
+Um but code world models like tries to
+model increasingly complex things. Um so
+you're given like a lot of uh Python
+statements and the code world model
+basically tries to predict what will be
+the state after you execute that line of
+code without actually executing that
+line of code.
+So if this is uh if this is a good world
+model, then you can start doing search
+uh for like coding agents without
+actually executing code in in the real
+world. Um so that can be useful because
+you may not want to execute code for for
+various reasons.
+Um in this paper, they actually didn't
+do any search. I think they only trained
+the model to be able to predict these uh
+state changes and and um uh resulting
+frames.
+Um so I think this paper was more of a
+proof of concept and I think what they
+showed is that doing this world modeling
+loss actually improves the behavior of
+the code model. So if you train the
+model to additionally predict the state
+of the world after executing code, it
+becomes a better uh coding model, which
+is quite interesting. But you could
+imagine like using this in the same way
+that WebDreamer used um world models for
+for web navigation.
+Another line of work also does world
+modeling in the code space.
+So uh WebDreamer does world modeling in
+text space. Um each predicted state is
+represented as text. But what you can
+also do is that you can actually
+basically get your LLM to write a block
+of code that tries to mimic your
+environment as close as possible.
+Um so maybe I try to write a function
+that determines like that that predicts
+what will happen if I were to do a
+certain thing, right? Um so in this
+case, you have a block of code that uh
+takes in states and the current action
+and you basically like return a
+prediction and a reward.
+Um so this is just a more symbolic
+method of doing uh world modeling.
+Instead of predicting directly what the
+outcome would be, you try to predict
+what the underlying mechanics of the
+world will be by um creating a function
+that mimics that.
+So this is also a way to um be able to
+do world modeling. And this can be kind
+of tricky because not every environment
+can be easily abstracted into code,
+right? Like for example, like robotics
+environments, uh you know, physics in
+the real world can be difficult to
+abstract into a few lines of code. But
+if you believe that your environment can
+be represented as a short block of code,
+then this can be very useful because um
+it may be able to generalize a bit
+better.
+Yeah. So to summarize, I think world
+models are very useful for doing search
+because they allow you to do search in a
+space that is not the actual world, and
+it allows you to do search without
+affecting uh the real world or or you
+know, the real environments.
+Um so several examples that we talked
+about, ReP and WebDreamer basically
+model uh the world in natural language
+descriptions, condition on current
+states and actions they might take. They
+predict a short description or caption
+about the state that you'll see.
+So these are like reasonable ways to
+model it, but uh as WebDreamer has
+shown, it drifts very quickly, so you
+often can't do search longer than one
+horizon, right?
+Uh code world models and similar papers
+kind of model like execution dynamics.
+So if I were to execute this action, how
+does it work? And um uh it's kind of
+also similar to WebDreamer, but code
+world model is a bit more structured
+because it models it as a uh state as a
+JSON object basically.
+Yeah, and other papers also try to model
+this as a program. So you represent your
+world as an as a growing um like Python
+program. Um the problem is that you kind
+of want to be very careful in this case
+because uh you have a single program
+that models your world and if you add a
+wrong rule, then you know, it affects
+every single uh interaction that you
+have. So it's a bit different from
+WebDreamer because WebDreamer does not
+maintain a single world model for the
+entire um program. Um so the last one is
+a bit more symbolic, but if you believe
+that your world can be modeled as a as a
+Python program or or transition program
+or finite state machine, then that could
+be very useful.
+Yeah, so that's um you know, quick
+overview of world models. Yes.
+>> You mentioned that there are many world
+models that predict images, and indeed
+there are many environments where
+language models deal with that have
+images in their pictures, like uh
+especially in like computer usage and so
+on. Do you think the language models
+themselves don't have the inherent
+ability to like generating images back?
+So do you think this limits the world
+model capabilities of language models?
+>> Yeah, I think that's a good question. So
+the question is whether um language
+models don't model images uh typically.
+Um so they don't generate images
+typically and whether that limits the
+ability of them to model the world. I
+think this is uh one interesting
+research questions that that people have
+thought about. I'm I'm not sure what the
+answer would actually be um because I I
+think the argument for like papers like
+WebDreamer is that you can model the
+state as a higher level object.
+So it doesn't matter whether I generate
+the pixels perfectly as long as I
+roughly know that I will see a search
+page after I do this action, right? So
+my guess would be that it's not so
+useful for these domains like computer
+use and code.
+I think in robotics, it's very common to
+do like um uh image generation based
+world models. So for those cases, um it
+might be useful if the language model
+can also additionally learn to model
+images.
+Um but I think for these examples, uh
+probably my guess is that it's not so
+useful. Yeah. Um so if you're interested
+in this line of work, there's a paper
+called Transfusion and other similar
+papers that basically train a model to
+generate images and also generate text.
+Um so that that can be an interesting uh
+thing to look at. Um I've also heard
+anecdotally that um because Gemini is
+very good at So Gemini has a uh Google
+has a program called like Genie where
+they do world modeling uh through video
+generation.
+And I think like because of that, they
+have a lot of works that use that world
+model in some way. Um so if you're
+interested, you can look at like Google
+Robotics and I think they have some. And
+even like Waymo, I think they use the
+world model in some way to train their
+agents or like um do inference time
+search perhaps.
+Um so that could be interesting to look
+at um some of Google's uh public works.
+Uh yes.
+>> Uh
+>> just to clarify about WebDreamer, is the
+world model a separate LLM or is it just
+uh you're just asking the same LLM to
+predict the next state?
+>> Yeah. So for World Dreamer uh for
+WebDreamer, it is the same LLM prompted
+in a in a different way. So GPT-4O is
+the policy and it's also the world
+model. Um but it's prompted in a
+different way.
+Yeah. So I think it's also interesting
+because uh the benefit here is not just
+having a stronger model kind of like do
+inference times. It's actually like
+arguably the same model that you call
+more times and you kind of like get
+better results as a result. Yeah.
+Cool.
+And I think for the last part of this
+lecture, um one thing that we I like to
+talk about is maybe more sophisticated
+ways of doing decomposition and
+parallelism. A lot of the search
+procedures that we talked about are at a
+high level very simple, right? They do
+like some kind of BFS or um you know,
+beam search or best first search. And um
+you have some at a high level, like all
+of them do one of these searches.
+You have some value function that
+decides what node you want to expand. Um
+but at a high level, they they all do
+that. Um so I think recently uh
+several people have tried more
+sophisticated ways of doing
+decomposition and parallelism compared
+to classical search, which I think is
+very interesting.
+Um so all the things that we talked
+about, you kind of have like one task
+and you sample multiple attempts from
+the from the task, right? Um and you can
+either like do re-ranking to decide what
+attempt to use or you can do this search
+procedure where you do it at a more
+granular level.
+So at every state, you sample multiple
+actions. You take one action. You sample
+multiple actions and and so on, right?
+Um another version of this is that maybe
+you know that your task has
+complementary work in some ways. So for
+example, this is not super common in
+math, but for example, in problems like
+deep research, uh you know, you could
+imagine this being embarrassingly
+parallel. So you have many, many
+different tasks that you can run in
+parallel and you can kind of like
+aggregate them at the end. So, um this
+this would be like what I think of as
+complementary work and you can model
+dependencies and and so on. Um so this
+kind of work lends itself better to
+decomposition, right?
+One popular paper that came out this
+year is called uh RLM or recursive
+language model.
+And the core idea of this uh paper is
+that you kind of treat the prompt as an
+external data in a read eval Python
+loop. So, instead of feeding like an
+entire document to your language model,
+you treat it as a Python variable and
+you allow your model various operations
+to inspect the prompt, uh filter the
+prompt, split the prompt or do some
+other operation, right? So, instead of
+um feeding it to your language model,
+you kind of like access it through code.
+So the difference here is that you kind
+of do this, you can think of it as a
+search procedure where every point you
+can call like different operations on
+the snippet.
+Um so the subtasks and the subcalls
+solve like different problems and you
+can aggregate this at the end. So you
+can actually see that there's some
+similarities uh to stream of search
+where you kind of have like this
+implicit search procedure in the Python
+code where you uh split the prompt, you
+uh cut it in some ways and you combine
+it in in other ways later on.
+Um so hopefully the idea is clear. Your
+prompt is a Python variable and you can
+run various operations on it in order to
+get a final answer. And RLM's tested on
+uh two different benchmarks.
+So one of it is BrowseComp Plus, which
+is a deep research benchmark that
+requires um long search on the web. And
+what they show is that using this RLM,
+you can kind of like decompose the
+problems a bit better.
+Uh you can do a lot more parallel search
+and you can aggregate results in a more
+uh coherent way. So even with a single
+dev RLM, it outperforms um baselines
+like using compaction and not using uh
+recursion in the in the language in in
+the prompt space.
+They also tested on this long horizon
+benchmark called long pairs. Um so the
+problem here is that a lot of the uh
+prompts in this data set are very long.
+They're 32,000 tokens. So this kind of
+exceeds the context window of many
+language models. Um and what RLM allows
+you to do is that you can kind of like
+decompose the prompt into many different
+subsets and recombine them using Python
+code in some way.
+Um so this is one way of decomposing the
+problem. You can treat it as a Python
+variable that you can run a search
+procedure on by splitting, combining and
+and putting them back together.
+And this paper found that RLMs can be
+very useful if uh you have um some very
+long context tasks. So for example, you
+have very long you have a very large
+codebase that you want to scan and only
+bring relevant passages into.
+Um it can also delegate judgment, so you
+can split up the work and you can get
+sub agents to label like different sets
+of the the benchmark uh the code for
+example. Um and then because your RLM
+allows you various tools, you can kind
+of use it to combine um different labels
+that you delegated previously.
+Um you can in RLMs they also have this
+like recursion depth. So your RLM is
+this Python environment, but you can
+also let it call a different RLM. So you
+can kind of like recursively split the
+task uh many times.
+So you can kind of like use deeper
+recursion recursion depths for harder
+tasks and um uh you know, shallower ones
+for for easier tasks without um if you
+don't want to use that much compute.
+So this is kind of like a different way
+of decomposing the task. It's slightly
+different from the search procedures
+that we've seen, but it's a way of like
+kind of decomposing the task by treating
+it as a Python variable that you can run
+operations on.
+Um another follow up to RLM was this
+paper called Raow done at CMU um by
+Aparva Gandhi and others, where
+essentially they instead of um so RLM
+was mostly a prompted approach. They did
+some training, but it was mostly a lot
+of the experiments were prompted. And
+Raow actually uh tries to do RL in order
+to train the the model to learn when to
+delegate. So you have some like shared
+policy model that can spawn sub agents.
+Um and of course like sub agents can
+spawn more sub agents. Um so Raul
+basically trains the model to figure out
+like when it should spawn sub agents,
+how it should delegate things to those
+sub agents, and it learns like which
+part of the subtask it should provide to
+sub agents and uh which parts of the
+context it it should provide to sub
+agents.
+Um Raul also supports async calls, so
+you can run many sub agents in parallel.
+So I think of this as kind of a search
+process where each node is a sub agent.
+So my root node is a sub agent. Um it
+can spawn like more sub agents as
+children to tackle different parts of
+the task. And at the end, you can kind
+of aggregate uh results and context from
+um other sub agents. Uh so this is
+also kind of a search process, but each
+node becomes a sub agent, which makes it
+very interesting because um it allows
+you to like spawn many things that can
+do uh do a task in parallel and split up
+work in a very interesting way.
+And Raul also basically showed that on
+various benchmarks, it outperforms uh
+not having any um search, not having any
+delegation. So on Wu Long, which is the
+long context benchmark, um it
+outperforms uh single agent by quite a
+large margin.
+On web search, it it also outperforms um
+the single agent. And on a toy data set
+that involves like crafting things in
+Minecraft, um it also outperforms a
+single agent. So it really showed that
+like delegation and search is very
+useful um for these kind of tasks where
+you can kind of like split up work.
+Another interesting thing is that they
+showed that because you can run agents
+in in async, so if you have a search
+tree with many sub agents, you can kind
+of run a lot of them in parallel. Um you
+do get like a large improvement in wall
+clock time for things like textcraft.
+But they do also find that um when the
+problem is not so parallelizable like
+deep dive, which is a web search uh
+task, Raul actually takes a lot longer
+than single agents because it's no
+longer parallelizable and new sub agents
+depend on results from previous sub
+agents. So you kind of end up with like
+a deeper tree rather than one that is
+wide with a lot of parallelization. Um
+so it depends a lot on like how
+parallelizable your task is and uh um
+you know, depending on your needs, like
+whether you want it to be faster or or
+achieve better results, you may want to
+you know, switch strategies.
+So search is not always useful if you
+have a simple task that is uh time
+sensitive.
+Another series of work um also try to do
+a search in a in a like planner executor
+method. So a lot of these papers, what
+they do is they have an initial
+dependency graph that they create based
+on the search description.
+And you have this dependency graph that
+indicates like all the things you have
+to do.
+So you create this uh graph at the
+beginning. You dispatch sub agents or
+two calls um according to the nodes in
+the graph. And uh you also have some
+kind of dependency. So maybe one node
+requires input from another node and so
+on. So the difference here is that you
+kind of have this explicit graph
+structure. Um and this planner executor
+based framework is kind of useful
+because it exposes a priori what things
+can run together. So for example, if you
+have um a user requesting you to build a
+trip, you can kind of like decompose
+this very quickly into I need to find
+flights, I need to find hotels, I need
+to find the weather, and you can run
+these in parallel. So it gives you some
+kind of indication of like how the
+structure of the search should look
+like, what things you can run in
+parallel, what depends on the others. Um
+and it can be very useful if it's easy
+to determine this kind of uh graph based
+on the request, right?
+Uh so one example in computer use was
+this paper we wrote recently called
+multi-agent computer use. Um it takes a
+computer use task. It decomposes it into
+a directed acyclic graph. And once you
+have that graph, you can either modify
+it on the fly or you can deploy parallel
+sub agents in order to run things in uh
+at a faster rate, right?
+Um so this is a a bit of a different
+search process cuz the graph is
+determined at the beginning and you can
+modify it on the fly, but um you kind of
+have this like very structured approach.
+Um and we do show that if you do this
+kind of search process on computer use,
+you can achieve much higher success
+rates and you can achieve much faster
+results because your sub agents can run
+in parallel.
+So again, I think this is an example of
+uh problems where um if it's
+embarrassingly parallel, search is very
+useful because you can kind of like
+divide up work and aggregate it at the
+end. Um so across several long horizon
+benchmarks, you can see that Marco
+actually improves performance and also
+generally decreases uh wall time.
+Yep.
+>> How do you update the graph on the fly
+based on the feedback from a sub agent?
+>> Yeah, exactly. So depending um in this
+case, you have a manager which is an LLM
+that maintains the graph. Uh once you
+dispatch a sub agent, it might do
+something and it will come back with a
+result.
+So maybe the result is that the sub
+agent failed and your manager might use
+that to modify the graph by adding a
+node or removing a node so that it can
+retry the failed task, for example.
+Cool. And another example of this kind
+of like planner executor framework is
+this paper called Cade that was also
+done at CMU. Um and it essentially uh
+So so it's a it's a method of doing like
+multi-agent um software engineering. And
+the tricky part here is that you kind of
+have to divide our work, but you also
+have to merge them at a later stage. Um
+so you have to make sure that work is
+divided up in a good way and when you
+merge them, you do not lose any work
+that was done by sub agents before that.
+Right? So in Kate, you have this central
+manager that can dispatch multiple
+engineers. Uh so engineer is just a
+coding agent in this case and the
+manager is just an LLM, right? So this
+manager again decides like the structure
+of the work that will take place,
+dispatches multiple engineers to tackle
+different parts of the work, and it will
+merge them at the end using um some kind
+of like git merge command but also
+resolving conflicts as required.
+Um so, you know, in Kate, like
+delegation includes branching and
+merging. So you can branch many sub
+agents to tackle parallel work and you
+merge it at the end. And the nice thing
+about Kate is that because it works
+works engineering, we already have very
+sophisticated frameworks in Git to do
+this merging procedure. So that's quite
+nice.
+Um and the difference between I guess
+like Marco and Kate, I think the core
+difference is that Marco looks at uh
+partially observable computer use
+environments, um whereas Kate looks at
+uh coding environments which are in a
+Git work tree. So it's a bit more um
+observable, I guess. You kind of know
+like the full state uh of the
+environment and and what code will do
+when you execute it. Um both of them
+kind of use this like directed acyclic
+graph or dependency aware uh methods. So
+you know like what needs to happen after
+a pre after something else has happened.
+Um and I think the key idea is that in
+in both of these situations, you kind of
+want to have a way to divide up work but
+also merge them in a coherent way. So
+that's kind of like the tricky part for
+these kind of planner and dependency um
+mechanisms.
+Uh one important thing to note is that
+even though you can run stuff in
+parallel, as we've alluded to before, um
+you kind of have this thing where
+parallelism is like bounded by a
+critical path, right? So Rao showed that
+on like web search problems, you
+actually cannot parallelize it very much
+because uh future web search agents
+depend on the results of previous web
+search agents.
+Um so in that case, it's not very
+parallel because you kind of want them
+like run want to run them sequentially.
+So parallelism is also very dependent on
+the problem and depending on how
+parallel you think your problem is, you
+may or may not want to do um this kind
+of search.
+[snorts]
+Um so that's I guess essentially it for
+uh specialized uh decomposition search
+mechanisms. And I'm going to provide a
+summary of all the things that we talked
+about today and you know, we can leave
+time for questions after that.
+Um so the first thing is that I think
+search is a very uh beautiful mechanism.
+Um it's a very it's a method that has
+like spent many decades uh to allow you
+to expend more inference time compute to
+do more exploration and achieve better
+results.
+Um classically, people have applied
+search to things like games like chess
+and go or even like um trip planning. So
+for example, um you know, the the story
+is kind of like Dijkstra invented his
+algorithm because he wanted to get
+somewhere fast.
+I don't know how true that is, but um
+search is a very good way to traverse
+many, many states in a game uh game
+tree. It allows you to decide where to
+explore, so you can explore things that
+you have not tried before. You can go
+deeper into a search tree to um explore
+if it's promising.
+Many um previous search algorithms like
+the ones used in AlphaGo have this
+method of integrating the search
+feedback back into the model.
+So you have some like neural network
+that you run during training to create
+like search trees. And based on the
+search tree results, you can integrate
+that back into the model so that it
+produces better results at the next
+step. So you kind of have this like
+really nice mechanism for utilizing
+search during training time and
+utilizing self-play to train the model
+to become even better.
+Um but as we've discussed, like the
+AlphaGo Zero is actually uh the AlphaGo
+Zero method is very difficult to
+transfer to language models, and
+arguably we don't really have a good way
+um of doing like search for language
+models even today.
+Um and as we've discussed, one of the
+reasons is that for games like chess and
+go, uh it's very easy to backtrack and
+go back to previous moves. Um the search
+space is also much smaller.
+Uh but for language model agents, it's
+actually a lot harder because it's not
+really clear what a good action is in
+this case. Um it's also a lot larger of
+an action space. So vocabulary sizes of
+language models are usually a few
+hundred thousand actions and your if
+your um generated sequence is very long,
+then you know, you kind of have like
+this very nasty uh search space that you
+have to visit, right? So um for for
+these reasons and other reasons,
+transferring search algorithms from
+AlphaGo has been very difficult for
+language model agents.
+One place where search has actually
+shown some uh helpfulness is when we
+search within environments. So if you
+have some kind of environment that
+provides
+like if I execute this action, I will
+see X. Um that is a very useful signal
+and can be very helpful to do search
+when you have access to a real
+environment, right? Because they give
+real feedback.
+Um so once you receive like real
+feedback back from the environment, that
+is a very useful signal for you to do
+more and more search. Um but the problem
+is that you the problem with this is
+also that you have this cost of
+recovery. So you can't really like
+easily backtrack when you have a real
+environment, right? Um so if I check out
+a cart on Amazon, I can't backtrack from
+that. It's a very useful signal to know
+what I will get once I click that
+button, but you can't really undo that.
+So it also makes search very difficult.
+[snorts]
+Some ways that people have alleviated
+this problem of executing in the
+environment is they develop these world
+models.
+So instead of acting in the environment,
+you create a way to predict what will
+happen if you were to do an if you were
+to take an action. And based on that,
+you can uh train a model directly in the
+world model, right? So you pick an
+action, you execute the action, you do
+replanning. Um and several papers,
+including WebDreamer, have shown that
+world modeling is actually helpful uh as
+as a search process. And other people in
+robotics have also shown that world
+models are uh very useful for improving
+results while um you know, not acting on
+the real world.
+Um and lastly, we talked a bit about
+other search procedures. So RLM, Rao, uh
+they kind of have this way of like
+recursively delegating tasks. You can
+run sub agents in parallel.
+So it's this kind of like search process
+where your nodes are like sub agents. So
+you can spawn new sub agents, you can
+run them in parallel, you can divide up
+work, and you can aggregate it at the
+end. And I think it's a very neat way of
+uh doing search with LLM agents.
+Um there's also other methods of doing
+uh decomposition. So Kate and Marco have
+this way of uh creating a plan in the
+form of a graph. Um you can execute the
+plan, you can modify the plan. Um but
+you kind of have this notion of a fixed
+plan that you uh depend on and iterate
+on, right?
+And the challenge here is kind of like
+ensuring that you can merge the outputs
+of different sub agents and workers in a
+coherent way. Um so this can be
+challenging in various environments. Uh
+for code, it's quite nice because you
+have like Git and you have Git work
+trees, you know, tools that software
+engineers have used for many years to do
+merging.
+Um but it can be challenging in other
+environments like uh computer use, for
+example.
+Um so that's it for search. Uh hopefully
+this was a helpful introduction and um
+you know, I'm very excited about search.
+I think it doesn't work completely for
+LLMs, but I think there's a lot of
+interesting stuff that can potentially
+be done still.
+[applause]
+>> We have some time for questions.
+>> Yeah.
+Yeah, so the question is for the planner
+and manager models, how are they
+trained? Um I think for Kate and Maku,
+uh they were actually not trained, so
+they were just like prompted LLMs. Um
+they were prompted in a certain way to
+like produce graphs and execute
+subtasks. Um but they in in the context
+of Rao, they were actually trained with
+RL. So what you can do is you can
+actually just run this whole thing. You
+roll out the planner and it the planner
+manager workflow. At the end, you can
+get some reward for whether you did the
+task successfully or not, and you can
+use that reward to train like the whole
+workflow.
+Um Yeah, so that's I think that's a very
+good question. So the question is like
+how do you know how how do you do credit
+assignment basically, right? When you
+have um many sub agents, and I think
+that's a challenging problem. I think
+most people nowadays, they kind of like
+assign the same reward to every single
+sub agent. So you kind of assume that
+that will like cancel out over many
+rollouts.
+Right? So if if the entire system did
+something correctly, even if one or two
+sub agents did a bad thing, uh you kind
+of like back propagate the positive
+reward anyway. Um I think that is, to my
+understanding, that's how most
+multi-agent systems are trained today.
+Um probably it's not like the right way
+to things. You can also assign like more
+fine-grained rewards um based on the
+outputs of sub agents, but I think most
+people to my knowledge are not really
+doing that.
+Yep.
+>> Yeah, kind of as a follow up to that,
+um, so I guess like today we're kind of
+with Maku and LLM compiler talking about
+like more like structure and certain
+procedures, but like on the other hand,
+on the other end, is like there's just
+like people doing swarms where there
+isn't like a manager agent.
+It's just like a bunch of agents
+communicating. Do you have any like
+thoughts about which one might be better
+um for search or yeah?
+>> Yeah, I think right now my personal
+opinion is that the swarm version where
+they kind of message each other is like
+the right way to do it cuz there's a bit
+less structure and they can kind of
+decide how they want to self-organize.
+I think the problem with the swarm
+approach is that most of the models
+today do not really want to collaborate.
+Like you can see this if you try running
+a swarm. They typically like prefer to
+do their own thing, so it's challenging
+to get them to cooperate.
+So the version where you kind of do like
+a graph is a bit better in the sense
+that if you have a good graph, they have
+a very well-defined task, right? So the
+collaboration is like baked in. But I
+feel like um the collaboration thing can
+be trained for and I'm sure the next
+generation of models will be much better
+at collaborating in swarms.

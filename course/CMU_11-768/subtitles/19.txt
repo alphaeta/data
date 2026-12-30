@@ -1,0 +1,1896 @@
+So, um yeah, this this time we have a
+guest lecture uh from Valerie Chen, uh
+who's currently a postdoc at Stanford.
+Uh and previous to that, she was here a
+PhD student at uh CMU MLD and uh working
+on like human
+AI interaction, uh starting from, you
+know, code assistance to now uh now
+agents.
+And next year, she'll be at uh UIUC as a
+assistant professor. So, um I I've
+worked together with Valerie on a few
+projects and her work is always uh
+interesting and insightful. So, I'm
+looking forward to what she has to say
+today. So, uh yeah. Welcome, Valerie.
+>> Can people hear me in the back?
+Okay, I'm seeing some nods. That means
+you're actually paying attention.
+Uh okay, yeah, it's a Woah! I feel like
+I'm really loud.
+>> Oh, okay.
+>> I can also adjust if needed. Okay, cool.
+Um yeah, I'm really happy to be back and
+also share uh a lot of work I've been
+doing around human AI collaboration and
+human agent collaboration. Um
+unfortunately, I think Graham will
+realize some of the papers are ones that
+he's also authors on, so you might want
+to tune out for some of those. Um, but
+yeah, the title of the talk is
+Rethinking "Human AI Collaboration in
+the Agentic Era," and one of the goals
+is to bring some of the prior literature
+on human AI interaction and
+collaboration from the pre-agent era and
+kind of contextualize maybe how we want
+to think about, like, what's still
+relevant, what might not be relevant,
+and what are maybe new challenges, uh,
+especially as we think about how people
+are increasingly using agents.
+And so, a lot of the, as Graham
+mentioned, a lot of the work I had done
+previously was around code assistance
+and coding agents; so that'll be kind of
+a running theme through uh a lot of the
+examples that I'm here, but depending on
+what kinds of agent workflows that
+you're interested in, you can I think um
+adopt a lot of the same kinds of
+takeaways to them as well. Okay. And
+feel free to interrupt me with questions
+uh whenever in the talk. Okay. So to get
+started to think about like what do I
+mean by good collaboration, let's think
+about a case study where we have a data
+science agent and a user uh who says
+maybe they want to open a coffee shop um
+and wants to figure out all kinds of
+decisions that they might need to make
+around this investment using some data
+that they might have.
+And the agent might respond saying
+here's some high-level plan. They'll the
+data, clean it and do some exploratory
+data analysis.
+Wow, more people are showing up.
+Okay. Uh the user says, sounds good, go
+ahead. And this might be relatable. Uh
+the agent goes and does a bunch of work,
+um dumps out this like huge log of uh
+work that it has done, a bunch of lines
+of code um after a long time.
+And maybe you inspect it and realize
+there are certain assumptions that the
+agent made that should have been
+clarified with you and realizes like
+maybe a lot of this work was for
+nothing.
+So when we're visiting what you know it
+means to be like a helpful or
+collaborative agent, we don't want just
+to uh build agents that, you know, do
+all this analysis end to end and maybe
+give it to the data science to review,
+only to realize some of this is not very
+useful.
+Um it's probably doing a better job if
+we find that the final output is
+actually insightful for the user. So
+maybe an alternative workflow could have
+been uh generating part of the process
+uh for the agent to generate part of the
+process, do some initial analysis, get
+feedback from the user to verify maybe
+some of these assumptions are actually
+correct and uh tell the user how or
+verify maybe how like some of this data
+was collected.
+And then this is very easy for the user
+to check some of these uh data points
+and then allow the agent to proceed.
+Um so I think this us revisit and think
+about, you know, like we want to build
+these kinds of agents, especially as
+they're embedded in user workflows. Uh
+for this data science case, we wanted to
+be able to support how users are uh
+doing their analysis process, um help
+fully complete subtasks and also
+scaffold ways in which for users to get
+involved.
+Um and we can see that the agent is
+doing a good job if uh this process
+allows the user to give uh useful like
+domain knowledge and uh feedback to the
+agent.
+And I would argue this is not just for
+data science. This is applicable to a
+bunch of different contexts where you
+might want to iteratively work together
+with agents um for all kinds of
+downstream goals, whether for like math,
+science, um educational purposes, uh and
+finance and so on.
+So in the pre-agent era, you know, maybe
+we weren't experiencing some of these
+challenges uh because the way in which
+like it was largely a human-driven
+workflow and maybe there's this uh
+well-defined use case in which we would
+want to call the model.
+Um so users know exactly when to invoke
+the model. Maybe it's like uh some
+classification model.
+Uh and it's also really easy for me to
+verify work that the agent or the AI
+model has done because maybe it's just
+telling me what the prediction is for
+this specific case.
+Now we might want to depict like the
+current agent era as being this more
+like interleaved interaction process
+where uh user's doing some taking some
+actions, the agent might also be taking
+some actions or it's handing off to the
+agent, going back to the user for maybe
+some feedback or additional prompts. Um
+the agent's doing a bit more work and so
+on. And so these are the kinds of
+settings where, you know, you can
+imagine in each of these handoffs, you
+want the agent to behave a little bit
+differently.
+Uh and you can imagine the users
+identifying different kinds of use cases
+for the agents here and also different
+ways in which you might want to follow
+up and give feedback to the agent. Uh
+and this leads to new challenges when
+we're thinking about what are the right
+ways where people and uh agents should
+be collaborating in these kinds of
+settings. A
+and I think I want to contextualize this
+in the broader picture of things where,
+you know, I think especially as labs are
+launching new models, their really pitch
+is like, you know, these new models um
+that are kind of like standing on their
+own, but in practice, like you all,
+we're all using them in these kinds of
+collaborative contexts, um embedded in
+different kinds of applications. Uh some
+examples for coding uh here. And uh I
+guess quick show of hands. So I did some
+guest lectures last year where before uh
+some of these tools were widely used,
+but anybody here use um Codex regularly
+in your work?
+Yeah. Anybody still use cursor out of
+curiosity? Oh, okay. Some hands. Some
+hands. Um and Claude code users?
+Yeah, last year when I was doing guest
+lectures, uh a lot of I guess Daniel
+might remember.
+>> Yeah.
+>> Most people were using Yeah, anybody
+still like using ChatGBT for I guess
+coding? Uh yeah, so the world has
+changed a lot in the last year. Um and
+so I think like it's good time to
+revisit, yeah, what should you do about
+agents.
+Okay, so how do we So the talk will
+focus around, you know, three points in
+thinking about building uh language
+model agents for collaborative
+workflows. And we'll kind of like zoom
+into three different areas. The first
+is, given that we're talking about
+collaboration, we want to center this
+discussion around like how do we build
+the right kinds of interactions for
+these kinds of agentic contexts. Um the
+second, we'll think about how do we
+learn from interactions with users in
+these settings.
+And then finally, uh the most like, you
+know, human centric part of all, I think
+it's really important to think about and
+actually understand the downstream
+effects of uh long-term agent usage.
+And I'll talk about a few uh recent
+studies around this.
+Okay, so diving into the first part.
+Okay, so I want to call back to a little
+bit of prior work here uh from the
+pre-agent era and in fact go all the way
+back to 1999.
+Uh anybody who was not yet born then?
+Oh yeah. Okay, so but in fact, people
+then were already thinking about ways in
+which uh, especially this is from like
+the HCI community ways in which for
+people to work well with computers, um,
+under this term called mixed initiative
+interaction, which is defined as a
+flexible interaction strategy in which
+an agent, so it could be a human or
+computer, um, in this uh, talk, well,
+you know mostly thinking about AI models
+or agents. Um and when do each agent
+contributes uh what is best suited at
+the most appropriate time. And so you
+can see already at this time people are
+thinking about like what are ways to uh
+scaffold and build teams of humans uh or
+human and computer interactions so that
+uh the interaction is actually
+optimized.
+Uh, and so one very well-known work from
+this time was from Eric Horvitz, uh,
+this KAI 1999 paper around principles of
+mixed, uh, initiative user interfaces
+where talked a lot about, like, this is,
+uh, Microsoft Outlook from back in the
+day, um, and how to time, uh, different
+interactions with users based on, maybe,
+information that you might know about
+the user, uh, and, uh, the kinds of,
+like, ways in which they might schedule
+appointments, um, and things like that.
+And so this is of course pre, you know,
+language models and like agents as we
+know it. Uh but you can imagine this is
+kind of like the early precursor of like
+um personal assistance uh or that that
+people are very much trying to build
+these days.
+And in particular from uh Eric's paper,
+he talks about a bunch of different
+principles in which uh we should think
+about when building these kinds of mixed
+initiative user interfaces, um ranging
+from the kind of like early stages of
+interactions where you want to
+understand the user's goals to uh the
+actual interaction phase and um so on.
+And would also recommend this Stanford
+course where I stole this slide uh where
+there's also more uh relevant slides
+around human centered LMs and human AI
+interaction.
+And follow up work, uh, in 2019 actually
+took some of these principles which
+weren't really justified or grounded in
+actual, um, user studies or products
+like, and, uh, proposed sort of like
+separating them into different, uh, like
+categories around like what to goals to
+think about, like initially during the
+interactions with users, maybe when the
+AI is wrong, um, and what to do over
+time. And really refine this list by uh
+getting actual users involved um across
+a bunch of different product categories.
+So they had participants um all across
+Microsoft uh give feedback um on these
+different guidelines uh based on the
+kinds of products that they were working
+on and maybe how they would want to
+scaffold um human computer interaction
+into them.
+And so they got feedback uh from these
+users across what is what are uh aspects
+that might or might not be relevant um
+as a way to refine how they uh define
+this guideline. And then also the
+clarity of like these different
+statements as a way for like if people
+want to build human AI interaction going
+forward, um which I think includes human
+agent interaction, like what are these
+uh guidelines that we should be thinking
+about? And so this kind of like the
+whole protocol uh that they followed.
+And so uh it it because become this like
+seminal work that um a lot of like HCI
+folks kind of look towards when thinking
+about building uh interactions with AI
+systems.
+Now kind of like zooming forward in time
+and thinking about the current agent
+era, we want to kind of revisit like
+whether or not some of these uh
+guidelines are still relevant uh for us
+today.
+Um so I wanted to do like a super quick
+poll. Uh if people have their phones and
+can scan the QR code, you can also just
+go to like this link here.
+And in theory, this should update live
+as you vote.
+And I want to understand based on your
+usage, and you might be using agents for
+things beyond just coding uh agents.
+What are ways in which current agents
+need to improve the most? And I'll give
+people like a second or two to get like
+the link and vote.
+And you can watch the bars move.
+Does anybody have any issues voting?
+How do I
+Can I get rid of this?
+Yeah, once the bars kind of stabilize,
+then we can discuss what the results
+look like.
+Okay.
+Seems like most people are done voting.
+Oh, no. Still moving.
+Okay. I think we can see we got here.
+So, with 76% of uh people clicking
+accounting for uncertainty in user
+goals, uh 55
+um percent better retaining recent
+interactions. Oh.
+Some people still voting. Um reducing
+the cost of incorrect guesses and
+supporting interaction to refine
+results. Um as you can see, these are
+all distilled from the original 1999 and
+more recent 2019 uh guidelines and you
+can see that they're still very much uh
+relevant for people nowadays. So, um I
+guess my pitch to you is if you are
+thinking about building um any user
+facing tools for agents that maybe these
+are uh or or doing research around it,
+these are some of the like, you know,
+issues that very much still persist
+today.
+Um and we'll talk about maybe some of
+the work that I've done uh kind of
+around uh these um
+needs as well.
+Okay. Is anybody surprised by the
+results?
+No?
+Okay. Let's go back to the actual
+content.
+Um so, I think a lot of the different
+guidelines that you uh just voted on
+earlier map to different parts of the
+interaction uh sort of like diagram that
+I have here with the user. So, uh before
+um you actually hand off to the agent,
+there are things that you might want to
+consider such as the uncertainty about
+the user's goal and this seemed to be um
+yeah, kind of like the top uh
+top like issue um for many of you guys.
+And
+these are sort of like represented in
+both like Horvitz and Amershi at all um
+in terms of appropriately scoping um the
+tasks that the agent is doing, as well
+as making clear to the user what the
+system can do and how well it can do it.
+Um while the agent is actually doing
+work, um there's a lot of uh the the
+relevant guidelines are around um
+attention and timing, also having users
+intervene to maybe terminate work that
+the agent is doing, uh as well as
+showing potentially contextually
+relevant information and allowing users
+to efficiently invoke or dismiss um the
+agent to to give the um handoff back to
+the user.
+And then finally, like when you're
+actually reviewing work that the agent
+has done, um you want to consider maybe
+the cost of uh poor guesses and how you
+can actually refine the results. I think
+this was um another sort of like pain
+point from a lot of uh you all in terms
+of how do you continually learn uh
+through additional observations and also
+like reducing costs of incorrect
+guesses.
+Uh and yeah, this also um maps really
+nicely to some of these guidelines
+around like efficiently correcting the
+agent and making it clear uh why the
+system did what it did.
+Um and I want to also kind of like make
+clear, you know, some of these uh when
+we're comparing like, you know, the
+guidelines from 2019 and today, maybe
+there are still some differences though
+in the ways in which we're assuming that
+the AI system we're working then versus
+like now with agents. Um before we have
+this like predefined service, um but now
+like we have additional challenges with
+articulating goals and constraints. So,
+um I think as evidenced by your
+responses, there's particular focus in
+maybe uh some of these goals when we're
+actually building agent systems today.
+Um during the
+actual like interaction with agents,
+before you can just um wait for a
+prediction, but now we actually might
+want to monitor progress or interrupt or
+work that the agent has done. Um and
+finally, uh after the agent has done
+work, instead of just accepting or
+overriding uh some model prediction, we
+actually need to check the outcomes and
+potentially request some follow-up work.
+Uh and so we'll talk a little bit about
+in each of these phases, um what are
+ways in which we might want to design
+interactions around them. And one of the
+pitches that or directions that I've
+been thinking about is how do we move
+from more reactive systems to proactive
+ones where uh instead of just waiting
+for um a user to give a prompt and
+waiting for a model to respond, uh how
+can we reframe interactions with these
+systems to kind of tackle some of these
+goals as like taking advantage of the
+context that we might have uh and
+learning when we should or deciding when
+we should show something to the user and
+what to show.
+And especially now with agents, there's
+a lot of very relevant context that we
+might want to draw from, whether it's
+the user's prompts, prior sessions, and
+also uh relevant code that um at least
+in the coding agent context that we
+might want to look at.
+Uh and first, I'll briefly talk about
+one work where we actually look at how
+we can better um take advantage of this
+to get more information about uh what
+maybe what the user's goals and
+constraints are.
+And so take this example where maybe the
+user wants to create a website uh and um
+the agent says, yeah, I'm happy to do
+this and it does a bunch of work
+instantiating this website and uh tells
+you now like I made a website about some
+shopping guidance. Um I don't know if I
+want a website for shopping and I say
+like you'd spent all this time producing
+a bunch of like useless things. Um in
+contrast, maybe what I would actually
+want the agent to uh do is after I ask
+this um give this request of making a
+website, uh the agent will consult some
+information that it already has about me
+and refine this prompt uh and ask like a
+follow a relevant follow-up question
+question saying, do I need to build your
+academic website because it knows that
+uh I am going to be a professor and I'm
+not like maybe necessarily interested
+like building a shopping website. Um and
+so this is a way that the agent can
+proactively intervene on like the user's
+prompt as a way to refine and to help
+articulate the goals um beyond just like
+going ahead and doing the work uh and
+and waiting for the user to correct it
+um, you know, 30 minutes later.
+So how do we actually do this in this
+work? Uh we basically build a um uh in
+what we call a theory of mind agent that
+augments any uh sweet agent and where
+the sweet agent can consult the theory
+of mind agent um if the it believes that
+the user instructions are unclear.
+And in particular, once we have some
+context about what the initial user
+prompt might be, um the theory of mind
+agent can uh check out what the it knows
+about the user um in this sort of like
+hierarchical format, which has
+information about the overall user
+model, different sessions from the user
+prior as well as uh information about
+the raw previous session and get
+relevant information such as um I guess
+I'm not a professor yet, but uh knows
+that I will be a professor and then um
+refines this prompt uh for the sweet
+agent to say that um I will be working
+on a personal website and maybe like
+provide additional information about how
+I would prefer to uh communicate.
+Um and so this is a way that we can
+leverage uh memory that we have about
+the user as a way to better help the
+agent articulate the goals that um the
+user might have.
+And importantly, like once we have these
+new kinds of interactions with the user,
+we want to also update uh this memory
+and with the new conversation in order
+to account for maybe new preferences,
+goals or constraints that the user has
+had. Um so we build in this additional
+like sleep time capability uh which is
+very much um uh I guess inspired by uh
+this work on sleep time compute. And if
+folks have seen uh this like more recent
+Anthropic blog post that came out the
+other day, I think it talks a lot more
+about the same kind of like um
+anticipating sort of uh through this
+like agent memory like what uh are ways
+in which you can better interact with
+the users.
+And like with uh this work, we actually
+uh got a bunch of developers to use this
+uh in the wild during their day-to-day
+workflow um and saw that uh by having
+this like augmented theory mind
+component, like people were more likely
+to uh accept the sort of like prompt
+rewrites that the uh agent did.
+And there's some sort of I guess like
+information that we uh qualitative um
+responses we got from users saying that
+it like helped like write out rules that
+uh they already previously had in
+previous conversations.
+Um and we sort of see that like this
+agent was uh the most useful when the
+user query might be a bit
+underspecified, but there was still
+relevant prior context that you could
+draw from.
+Um but if the query was too vague, this
+might still be very challenging at least
+for this particular uh implementation of
+the like Tom agent.
+So that was a little bit about um how we
+can think about uh better interactions
+for articulating goals and constraints.
+Um I was also wanted to briefly mention
+some work where we think about like
+during the actual uh interaction how we
+can uh proactively uh interact with the
+user.
+And this was work done uh with JetBrains
+and I guess I'll show the picture on the
+next slide um where we think about like
+providing proactive suggestions both
+while the user is actively working on
+the code as well as when they have um
+already finished the code and like
+providing suggestions where they're
+doing code reviews. And this is uh yeah,
+done and sort of like built into the
+sort of like code editor called
+JetBrains JetBrains Fleet.
+Um and we do this like longitudinal
+five-day study where we had people uh
+interact with um this kind of tool uh
+for five days collecting a bunch of
+different interactions and intervention
+points, as I mentioned, like uh while
+people were actually working, as well as
+during this code review process.
+Uh and we
+see sort of this um kind of like uh
+engagement by these two different kinds
+of interventions, both the ones that
+were um during when people are actively
+uh building on code versus like doing
+the code review. And you can see that
+trending over the five days, people
+tended to interact with more of these
+like suggestions uh when they came
+during the like when people are done
+with the the code part, uh indicating
+that maybe there is this like important
+timing aspect uh when you're working
+building thinking about building these
+kinds of proactive interventions uh to
+improve uh AI interactions with users uh
+in their like workflows. Um overall with
+this, like we also saw like, you know,
+pretty strong like system usability
+feedback from users where uh this kind
+of system was like very uh quick to
+learn and easy to use um as would be,
+yeah, something that they would continue
+to use often.
+Uh so I guess like this kind of wraps up
+like the first section where we're
+thinking about how do we optimize
+interactions and like in summary, uh I
+wanted to convey that like you the
+guidelines even from the pre-2000s of
+around human-AI interactions are still
+super relevant today, um as you all sort
+of voted on in the poll.
+Um but there's different kinds of
+challenges that will emerge as we're
+thinking about building good human agent
+interaction uh and uh as we're thinking
+about like how uh the agent workflow has
+changed from, you know, the pre like
+2019 days like proactive uh AI is one
+way to think about improving um how
+people are interacting with agents, but
+still needs careful design.
+Okay, so I want to shift gears and talk
+a little bit about how we learn from uh
+Yeah, go ahead.
+>> I have a quick question.
+>> Yeah, go ahead.
+>> Interesting we said before the sleep
+time for you.
+>> Yeah.
+>> How's that different than like just give
+all your computers like context to like
+a model or agent and let it be once?
+And how's that different in like sleep
+time?
+>> Uh in in our particular instantiation?
+>> Yeah.
+>> Yeah, so I guess like in our case, like
+we want to explicitly model things about
+the user, not just like everything maybe
+that the user has done. So especially
+like user's preferences, um kind of like
+creating like a user profile of sorts.
+Uh and so capturing things like maybe
+how the user might prefer to interact
+with the agent. Um for example, maybe we
+saw in like different user profiles that
+some people prefer uh like constant
+interactions. And so that's something
+that you can kind of learn and like
+store explicitly rather than uh like
+trying to infer that from across a bunch
+of sessions. Yeah. And whereas other
+people they're like uh for mine, the the
+profile learned that I really like
+direct communication, so I want like no
+fluff um when the agent is talking to
+me.
+And which I think I guess personally I I
+resonate with. So I was like, wow,
+really knows me. Um okay, so yeah. Oh, I
+guess I didn't repeat the question,
+which was how
+>> Yeah, I understand. Basically you're
+like
+>> Oh sorry, I meant repeat it for the
+video. Oh recording.
+>> Oh. Sure.
+>> Which was uh around like what's why not
+just give the entire user context?
+Yeah, and instead of doing the sleep
+time thing.
+Okay. Kind of like set of my face.
+Okay, so I think uh some of the previous
+section talked a bit around um what to
+do initially and during the interaction.
+Um but over time, we actually might
+collect some information from the user.
+And so, I wanted to also talk a little
+about how we might consider um improving
+interactions with agents uh once we have
+some feedback from users.
+Uh,
+and in the sort of going back to this
+pre-agent era photo, um,
+folks might be very familiar with, like,
+RLHF, where we can collect a bunch of
+user feedback around, uh, different
+kinds of responses. And I can, eat,
+pretty easily give, uh, feedback on, you
+know, which maybe, uh, chatbot response
+I prefer for, uh, you know, a given
+prompt.
+Um but I think with agents and the move
+towards actually wanting to complete
+tasks with agents, this becomes
+increasingly difficult. And so, instead
+of just checking out to sort of text
+responses and prefer deciding which ones
+I prefer, what I actually care about is
+maybe, uh, looking at two different
+trajectories of interactions with agents
+and figuring out whether or not, uh,
+interacting with one version of the
+agent helps me get to my goal of let's
+say, doing this uh, coffee shop, um,
+analysis, um, faster or better or
+whatever the user might, uh, determine,
+um, versus, a, interacting, um, in
+another way with an agent. So, in this
+example that I gave at the like very
+beginning of the talk, I probably would
+prefer the agent that is uh actually
+giving me um helpful intermediate
+feedback rather than like doing a bunch
+of work and then like giving me this
+like huge dump of information at the
+end.
+Um but the challenge is like it's really
+hard to assess these two versions of
+agents because I would need to actually
+interact with both of them uh and wait
+for like both processes to finish.
+And I think another so this kind of
+shows that like when we want to um
+assess or like improve collaboration and
+learning from feedback, this actually
+requires like going through this like
+multi-turn interaction. Um but
+oftentimes when we're looking at these,
+like we won't actually necessarily
+provide explicit feedback from users.
+Uh and so prior approaches have looked
+for other proxies such as, you know,
+just measuring like task completion with
+some unit tests, um using some LLM as a
+judge, but there might be some issues
+with that.
+Um but I want to talk about some work
+where we actually look at the uh
+interactions itself, um and to get some
+additional information about uh how
+useful this like trajectory was from the
+user.
+And so this is a case where we were
+thinking about uh how do we actually
+optimize agent designs um when they're
+actually deployed to users.
+And in particular, this might be really
+challenging because uh you know, there
+are different moving parts with a coding
+agent. And so is it that we want to
+change the language model, um how we're
+storing the memory, uh maybe like
+different reasoning and planning
+strategies and more.
+And we want to understand like for
+users, not just for things like passing
+test cases uh or something else, like
+what actually is having some bigger
+impact on uh downstream user
+satisfaction.
+Um so in this work, we propose this
+framework where we can efficiently
+compare agent designs. Uh and let's say
+we want to uh test out two different
+agent designs and understand whether or
+not people prefer one or the other. So
+let's say like if new model comes out,
+should we be changing um our agent to
+use one model versus another uh in our
+uh setting. So in this framework, we
+have this two steps. The first is we
+have assuming we have some model that we
+can predict the user's rating. Uh and
+then we have the second step, we want to
+compute this like effect size between
+these two different designs uh using
+said model and combining it with um the
+interactions that we have, of which some
+might be explicitly labeled by users and
+other ones that are not.
+And so first I'll just walk through uh
+how we would do this um assuming we had
+some model.
+And to do this, so let's say we have um
+a bunch of data, some of which is like
+explicitly labeled and given uh with
+feedback from the user, x i, y i, uh as
+well as some set other set of uh
+conversations or trajectories where
+maybe the user did not explicitly give
+feedback.
+And we can frame this as a direct, uh,
+application of prediction powered
+inference where we, um, compute this
+estimator for some given, uh, design
+given the, uh, labeled instances with
+some correction term that takes into
+consideration both the,
+uh, the, the, the set of trajectories
+where we have labels from users as well
+as the ones that we don't. And uh we can
+compute this like estimator that
+combines the difference between these
+two different designs of like how
+satisfied a user is and compare it to
+like a more naive baseline where we're
+just explicitly using the labeled
+example or labeled uh feedback from
+users.
+Now, maybe the more interesting question
+is in these kinds of agent interactions,
+how do we actually um get such a model
+that can help us predict the user's uh
+downstream ratings?
+And a challenge is uh this sort of like
+whole trajectory is like um a pretty
+complex object once you actually take
+into consideration uh all of the um
+information that contains like the
+actual the agent's actions and
+observations uh as well as all of these
+different user messages.
+Um and so in this work, we propose to
+extract a bunch of features from said
+trajectory including, you know, how many
+messages that the user might have sent,
+um some information about the work that
+the agent has done, such as maybe the
+agent has failed to test code. Um also
+information about the user sentiment to
+kind of uh create this like lower
+dimensional um set of features from this
+like high dimensional trajectory.
+And then we train a small classifier on
+uh or prediction model on this to be
+able to um identify maybe what the
+user's prediction would have been.
+And we see that like by extracting said
+features and training this model, we can
+actually get better correlation with the
+actual user's ratings uh as compared to
+just giving this whole trajectory to a
+LLM as a judge.
+And we actually deploy uh this um
+framework on OpenHands, which I think
+there was already a lecture on it, so
+everybody knows what it is. Um I don't
+have to explain like how cool OpenHands
+uh is and how many users there are. And
+I was told by Graham yesterday that
+there are now more users um than when I
+was running the study, uh which is
+awesome.
+And I guess as an overview of who was
+actually captured in um this study,
+which ran over the course of a few
+months um on a bunch of different users,
+you can see that people are working on
+all kinds of different programming
+languages, natural languages, and all
+kinds of different tasks. And the thing
+I wanted to draw attention to is that uh
+people actually sent like a meaningful
+number of messages when working with the
+agents uh in these trajectories. And so
+it's not just uh people giving a prompt
+and like leaving to do other things.
+They were actually giving feedback, um
+providing relevant information that we
+can extract um when we're trying to
+predict the user's sentiment.
+And as the sort of like TL;DR of this
+result, we can see that uh agent design
+um does have uh important impact on the
+user's experience. So um first we see
+that changing the model itself has like
+the biggest effect, like a 6 to 8%
+difference in users' ratings. Um but
+even something as simple as like how the
+agent was planning also seems to have a
+smaller uh but still significant effect.
+And one of the in more interesting
+things, especially now given many of my
+friends who are software engineers and
+are being token limited, uh, is, uh
+that, they when we were running this,
+one of the experiments we tested was
+whether or not reducing the amount of
+memory that we were keeping in context,
+um, had a significant difference and I
+think we truncated, uh, memory by about
+like a third and didn't observe any
+significant difference in terms of
+downstream user ratings. So people
+didn't really observe um any difference
+uh at least in terms of their
+experience.
+And just to go back to these two
+different estimators that I mentioned
+earlier, we can see that uh by using our
+framework, we can reduce the uh
+confidence intervals by up to 40% uh
+while still uh remaining faithful to
+this like naive baseline that I proposed
+earlier.
+And in follow-up work, we also thought
+about whether or not we can use some of
+these interaction signals uh to um not
+just optimize the harness that uh people
+are working with, but also for training
+um other models. So assuming we had
+these uh all of these different real
+world user agent uh interaction um
+trajectories and segment them into uh
+different units of work.
+And we can basically frame this as a
+semi-supervised problem, uh, where we
+have, uh, in all settings, uh, or
+interactions, um, the use, sort of like,
+rubric features that I was talking about
+earlier, as well as other signals, uh,
+from users, such as whether or not, um,
+the code survived, uh, over time, um,
+whether or not this pull request was
+actually merged or closed.
+And then we can train a critic model uh
+to like jointly predict like um both the
+dense and like sparse outcomes.
+And we in a number of different ways
+show that by doing so and leveraging
+these kinds of interaction features, uh
+that we can actually improve how useful
+this critic model is.
+So the first is in predicting real world
+success like compared to using uh the
+like synthetic traces, um we can see
+that by augmenting with real world ones,
+like you can we can do better with uh
+predicting um code survival.
+And also when compared to doing this
+like best of end strategy and solving
+tasks uh like from Sweetbench, um by
+using our critic we can do uh achieve
+like higher um rates than just randomly
+selecting one of the outcomes.
+And then if we want to use this kind of
+model to do early stopping, um this
+would also reduce the amount of like
+effort that we expend uh doing so.
+And I guess like if you're like, oh I
+this is um I want to see examples of
+this like in the real world. Um I also
+remember reading this uh blog post from
+Cursor that I think is was pretty cool
+in terms of how they were actually um
+improving their composer model through
+real-time RL, specifically leveraging
+the kinds of interaction traces from um
+actual Cursor users. Uh, of course, they
+don't talk a lot about like what is the
+actual, like, reward, um, uh, like
+design itself. But I think the kind of,
+like, relevant part of the blog here is
+that, um, they collect all of these, uh,
+tokens from user interactions of, like,
+how people are interacting with, like,
+the current model checkpoint and, um,
+just actually distilling them into
+different reward signals, uh, and
+adjusting, um, this, like, new, new, uh,
+checkpoint, uh, based on these kinds of
+implied user feedback. So uh I guess
+this is more like at larger scale uh
+showing that there's um a lot of useful
+information that can be derived uh from
+uh kind of like the implied or the user
+interactions uh themselves.
+Okay, so the TL;DR of this section is
+that um when we're actually thinking
+about learning from user interactions,
+we want to make sure we're thinking
+about how do we actually uh frame this
+towards uh task completion and we're not
+just trying to collect what people are
+preferring in the moment. And, uh,
+there's a lot of, like, value still, I
+think, in exploring how we can actually
+leverage, um, the interactions that, uh,
+of people with agents, given that, um,
+there's actually a lot of information in
+them and they can be used, uh, both for,
+like, optimizing, like, the harnesses
+that we're using as well as, um, the
+models themselves.
+Any questions? Always I'm going to go
+on. Okay, so um I think one of the like
+last sections I want to talk about which
+I think is also um exciting and
+hopefully interesting uh to people to
+actually think about is how do we
+actually think about understanding the
+downstream effects uh of broader agent
+usage.
+Um and I think this requires us to go
+beyond just autonomous uh you know, task
+completion metrics. So, of course,
+webench has been very popular uh when
+we're like reporting how well different
+models are doing. Um more recently, you
+know, scaling up the kinds of tasks to,
+you know, replicating like a full uh
+program. Um but I think we need to also
+think about like what's the sort of like
+user side of things in terms of what are
+the effects of more uh autonomous
+systems.
+And just wanted to briefly overview some
+of the findings here to motivate the
+next set of studies, uh, where in this
+work, when first agents were becoming
+more popular, we were looking at, um,
+how does, like, increasing automation uh
+affect users' workflows and thinking
+about questions around, like, user
+productivity and, uh, subjective, uh,
+responses of user experience.
+Uh and the TL;DR is that we're seeing
+maybe unsurprisingly that people are
+able to complete more tasks when
+interacting uh with agents compared to
+previous kinds of coding assistance and
+doing so potentially with less effort.
+However, uh when we're asking them to uh
+rate a number of different things, one
+of the biggest challenges is
+understanding work that the agent has
+done uh compared to uh like copilot type
+of outputs.
+And you can see that, like, on most
+things like such as cognitive load, um,
+ability to accomplish new tasks most
+people strongly agree that using agents,
+uh, at Least in this case was Open Hands
+is, um, a lot more useful, but, uh, this
+is not kind of like an Open Hand
+specific ;issues more generally with
+agents. Um this kind of understanding
+piece has been pretty uh challenging.
+So in follow up where we actually done
+uh did more work to actually try to
+quantify this impact on understanding uh
+and through a whole um study design that
+I'll kind of walk you through.
+And in the first step, we divided users
+into two different categories and we're
+uh having everybody kind of complete the
+same kind of task, which is building
+websites.
+And the first group is using a more
+agent workflow and the second one we
+explicitly handicap giving them only a
+chatbot uh that um produces high level
+syntax and force the users themselves to
+do more of the effort to write the code.
+And then we after they, you know,
+complete the task, uh we have some
+comprehension tests that actually uh
+evaluate how well they are understanding
+the work that they did with the agents.
+And how do we actually do this? Uh so
+this can be a bit difficult given that
+um prior work, which is actually more
+from the learning sciences when they are
+uh trying to assess users understanding
+use like a a fixed set of questions or
+flash cards uh as a way to test how well
+people um are understanding. Uh but this
+wouldn't actually work if we want to
+assess how well people are understanding
+work that the agent has done because we
+want to see um people are writing
+different kind of code uh even to solve
+the same problem. So you have to
+customize it for individual users. And
+uh so our way around this is we get
+agents to generate custom questions um
+to be able to assess people's
+understanding.
+So we take the user's code as well as
+some fixed set of templates that are
+based on prior work uh and ask an agent
+to generate a bunch of um personalized
+questions from users.
+And we do, uh, we have like a number of
+different kinds of question types,
+including asking people to verify
+whether or not they remember, um,
+certain kinds of functions are existing
+uh; which implementation corresponds to
+the one that they actually did; as well
+as, maybe, more uh useful ones, is like
+what are the goal or purposes of
+different snippets of code.
+And then there's a sort of second piece
+of comprehension that has also been
+studied in prior work, which is more
+about how well you can actually build on
+uh this code. And so we um have people
+actually in this uh second portion of
+the study extend uh the original code
+that they wrote to um try to tackle a
+few more requirements and to do so only
+with um the like less uh capable
+chatbot.
+And so the findings are as follows. We
+see that uh replicating this um previous
+study, which was done much earlier, that
+uh of course people are um solving more
+tasks by having um working with agents.
+Uh but when they're actually presented
+with these comprehension questions, you
+see with the chat in the blue and uh
+agents um are in the red, that like
+there's um a decrease in significant
+decrease in comprehension or ability to
+answer these questions uh in the agent
+setting.
+Now when we're actually thinking about
+the extension side of things, we might
+have been surprised to see like, oh,
+agent users were better at uh extending
+the code. And in fact, this was only
+because they had maybe slightly um
+better code to start with.
+Uh but once you actually calibrated for
+that, uh the we still we again see this
+decrease in terms of ability to extend
+the task um with the agent's uh setting
+versus the chatbot setting.
+Yeah.
+>> Do you normalize for for initial ability
+of a person who writes code? Like for
+someone who's super into
+>> Yeah. Okay, so just now that I remember
+to repeat the question is do we
+normalize for initial background
+ability?
+Um yeah, so we have some initial uh
+additional analysis. So we collected a
+bunch of background information from the
+use uh the participants um and we added
+that those as additional features in
+like the regression and we didn't see
+that had like a huge difference at all.
+Um and also all of the people we
+recruited were from the same like
+population of students, um like from the
+same course. So I think they had more or
+less the same background. Um but yeah, I
+think it would be interesting to do like
+more studies with, I don't know, more
+senior developers versus like students
+who are just starting out and then kind
+of like assessing like these kinds of
+differences.
+Okay. More questions. Um oh, yeah.
+>> Another question.
+>> Yeah.
+>> So
+I I'm wondering about like
+does does this mean that the agent wrote
+essentially like twice as much code as
+the user writing the chat?
+>> Um in terms of lines of code?
+>> Like like like yeah, possibly.
+>> Um that's a good question. I think we
+have that in the paper. I don't remember
+the number.
+>> The reason I'm asking is because if you
+look at like the percentage of
+comprehension questions
+>> Yeah.
+>> Like it's possible that the people who
+had the agent write it actually
+comprehended more code because if you
+multiply like 2x the volume
+>> Uh-huh.
+>> by the percentage of comprehension
+questions they were able to answer, then
+maybe they actually were able to
+comprehend more. It was just that
+like there was more code that needed to
+be comprehended, so they they failed
+more often.
+>> Oh, oh, oh, in terms of to explain this
+>> So multiply graph one by graph two. It
+seems like
+>> So we haven't committed this paper to an
+ACL, so we might be able to include
+this point. [laughter]
+Yeah, that's interesting.
+>> And this is very very interesting. Yeah.
+Like might be worth thinking about.
+>> Yes.
+Um, actually maybe it relates to uh will
+come on this slide, which is when we
+actually dig into the actual code and
+like data or interactions themselves, um
+like what the users were prompting and
+also the code that like the agent or
+chatbot had written. Um, we see that
+like uh higher comprehension is better.
+People who tended to turn, um, the like
+requirements into actual syntax, uh, did
+better in terms of the final, like, or
+there are different kinds of strategies
+that, like, made, um, the like user not,
+like, impacted downstream user
+comprehension including, like how hard
+they tried to prompt the agents, um, how
+much they actually read the code, such
+as, uh, whether or not, um, they just
+auto accepted everything, um, versus,
+uh, checking each individual thing. And
+then maybe relevant to Graham's point is
+um how much code was actually written.
+And when there was uh more lines of code
+in our regression, we found that this,
+um, negatively impacted uh
+comprehension. As well as like if there
+were a ton of comments which I assume
+agents would more likely generate those
+it also uh was impacting, um,
+at least had some correlation with
+people's downstream uh comprehension.
+>> Where Where is the answer key for here?
+>> It's a good question.
+Um
+I think it's something to do with the
+like complexity of the code. I know we
+looked at some like prior software
+engineering metrics. Um I'm not exactly
+sure how it's calculated, but I know we
+like tried to include some of those uh
+in the analysis.
+Yep.
+Um but also would recommend checking out
+the full paper, which is on archive.
+Okay.
+Um and wanted to connect these findings
+about human understanding also with uh
+another very related paper that just
+came out where we show that like when um
+code is very complex, this actually
+hurts like the downstream impact on
+agent performance as well.
+Uh and so we're comparing like uh on
+these two axes, I'm showing one which is
+um different kinds of tasks on the Y
+axis.
+I'm looking at the difference in resolve
+rate between when we're asking agents to
+build on agent written code versus human
+written code. Uh and across all of
+these, we're seeing that agents are
+doing worse when uh when building on the
+code when the agent wrote the version
+compared to humans.
+Um and we actually dive into like why
+this kind of happens. Uh there are sort
+of two reasons, which the first is that
+just much more lines of code were um
+being added. Uh but more importantly,
+maybe why these additional lines of code
+are making it or are are impacting uh
+task completion in these sort of like
+follow-up task is oftentimes we're
+seeing in these additional lines of code
+that they're uh un kind of oops.
+Pressing the wrong button. Uh
+unnecessary um code around maybe
+checking whether or not the input was
+valid or potentially error handling that
+was not necessary. And when we're
+building on it in follow-up code, uh
+there uh it might not have been properly
+handled and tended to trip the agent up
+in terms of whether or not this is
+something that actually is useful, but
+is like kind of a relic of the first set
+of code.
+And I think, like, this um sort of deep
+dive into understanding um becomes
+important. And, uh, you know, one that,
+like, especially for folks who are
+building agents, is very important
+because, like, as, uh, companies and
+when, you know, new students are, uh,
+going, um, and finding jobs, like
+they're increasingly seeing that, like,
+these kinds of AI skills whether it's
+for software engineers, but even folks
+who are maybe not necessarily explicitly
+doing software engineering jobs, um
+having this, like, level of fluency and,
+um, ability to work with AI is really
+important. But uh there's kind of this
+open question around like how do we
+actually like build um this kind of uh
+you know, like good skill of like
+working with um these AI tools.
+And one of uh one a much setting um
+which is a very like, I guess
+increasingly growing job is uh that of a
+forward deployed engineer. So you're not
+explicitly doing software engineering,
+um but you're more so like working with
+um different kinds of customers to get
+uh AI tools integrated into like their
+uh business. And that's sort of like the
+whole like job of a forward deployed
+engineer. Um and just wanted to like
+preview a work that is actually not yet
+on archive, um but will be, I think
+hopefully soon. I was originally told
+that it would be on archive by the time
+I gave this lecture, but it didn't
+happen. Uh so, um maybe I'll just like
+preview their results, which uh
+basically we want we're we ran this uh
+month-long study where uh students were
+like computer science students whom
+we're probably we're recruiting to try
+to get at least uh four deployed
+engineering jobs. Um we gave them access
+to agents in order to help them learn
+how to um basically you do all of these
+kinds of uh skills.
+And so basically we assign them to two
+different conditions where they either
+work with uh Codex, as many of you do,
+um or Claude Code, which also many of
+you use, and do all of these different
+um modules and tasks based on real world
+uh FD kind of like goals.
+And it's basically sort of like self um
+learning. Uh there's no sort of like
+formal instruction. They um are just
+working with agents on all of these
+kinds of tasks and we have like this pre
+and post assessment that are kind of
+grounded in kind of like real world FDE
+tasks to see whether or not based on
+learning with agents that they ended up
+um doing better in this post assessment.
+And I guess the like incentive for
+people participating in this study over
+the course of the month, of course they
+were getting paid, is that they also got
+some referrals to companies, um, for,
+for like real jobs, and, uh, yeah, so
+people were wanted to like kind of
+follow through with this whole month,
+um, study.
+And we, this is the like summary of the
+results that we found from this work,
+which like basically we're comparing um
+these two conditions of Quad Code and
+Codex, where uh on a bunch of skills
+that uh four FDEs that like we were um
+that these companies expected them to be
+able to do, which is like working with
+customers to get the relevant um
+requirements, like prototyping um a tool
+to show that uh you can actually um
+integrate in AI and like also present
+the work that you did.
+And we do see a difference between uh
+Quad Code and Codex, though uh in both
+that um the Y-axis is the gain between
+the pre and the post assessment. Like
+there is improvement uh using both kinds
+of agents, uh but surprisingly maybe
+more uh using Claude code than Codex.
+So, I don't know if this makes you
+revisit which uh agent you should be
+using in your workflows.
+Um and but when we aggregate all of the
+student sort of uh assessment scores um
+across pre and post like at the
+beginning of week one and week four, uh
+you can see that just uniformly
+everybody improved um by like basically
+sitting down and working with AI.
+And I guess maybe the fun example here
+is that uh you know, you can have really
+outsized uh improvements with AI agents.
+The person who was scored the lowest in
+the like pre-assessment who basically
+didn't know how to use agents at all, um
+ended up being the person who was like
+the highest scoring in this like post
+assessment after a whole month.
+And I wanted to dig a little bit more
+into how Yeah, go ahead.
+Sorry? Oh.
+That's a great question. Um I don't know
+if we've like fully dug into all the
+results, but yeah, when the preprint is
+out, I'll make sure this result is in
+there.
+>> Yeah.
+>> Yeah, so I I guess one one potential
+caveat here is that like uh we
+Oh, no, you're good. Um the both pre and
+post assessments is like just one task
+and so uh it's not like we're uh there's
+there's certainly noise per student.
+Um and so I guess like yeah, they went
+down, but it's not clear if they like
+maybe just stayed the same. There's also
+I think a amount of like how much did
+they actually try to learn um across
+this like course of one month? Like we
+don't force them to like of course they
+submit every task, but maybe they didn't
+really try hard and then so they happen
+to do better in the pre then just like
+happened to do a little worse in the
+post. Uh yeah.
+Not sure. Okay.
+But I guess uh uniformly when we kind of
+dive into like how people are actually
+using agents between week one to week
+four.
+Uh in terms of their like reported
+familiarity with agents, we saw an
+increase uh in score across both kinds
+of coding agents.
+And uh when we actually dug into the
+different kinds of ways in which they
+were working with agents, whether it's
+like mostly or working on the tasks,
+whether it's mostly doing it on their
+own or with the agents um or in like
+some combination of the two, we see that
+like between week one and week four,
+this like growing share of tasks that
+were um kind of in this like uh middle
+uh aspect where it was like a shared um
+collaboration uh but mostly human led
+and also some increase in agent led. So
+people learned to um delegate a bit more
+to the agent and figure out how to use
+it appropriately.
+Um and I guess kind of like digging more
+into like the oversight in terms of the
+actual workflows um between week one,
+which is this open circle and week four,
+which is the closed circle, uh you see
+that people do indeed um learn to review
+AI outputs more and edit what's going on
+and maybe to a smaller degree, which is
+not significant, also write a bit more
+detailed prompts. So um I guess there uh
+to kind of address like the previous
+study around like this lack of
+comprehension, maybe like actually
+sitting down and like getting some
+feedback working with agents does help
+people um do a little better in terms of
+their like oversight uh in how they
+review and edit work that the AI has
+done.
+Um but yeah, I guess encourage you if
+this is of interest to you, I'll
+encourage you to check out the paper
+once it's online. Uh but the TL;DR of
+this section was that uh you know, when
+we're actually thinking about downstream
+impacts, it's really important to um
+capture how people are actually using
+agents beyond just, you know, automated
+metrics.
+And like when we're actually uh
+delegating more work to agents, it's
+really important to kind of measure and
+understand this impact on user
+understanding and how people, um both
+humans and agents are able to extend and
+build on code, but I think this can
+translate to other settings uh beyond
+code as well.
+And, you know, different kinds of
+efforts such as this upskilling one that
+we uh led can help uh change the
+trajectory of how people are using
+agents over time, hopefully to um
+prepare them well for like different
+kinds of jobs and like build good
+skills.
+Okay. Um that was basically everything I
+had to share around, you know, how we
+should be rethinking and building um
+good human agent collaboration uh
+covering, you know, all kind of like
+aspects of this like interaction
+process, learning from interactions and
+also measuring and understanding
+downstream effects. Um and happy to take
+any additional questions. But yeah,
+thanks all for joining today.
+[applause]
+>> As you talked about how you react in
+front of an LLM, you give the prompt and
+you get the what, then you can also give
+the intent context and you want to get a
+when and the how. So what sort of
+metrics are used to check the when
+because like most LLMs just check the
+what and it's sort of difficult to check
+the when counterfactually when you're
+dealing with.
+>> Yeah, so that's a good question. So the
+question was more so like when we're
+thinking about building more proactive
+assistance, like how do you um verify
+this like ground truth when uh in more
+maybe more work has focused on the what
+aspect.
+Um I guess there's a few answers to
+that. Like one is actually uh doing like
+different kinds of pilot testing and
+getting feedback from users. Um so you
+can have people like post-hoc label like
+in let's say some recorded interaction,
+like maybe what the like window of when
+like the correct when should have been,
+um based on like maybe their assessment
+of uh like what would have been helpful
+for them at the time.
+Uh you can also like test like in our
+study, we tested different like variance
+of timing and then like see how it
+impacted like downstream like task
+completion um or uh like how satisfied
+users were um or things like that.
+>> But most of these evaluations will be
+online and not offline.
+>> Um, I guess like another thing that in a
+new study or new paper that we're
+working on, like we're um we can take uh
+let's say like some like trajectory
+maybe in um and have people label uh
+when something should happen and
+basically get like do a replay of like
+when uh the like give an agent like one
+thing at a uh one step at a time and ask
+it to decide like, is this the moment
+where you should intervene? And like
+yeah, compute the relevant metrics
+around like did was it intervening too
+much compared to like when the user had
+labeled um versus not, or too early, or
+things like that.
+Yeah. So just
+>> So uh when you have people look back on
+the trajectory
+>> Uh-oh. Yeah.
+>> is it like do you know if users have a
+good sense for if that intervention had
+happened, it would have changed the
+outcome like that counterfactual
+>> Oh, if users are good uh the question is
+like are users a good judge for whether
+or not um the intervention
+Yeah.
+Mhm.
+>> Mhm.
+>> the the tasks are executing in that
+environment.
+>> Mhm.
+>> So even if the agent had stopped then
+then every outcome would just be
+>> I think it depends on the kind of task,
+because like, maybe if it's a like the
+agent was violating some user preference
+that it should have asked the user about
+I think it would be easy for people to
+judge whether or not, um, continuing
+along this path like, you're making an
+incorrect assumption that uh, and that
+is something I think users can give
+feedback on. Maybe if it depends on the
+actual agent's action, that might be a
+little more difficult. Yeah.
+Yeah.
+>> Um so I'm curious about finding for how
+AI code makes for agent developed code
+is harder for both agents and humans to
+maintain.
+>> Yeah.
+>> Um just practically, how does this kind
+of look like in the way you use agents?
+Do you try to use agents to just one
+shot everything and not rather than
+building something step by step?
+>> Yeah.
+>> Just go back to coding by hand?
+>> Um okay, the question was like how does
+the finding on maintainability for both
+humans and agent affect my own
+workflows?
+>> Or different collaborators?
+>> Or different collaborators? You know, I
+think, to be honest, I don't know if
+it's changed any of our workflows, and
+maybe that's bad.
+Uh I think I do try to be cognizant like
+given that I know from like that finding
+that agents will add like small details
+that maybe like will have a downstream
+impact. So if I'm reviewing code, I like
+kind of keep an eye out for like maybe
+what are these like random assumptions
+that might be thrown in, which like
+maybe previously I wouldn't have like
+thought too much about. Um but now I
+know like it can actually like at least
+based on like this small set of examples
+like does impact like performance.
+Yeah. But more work to be done. That's a
+good question. Okay. Cool. Oh.
+>> Follow up with that.
+Um do you think that it's it's a
+problem? Say
+we fix the problem of agents
+failing to build on code by other
+agents.
+>> Mm.
+>> So like agents can like accumulate
+code.
+>> Yeah.
+>> There's there is a probable version of
+this where this does not mean that
+>> Humans can, yeah.
+>> understand. Like what do you think of
+that that branch of that timeline?
+>> Oh, the timeline? I'm asking to predict
+the future.
+>> I said [laughter] like this timeline
+where like so there's like two possible
+timelines. One where
+>> Oh. Yeah.
+>> like optimizing agents to build on their
+own code
+>> Yeah.
+>> makes it more legible to humans because
+it's like more compact. It's
+>> Yeah, yeah, yeah.
+>> um it sort of uses better abstractions
+or whatever.
+>> Yeah.
+>> There's another timeline where like it's
+still a tangled mess. It's just a
+tangled mess that agents are like
+>> Oh, like there's some emergent way that
+agents can understand their tangled mess
+that humans cannot?
+>> Yeah.
+>> Um I mean, that's kind of interesting. I
+don't know if they'll
+happen. It could happen. Uh my good
+question is like what to do uh from the
+human perspective?
+>> So in in that case, like humans still
+have the like oversight problem. They
+cannot understand the code now.
+>> Yes. Yeah. Then we need better ways for
+people to verify the work that maybe is
+agnostic to them building on it.
+Uh but I guess this is work that ongoing
+that we are doing. Um yeah, what are
+better interfaces for people to provide
+feedback and verification?
+Open question, I think.
+Oh.
+Oh, yeah.
+>> Okay. So when you have gotten some like
+context, uh there are a lot of data sets
+with Swe-chat.
+>> Yeah. This work was done pre-Swe-chat.
+Yeah, but sorry.
+>> You get like a diverse range of users.
+Some are professional white coders, some
+>> them professional coders.
+>> Yeah, yeah, right.
+>> The extent of interaction versus their
+experience with using agents and the
+pattern is significantly different.
+>> Uh-huh.
+>> Their understanding of validating what
+agent output is is really different. Uh
+in your studies, how do you account for
+these diverse range of users and would
+you portray your numbers differently
+when you ask for
+>> Yeah.
+>> I expect a professional developer to
+spend more time on validating while a
+white coder is of course a white coder,
+right?
+>> Yeah.
+>> How would you segregate that?
+>> Um
+Wow, hard questions. Uh I think maybe
+the easiest answer is like I should
+caveat my results better so that um you
+should interpret them relative to who
+was actually in the study. Um with the
+learning from interactions, like I guess
+like there we were trying to get like a
+diverse set of users as possible so that
+like differences were sort of averaged
+out like across like different kinds of
+user profiles. Um but I don't think we
+did any breakdown um to actually
+understand if there are like different
+trends for different kinds of user
+profiles versus others.
+>> Yeah, question.
+Are the benchmarks that would show me
+such calibrated chat or you know because
+these companies are collecting data and
+they can calibrate their data sets to
+this bucketing.
+Are the data sets that calibrate to this
+bucket?
+>> Yeah. Mhm. Uh like different kinds of
+users?
+>> Yeah, actually different experience in
+the task.
+>> Probably not.
+>> Probably not.
+>> Yeah, unfortunately. Yeah. I think
+Sweetchats probably like what you have
+best out there, but I think it has a
+very skewed sample of users,
+unfortunately. Um
+Yeah, I I don't think so.
+Sorry.
+Yeah. Do you have a sub question?
+>> I have actually a question.
+>> Oh boy. Okay.
+>> First question is about like the
+learning or like kind of presenting the
+information to users.
+>> Yeah.
+>> Um they kind of based on the user
+profile
+>> Yeah.
+>> uh establish like is there a way where
+maybe agent can find to its response to
+the user?
+>> Mhm.
+>> Um because I think as we spell our
+contract with them, what they're trying
+to do.
+>> Yeah. Yeah.
+>> Um can we might be these two together
+not just on the task completion or like
+setting the goal, but also like just
+making agent talk in a way that make
+user read less, but understand like
+what's actually important.
+>> Um I think in or so this is not close to
+being released, but in follow up work,
+we do try to extract like these explicit
+kinds of preferences um about like how
+people would want to interact with
+agents and then try to see based on so
+in in addition to like task completion,
+uh we also look at like how much like
+pushback people might um have or like in
+ways in which they might correct like
+the agent responses. So kind of like the
+more interaction side of things and like
+measure if like we're improving um those
+metrics as well in addition to task
+completion. So I think like that might
+be one way of studying that.
+>> Mhm.
+>> Yeah.
+>> So one way, do you think the other
+interfaces could help this is? I I feel
+like generally the agent talks way long
+and
+>> Yeah.
+>> I think people kind of combat by talking
+using voice [clears throat] mode or
+texting the agent on iMessage.
+>> Yeah. Yeah. Yeah.
+Yeah.
+Yeah.
+>> Um do you think that's like kind of way
+where agent is evolving into?
+>> Um I think maybe no because uh I don't
+think there's enough work on like
+different kinds of interfaces. Like
+that's something I'm like very excited
+about, uh but I think it's a a
+lot of work is more on like how do we
+build better models um and maybe less so
+on like improving the actual like
+interaction interface. So I think that's
+like a very like understudied area, and
+I think there's a lot of room to, yeah,
+like do studies and kind of like
+controlled studies to see like, do you
+see some small improve um improvements
+and uh, but yeah, maybe from what I've
+seen far, less of a focus of like
+Frontier Labs, things like that.
+>> Well, and then another question is about
+the where you build a user profile and
+where you use a lot of implicit signals
+>> Yeah.
+>> document their preference, right?
+>> Yeah.
+>> But how do you make sure this uh under
+agent's understanding of user is not
+overfitting to just pass specific tasks
+or is this actually transferable to like
+new tasks?
+>> Yeah, so I guess like the differences we
+saw like are in aggregate um and over
+like maybe a fixed period of time. So
+you can imagine some sort of uh, like,
+updating that needs to be done. If maybe
+the ways in which, like, models are
+responding change over time, or models
+are doing work also changes over time,
+then you also need some, maybe, like,
+sliding window of, like, how you're,
+like, fitting uh or assessing, like,
+which, like, type of harness is, like,
+most useful or something. And that I
+think is more of the like continual
+learning piece of things that we didn't
+tackle in this work.
+>> Yeah.
+>> Yeah.
+More data and also like the mechanism
+for like doing this like sliding um
+window behavior like how much of the
+like older information to discount um or
+like weigh relative to new information.
+Yeah. Because I think there's something
+to be said about maybe model behavior
+changes a lot, but maybe people's
+behavior does not change as much uh over
+time. But that needs to be evaluated.
+Yeah. Okay. I think we're almost at
+time.
+>> Yeah, if uh if there's any others, we
+still have like a a moment, but if not,
+uh
+Yeah, thanks a lot. Uh, thanks everyone
+for all the questions.

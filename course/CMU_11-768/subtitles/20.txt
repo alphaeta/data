@@ -1,0 +1,1127 @@
+Let's go ahead and get started. So today
+is going to be the first of two search
+lectures, and it's it'll be about uh
+selecting between trajectories and um
+producing an entire trajectory and then
+making decisions about what to do based
+on the results of that trajectory.
+In the next search lecture, which will
+be a guest lecture from JY Co, um, who's
+done a lot of work on tree search and,
+um, multi-agent methods, uh, for agents,
+we'll talk about making choices within a
+single trajectory using separate models
+that evaluate and also models that
+predict what might happen in the future.
+But today's going to just be kind of the
+foundation for that, um doing refinement
+and search at the trajectory level.
+So the most basic search method that you
+could use is to just try over and over
+again from the same starting point.
+So an example of how this might work on,
+for example, a web agent would be to um
+take one step at a time um and
+generate multiple trajectories
+in parallel. So to do this, you would
+need to have multiple copies of your
+environment all running at the same
+time.
+And in each environment, you're going to
+be generating an action from your
+language model by sampling from it,
+sampling from the language model in the
+harness.
+And uh you would then take that action
+and get to another state and continue
+this process until you um complete the
+trajectory.
+So if you only have one of these, this
+just looks like the standard generation
+procedure, right? You're just um taking
+actions from the agent in the
+environment. But if we do multiple in
+parallel, we are going to be sampling
+each action and we could get different
+actions in different sort of branches,
+which would lead to different
+trajectories.
+So you could do all of these, you know,
+sort one at a time, um which would look
+just like, you know, have the agent
+carry out the actions, reset the
+environment, start again. But it could
+be more efficient to um do all of them
+at the same time, um where each one um
+where each action prediction can be done
+using a batched prediction from the
+language model.
+And to do that, you just need multiple
+copies of your environment running in
+parallel.
+But uh these some of these runs may fail
+and others may pass.
+Um we need to have some way of selecting
+from these uh different independent
+runs.
+So sampling methods, just a quick recap
+um from uh from, you know, language
+model inference. We have this
+distribution over tokens um produced by
+the language model, which is uh given by
+a softmax uh over scores. So you have
+these unnormalized scores and then you
+um turn them into a probability
+distribution by exponentiating and then
+dividing by the sum of the exponentiated
+scores.
+How many folks have seen temperature
+parameters before?
+Okay, most folks have. So the
+temperature is sort of a way of uh
+making that distribution sharper or
+flatter.
+Um and
+the temperature uh will uh kind of
+change how much diversity you get in
+your actions and change how much um
+randomness you get in the um
+trajectories that you sample when you
+repeat this process.
+So a lot of recent models will actually
+fix the temperature at 1.0 to better
+match what was done during reinforcement
+learning training. Um so with most
+recent models, you will likely need to
+use some other method other than just
+varying the temperature of getting
+diversity in your um samples. We'll talk
+about ways of doing that. Um but uh for
+other models, you can vary this
+temperature to uh control how much
+randomness or diversity you get.
+So each attempt
+at a solution um will sample
+independently from each other in this
+most basic case. So like we said a
+little bit ago, we would for each of
+these um trajectories that we're
+generating, we would start from the same
+uh base initialized environment and
+generate this trajectory.
+And um for this one, we would start from
+the same base environment and generate
+this trajectory. And this trajectory has
+no observation of this other trajectory
+that was produced, this other attempt at
+solving the same problem.
+So you're just relying on sort of the
+randomness in the model um and if you
+have any randomness in your environment
+that as well to produce different
+solutions.
+So we need to sort of measure how good
+is this set of candidate trajectories
+that have been produced. And the
+standard way to measure this, if you
+have um a pass that you're able to
+define on a single trajectory, like you
+would for example in tasks with binary
+reward, um like uh some of the reasoning
+tasks that we've looked at before or um
+code generation tasks with test cases,
+is the the pass at K metric.
+And this says if you had K different
+attempts at solving the problem, um uh
+did at least one of those attempts
+succeed?
+So we generate eight different
+solutions. Um if at least one passed our
+verifier criteria, then the pass at K
+for that example is one. And then we
+average this over all the instances um
+in our data set.
+So we could um if we think about like so
+as you increase the number of candidates
+that you sample, uh as you increase K,
+your pass at K score should increase,
+right? Because you're getting more
+attempts at solving the problem. And we
+can we can um quantify uh this pass at K
+score as a function of the probability
+of success in just one attempt.
+And do this, we say, well, first, what's
+the probability that all of these K
+attempts did not succeed? And that
+should be 1 minus the probability of
+success in a single attempt, um, raised
+to the Kth power, right? So the, um, uh,
+these, uh, product of independent
+events. And then to get the probability
+that at least one succeeds, it would be
+1 minus that, right?
+So what does this actually look like,
+uh, for varying values of P? So often
+in, um, papers that propose new tasks or
+kind of, you know, test time scaling,
+uh, approaches for solving problems, you
+might see a plot that looks something
+like this where the X-axis here is the
+number of, um, attempts that you have at
+the problem, um, or more generally the
+amount of like compute that you're
+applying at inference time to try to
+solve the problem.
+This is often on a log scale.
+Uh, and so like a single value here is
+the pass at, um, K for that value of K.
+So like the pass at 100, if you have a
+probability of 25% of getting the
+problem right in a single attempt is
+actually pretty close to 100%.
+But this assumes that you are able to,
+uh, perfectly look within this list of
+100 candidates and pick out anyone that
+is correct, right? And this is sort of a
+strong assumption.
+So we can see how if we vary the value
+of P, so this, um, strongly controls the
+pass rate at one, which is just equal to
+this probability of P.
+But we can see that if you get even for
+like very low probabilities, like if you
+have an, uh, correct answer probability
+of like 2%, if you sample enough times
+and you're able to choose perfectly from
+that sampled set, uh, your success rate
+can still be very high.
+Any questions about this? Yeah.
+>> Why would you even use that as a metric?
+It seems kind of not quite at all.
+>> Like it's uh kind of too permissive, you
+mean? Yeah, so the question was why use
+this as a metric? And there's two
+reasons. So one is uh well, three
+reasons. So one is that it's actually
+some domains where this is totally okay.
+Um so like for theorem proving, um as
+long as you have sort of like a correct
+formalization of your theorem into like
+Lean, for example, um if you find a
+proof that passes, you know that proof
+is correct.
+So um the pass at k score there is like
+assuming that you've translated the
+program uh the problem appropriately,
+that pass at k score is exactly what
+you're um you know evaluating.
+Um so that's one reason. In some
+settings, we are able to choose
+perfectly from the set of generated
+solutions. Um if you have like known
+test cases for code and those are the
+only test cases that matter, then you
+can also do the same thing. So like
+AlphaCode was a paper that did that. The
+second reason is that this is sort of an
+upper bound on selection methods that
+we'll talk about in a little bit. Um so
+they kind of tell you how well you could
+do with a perfect selection method. And
+if this is too low, then you need to
+improve diversity before improving your
+selection method. And the third one is
+is that if you're doing reinforcement
+learning, um pass at k um for your
+current model tells you how good your
+candidate set is that you're choosing
+from.
+And if that's too low, then you're going
+to have um limits on how well RL can can
+do. Yeah, good question.
+Yeah, so this is idealized, but it's
+useful for those reasons.
+So how can you improve the coverage?
+Well, first you could just sample more
+candidates, as we saw. You could, if
+your model permits it, increase the
+sampling temperature, um which can
+produce more diverse solutions. Um the
+Codex paper has sort of a systematic
+investigation of this. Codex from 2021,
+um not to be confused with the more
+recent Codex model um or agent from
+OpenAI.
+You could also um generate multiple
+responses in a single pass, sort of
+breaking this independence assumption
+where the model is able to see the
+previous attempts that it has produced
+and then generate something which
+explicitly differs from it.
+A verbalized sampling is a paper that it
+has an example of that and also a few
+other things like generating
+probabilities for a sampling
+distribution. You could have each of
+your attempts use a different prompt.
+So um maybe you know that there are
+different possible solution strategies
+that you could use for your problem, and
+you could have each attempt uh tell the
+model to use a different solution
+strategy. Or um also, you know, often in
+kind of like user modeling or social
+agent settings, you would have each
+attempt be prompted with a different
+persona to increase diversity.
+And there's a nice paper, mode
+conditioning from uh folks here at CMU,
+um Chen Wu, um uh who uh have a nice
+sort of analysis of this approach.
+But you could also train your model to
+explicitly optimize for pass at K. And
+there's a number of papers that do this.
+Um this is a little bit of a biased
+sample. These are all CMU papers that uh
+that train for this, um including one by
+um by Andrej Hu and um uh yeah, and
+differential smoothing and MaxRO.
+But as you pointed out in your question,
+choosing a candidate can be hard. So um
+the Codex paper, which was one of the
+first models for code generation, has
+this plot where the blue line here is
+that um coverage pass at K score that we
+saw before. So it goes up and it doesn't
+even trail off. Um the Y-axis here goes
+up to 70% um uh pass and at 100
+candidates, we're still increasing
+there. They explored a few different
+selection methods to choose from that
+candidate set um using basically like
+the probability of the model um in
+different ways. Um but none of them did
+substantially better than a random
+selection.
+And this is true recently, too. So,
+there's this paper called Large Language
+Monkeys, which experimented with uh
+scaling up the number of uh candidate
+solutions that you generate, and also um
+showed that there can be pretty large
+gaps between the coverage score, the
+pass at k score, and the success that
+you get if you're just choosing one of
+those using a selection method.
+And we'll talk about these various
+selection methods in the next few
+slides.
+So, often the thing to do here as you're
+designing a test time scaling inference
+method is to figure out what the pass at
+k score is um and then figure out how
+close to that you're getting with your
+selection method and then improve one or
+the other depending on how things look.
+So, what are some methods for actually
+selecting an answer? So, as we talked
+about, um if you have some ground truth
+signal about whether an answer is
+correct or not that's permissible to use
+in your use case, you can just use that.
+So, if you're doing theorem proving, you
+can using like Lean for example, if your
+proof um compiles, you know that it's a
+correct proof of that um initial
+conjecture. So, you're just good to
+return that. You can go through all of
+your candidate proofs, see which ones
+check, and return one of those. Um if
+you have reference test cases that you
+know give complete coverage of all the
+behavior that you want, you could just
+return a sampled program that passes all
+of those test cases.
+But for a lot of problems, we don't have
+this and so we need to have some method
+of predicting correctness.
+For code, you could generate test cases
+based on the problem description and
+maybe based on the initial code um and
+then apply those predicted test cases to
+your generated candidate solutions
+choose ones that pass. This relies on
+your test generation being good. And
+there's a number of nice papers, um
+including one called CodeT, which um
+have these sort of agreement-based ways
+of like uh choosing good test cases.
+There's also approaches that use um like
+fuzzing based on work in software
+engineering.
+Um more generally, you could use a
+reward model, which is a model that
+takes in a candidate solution and then
+predicts whether this is correct or not.
+Often LLMs are used for this, um either
+just a non-fine-tuned off-the-shelf
+large language model that you prompt
+with the problem description, the
+candidate solution, and maybe some
+criteria about what makes a solution
+good.
+Um but you can also fine-tune a language
+model to act as a judge uh to judge
+solutions. And we'll talk about a paper
+too that does this.
+But a particularly interesting one is um
+similarity to other sampled outputs.
+So you've sampled a lot of different
+candidates from your model and you could
+judge the quality of one by seeing sort
+of what's the consensus across all the
+solutions that have been generated.
+We'll also talk about this in a little
+bit.
+So using a reward model, a nice example
+of this is um a paper called SweeGen, um
+which uh was from uh Jiayi Pan, right?
+And Graham was on this paper too. And um
+so one of the contributions of this
+paper was to train a model which
+verified whether a trajectory produced a
+correct solution to an issue um
+evaluated on SweetBench.
+And so if you have a number of
+trajectories, some of which are um
+successful, some of which are not, and
+you know that ground truth success or
+not label, you can fine-tune a language
+model to take in the trajectory and then
+with binary classification on, you know,
+one of the um outputs of that model
+applied to the whole trajectory predict
+yes or no.
+So, um yeah, if you have a large uh
+corpus of training data, um both uh
+instances with test cases that can be
+used to define these yes, no, um ground
+truth pass criteria and then agent
+trajectories, um you can fine-tune this
+model.
+And they find um uh really nice
+inference time scaling where as the
+number of rollouts goes up, um we get uh
+increases in the number of uh problems
+that are solved.
+And um these reward models uh can either
+be just an off-the-shelf language model
+that has not been fine-tuned, um or if
+you have uh trajectories with labels
+available, you can fine-tune a model on
+those.
+So, given a reward model or more
+generally a model which takes in a
+candidate solution and produces a score,
+a really common way to uh select is just
+best of N.
+And this is pretty simple. It's sort of
+what you would expect. You have a
+candidate, you assign a score using your
+reward model, um which for example, if
+your model was um trained as a binary
+classifier like the one that we saw on
+the last slide, um you would have a
+score predicted, um which is, you know,
+the logit um uh
+uh for that particular instance. And
+this is going to be, if the model's well
+calibrated, sort of the probability that
+this uh solution is correct as estimated
+by the model.
+And you would get that score for every
+candidate and then just choose the one
+that has the highest score.
+So, if your um scoring model, if your
+reward model shares a lot of parameters
+with um your model that has actually
+produced the candidate solution, this
+could be very efficient because you
+basically just apply like a reward head
+to the model after it has generated the
+solution. Um and that's a pretty common
+approach for um uh for like uh RLHF
+methods, um especially if you're using
+like an adaptor um to uh uh to uh train
+this reward model.
+Now, if you don't have a reward model,
+you can get a lot of signal just from
+the solution that was produced. And this
+is the self-consistency methods that we
+uh talked that we briefly mentioned.
+So you have different uh reasoning
+paths, um and then you have a final
+answer that's produced by the model for
+each um candidate. And a really simple
+method is to just group the candidates
+by the final answer and then select um
+the answer of the largest group.
+But this is actually interpretable as um
+something called minimum Bayes risk. And
+there's this nice paper by um Sean
+Welleck and a number of others which
+surveys uh different uh what they call
+meta-generation strategies, strategies
+for um aggregating together multiple
+candidates that gives you the derivation
+of this.
+But basically, we're trying to um select
+an answer which uh marginalizes over the
+different possible reasoning traces or
+ways of producing that answer.
+So we're trying to maximize the
+probability of the answer given our
+model, um uh marginalizing out the ways
+of getting that answer, which you can
+approximate by just sampling different
+candidates from your model, grouping
+them together, and then choosing one
+from the largest group.
+But this also generalizes to um
+agentive settings where you are doing
+tool calls or execution in an
+environment.
+So for example, if you um are generating
+programs um to uh match some input like
+some the even numbers up to and
+including n equals 12, you could sample
+different candidate programs. Um and you
+can then execute these programs to get a
+result and then group things according
+to the result and uh choose a program
+from the largest group and then choose
+the answer as well from that.
+And um I think AlphaCode and MBR Exact
+were were some of the first papers to do
+this. But this could also generalize to
+agentive settings as well. And there's
+generalizations of this too where if you
+don't have a good way of sort of exactly
+matching the final output that the
+system has produced, you can use um
+similarities between different outputs
+to cluster things together and choose
+things from large clusters.
+And this is also um interpretable as uh
+as min-base risk. Any
+questions about this so far? A lot of
+this should be pretty pretty intuitive.
+Sort of the thing that you would expect
+to do if you can just, you know,
+generate multiple outputs um and then
+want to try to choose the best one.
+So if you have an imperfect verifier
+like you do if you are using an LLM as a
+judge or um using one of these
+consensus-based selection methods or
+generating your test cases, you um are
+definitely not going to be able to do as
+well as you could in the idealized
+setting. So you're going to have lower
+performance than your pass at K. And um
+so here's a visualization of this. If we
+assume that we have an LLM as a judge
+which um makes uh errors according to
+these values um Q and R.
+So Q is our going to is our probability
+that we accept um a correct answer and R
+is going to be our probability that we
+accept a wrong answer. So we want Q to
+be high and R to be low. If we have uh
+and so our pass at K is this dotted red
+line. Um that's the best that we could
+hope to do for this best of N method.
+Um and then the blue line is what uh
+success we actually achieve using um
+this uh uh imperfect selector.
+So, if um our selector is perfect, Q is
+100, R is zero, then we match.
+But in practice, we're probably going to
+um have something that's imperfect. And
+even if it's pretty good, like, you
+know, it has a 95% chance that um it
+accepts a correct answer and um has a
+fair number of uh false positives, you
+know, 10% of accepting a wrong answer,
+we're going to take a pretty big hit
+going from close to 100% to 75%.
+If there's no signal in your classifier,
+then you would not um do better than
+just uh you know, sampling a single
+solution on average. And actually, if
+your classifier is biased in the wrong
+direction, you you could do worse.
+So, the classifier um can play a pretty
+big role in the performance of overall
+test time scaling system. Any questions
+about this?
+Okay.
+So, those were all methods for choosing
+between candidates that are um generated
+independently from each other, sort of
+just taking a bunch of stabs at the
+problem and then choosing between them.
+But especially for complex tasks, um it
+could be really useful to take an
+initial attempt at the problem and then
+refine that attempt based on some
+feedback that you get about um the
+solution.
+So, we'll um show this by kind of going
+in another axis along the same figure
+that we had earlier.
+Where
+for like a single um candidate here, we
+generate it.
+Um so this could be like an agentive
+trajectory. And then we'll get some
+feedback about it and um allow the agent
+to make changes to the solution
+conditioning on this feedback and maybe
+also conditioning on its prior solution.
+And then we can repeat this for more
+rounds. So this is sort of inherently
+serial, right? Like um we have to
+actually execute or judge in some way
+this solution as a whole and then revise
+it.
+So going in this direction, we have to
+be sequential. Whereas this other
+direction, this independent parallel
+sampling that we talked about before,
+that could be parallelized. Um each of
+these trajectories could be generated um
+at the same time as others.
+And in the next few slides, we'll talk
+about various ways that within a single
+slice of this, within sort of the
+refinement of a single trajectory here,
+you could um what are different ways
+that you could incorporate feedback from
+um the environment or from another model
+to make changes to it.
+Any questions about the the overall
+setup?
+So I think one of the first papers to do
+this for agents was the reflection paper
+that we talked about um a number of
+lectures ago.
+But the basic idea here is that you have
+an attempt like the agent's trajectory
+to try to solve a problem. Um and then
+you'll have some sort of evaluator which
+either uses like a ground truth reward
+like, you know, is if this is a proof,
+does the proof compile or does this pass
+test cases?
+Or it could be predicted using one of
+the methods that we've talked about
+before, like a model as a judge. And you
+get that um feedback from the evaluator
+um which is typically a score, like
+either, you know, a binary success
+failure score or if you're using like a
+model as a judge, um a a numeric score.
+But then you'll also have a reflector
+which generates natural language
+feedback about what was good or bad
+about that solution. And then you'll
+have the agent retry the same task
+conditioning on this uh signal from the
+evaluator and the natural language
+feedback.
+So here's an example from their paper
+where they're doing this on a question
+answering task where you have this um
+question which is fixed. What was the
+series of battles? The model um produces
+an answer to that and you get the ground
+truth signal that that answer is
+incorrect. Then you'll have a model, um
+your reflection model, generate a
+natural language uh piece of feedback
+about it um and then try again.
+So, just like we had different types of
+verification signals that we could use
+to choose between candidates, we could
+basically use all those same types of
+signals here to um make uh refinements
+to solutions.
+Um like uh these ground truth ones from
+like a proof checker or reference test
+results. Um self debugging was a paper
+that um uh that was sort of one of the
+first to apply this reflection type
+approach to coding.
+Um although reflection also had some
+results on this. And um we can use
+predicted correctness as well. So, we
+could um like uh predict tests and then
+run those.
+Um we could use a reward model um as a
+judge and in some cases you can even use
+the agent itself as the judge. Um
+self-refine was a paper that did that.
+And you can also use um similarity to
+other candidates and we'll see a paper a
+little bit later on called uh well the
+method is called PDR that uh that does
+this.
+But um refinement can have some
+limitations too, right? Because uh
+you're uh your um your judgment about
+the trajectory could be correct or
+incorrect.
+Um but also your model needs to um
+condition on that judgment and
+regenerate and the model may be bad at
+using the feedback as well.
+So, you have a couple possible sources
+of error. And um correct answers can
+flip to incorrect, um which can over uh
+can outweigh the benefits of incorrect
+answers flipping to correct.
+Um and this was a paper that uh analyzed
+uh this um or quantified this sort of
+effect for reflection type approaches
+applied to some question answering
+problems a few years ago.
+So really you should think of these um
+test time scaling approaches as being
+systems. They um use models to generate
+solutions, they use models to evaluate
+solutions and use kind of like the
+outputs of one model to make decisions.
+So when you're trying to improve a
+system like this, break it down into its
+parts and um measure the performance of
+each part if you can. So if you can
+measure how good your um evaluator model
+is using ground truth data, if you can
+measure how good your candidate
+solutions are, if you can measure how
+good your um model is at taking feedback
+if you have a reflection type approach.
+In each of these you want to kind of try
+to run an oracle version where you use
+the best inputs that you have, like a
+set of solutions that does have the
+ground truth solution in it. You see if
+your model is able to choose the correct
+one. Um or for example, if you're trying
+to improve like a reflect see if um in a
+reflection type approach, refinement
+type approach, see if the model's
+ability to take feedback is the
+bottleneck.
+You might um take an incorrect solution
+um with feedback that you know is good
+and see if your model is able to use
+that to improve the solution. And if
+it's not, then that might mean you need
+to train your model to use feedback in a
+better way or um find a different source
+of feedback.
+So it is possible to we've talked about,
+you know, scaling this breadth dimension
+and um different ways of refining along
+this width dimension. Um but it is
+possible to combine these together too,
+so that um these uh different um
+branches can talk to each other. And
+this is in some ways sort of a
+generalization of the um the
+self-consistency or the min-base risk
+approaches.
+Um one example of this is this paper
+that proposes a method called um
+parallel distill refine. And the idea
+here is um you're generating multiple
+possible solutions to a problem.
+So this looks like, you know, kind of
+the first step in that um grid that we
+showed. And then you want to um
+aggregate information across these and
+then use that to inform future
+refinements of these candidates.
+So the way they do this is by a
+distillation step where you'll have a
+language model take in these um
+solutions and then produce um structured
+or natural language um summaries of what
+seems to be good and bad in those
+solutions um based on the solutions
+themselves and any additional feedback
+that you get from the environment.
+And then you take this um distilled
+summary of these candidates and you use
+that as starting context for making new
+attempts at the problem.
+So you could, if you squint, you can
+kind of see how this combines some of
+the things that we've talked about
+before, right? So like um this is
+independent generation,
+right?
+And we're looking for similarities and
+differences in those. Um and then this
+part here is like reflection, right?
+We're um making a new attempt at the
+problem conditioned on feedback from the
+past, but crucially here, this feedback
+is aggregating information from multiple
+attempts at the solution rather than
+just one as in reflection.
+And um we've skipped over a lot of the
+details of this paper, but I just want
+to give you a sense for kind of this
+general set of techniques. Does anyone
+have questions about this? Yeah.
+>> more efficient than
+>> Yeah.
+Yeah, so the question was like um how
+does this compare to just doing more
+breadth scaling? So, um this is going to
+take more compute um and more wall clock
+time because you need to wait for um all
+of these candidates to be generated,
+then you produce a summary for them, and
+then you um do uh a round of iteration
+on it.
+So, you have this inherent kind of
+sequential step, but this could be
+motivated if you're not able to generate
+high quality enough solutions just by
+sampling.
+So, if um you know, maybe the solution
+space is just too big, especially for
+agentic tasks, and one of these
+trajectories did some things right, but
+other things wrong.
+Um and in another one, you know, it was
+reversed. But if we um uh are able to
+combine those together and sort of like
+stitch the good things together, um then
+we could do better in this next step.
+And in the the next paper that we'll go
+into in more depth, they um basically
+have comparisons to either just the
+breadth scaling or just like a single
+track of reflection and show that it
+works better.
+Yeah. But you do pay more of a
+computation cost here and a wall clock
+uh cost too because of the sequential
+nature of it. Good question. Yeah.
+Uh good question. I have not seen papers
+with more than two stages. Yeah.
+Yeah, there it seems like there should
+be sort of diminishing returns maybe,
+right? Um so, we will talk about harness
+optimization. Um and in harness
+optimization, it's very common to have
+more than two steps that done. Um but
+it's hard for me to think of papers off
+the top of my head that have more than
+two um steps. If you have of sort of
+sequential refinement, if you have a lot
+of candidates being generated in Brett
+also. I think the original reflection
+paper had more than two steps of
+refinement being done, but there they
+were just refining a single candidate.
+Yeah, so there's this sort of
+interesting tradeoff between, you know,
+how much compute do you do in parallel
+versus how much do you do of sequential
+refinement? And that's like totally
+problem dependent. Um Yeah, good
+question. Other questions?
+Okay. Yeah, so just kind of, you know,
+very schematically, um it looks a little
+bit more like this. You're sharing some
+information across these um refinement
+tracks um that should hopefully improve
+the quality of these solutions um by
+combining good things across candidates
+from earlier rounds.
+Okay. So, let's look at a quick case
+study of applying techniques like this
+to um agents.
+And um
+for agents, the trajectories are very
+long and it could potentially work
+better, but should at least be more
+efficient if the representation of the
+trajectories that you're using to do all
+of these sorts of selection and um
+aggregation um methods is a summary of
+the trajectory.
+So, this paper proposes an approach for
+generating structured summaries that are
+sort of problem specific. They're um
+doing this for agentive coding evaluated
+on SWE-bench.
+And um they will prompt the model to
+extract um like key discoveries from the
+trajectory, which might be things like
+this in this codebase um adding together
+these zero matrix classes evaluates to a
+scalar zero.
+Um but also summarize something about
+the solution approach that was used in a
+given trajectory. So, this will be a
+more compact representation, which you
+know, strips out a lot of the tool calls
+which might potentially be irrelevant
+and allows your selection and
+aggregation uh methods to um operate
+just on this compact representation.
+This paper proposes um a So, you know,
+another problem when you are doing
+selection for agentive trajectories is
+that these trajectories, maybe even the
+summarized versions of them, could be
+quite long and um difficult to fit into
+the context window of a judge which is
+choosing from the set of all of them.
+So one solution to this is to do
+selection recursively, sort of like
+March Madness where or some other sort
+of tournament where you have your
+initial candidate set and you will uh
+divide it up into groups of candidates
+and then select a best candidate from
+each group. So like um in the first
+round, you take pairs of candidates, you
+um uh
+pass the summaries for both of those
+into a judge. Um the judge chooses which
+one is the best. That one goes on, the
+loser drops out, and then you repeat
+this process um until you have a
+winnowed down set, which could be as few
+as one or um we'll we'll also see on the
+next slide that um if it's useful to
+have multiple candidates to pass onto
+the next stage, you could stop at like
+four, for example.
+Another helpful trick when you're using
+model as a judge is um especially if
+your judge model is producing a chain of
+thought before producing its final
+judgment, there can be a lot of
+randomness in the judge model.
+And it's often helpful to um aggregate
+uh multiple sampled um judgments from
+your LLM as a judge.
+We found this for example in a a paper
+that JY will probably talk about on tree
+search um for language models. Um this
+paper found it too, but um you would for
+example um have your judge model, which
+is choosing between these two summaries,
+uh produce eight independent judgments
+of which summary is the best and then do
+majority voting self-consistency over
+those to choose.
+And yeah, then you repeat this until
+you've um sort of winnowed down to the
+uh number of summaries that you want.
+And then you can kind of combine this
+all together so that you get um an
+approach that looks like this. You have
+your initial independently generated uh
+candidates. You summarize each one. You
+apply this recursive tournament voting
+um approach that we just talked about to
+winnow down to um they're using four.
+Um you start with 16 trajectories, you
+winnow down to four of those. Um and
+then you um aggregate those summaries
+together in the same way that this
+parallel distill refined it and take
+those um aggregated summaries and
+generate 16 more um attempts at the
+problem that condition on those
+summaries. So those summaries hopefully
+have sort of aggregated information
+about what works and doesn't, and then
+you'll be hopefully able to get higher
+quality rollouts in this next iteration
+than you did in the first.
+And um in this paper they just do two
+iterations, so they didn't go above two
+uh to to your question. Um but then
+after you do two, you uh select, you
+know, the best one using models a judge
+in this RTV procedure.
+So here's their ablation experiments um
+on 100 sweep bench tasks. Uh so the
+single rollout version of this um going
+from iteration zero to iteration one,
+that's kind of like just applying
+reflection.
+Like you um just have, you know, a
+single candidate which you then revise
+based on feedback. And the scores do go
+up, but just a little bit, right? From
+like 69.8 to 70.8.
+Um if you're doing multiple candidates
+in parallel, but you don't do this
+recursive tournament voting, you just
+choose randomly from those candidates.
+Um but then you do summarize those and
+condition on that summary of those K
+candidates to do new solutions, that
+increases the scores more.
+But if you're using this like kind of
+recursive selection using model as a
+judge, that um obtains the best
+performance.
+But, you know, the inference time costs
+are huge. Um and this is work that was
+done at Meta. Um
+Okay. So with the last little bit of
+time that we have, we'll um we'll talk
+about harness optimization, which is um
+a growing area of research um that we
+will just kind of briefly touch on with
+some of the um some of the initial
+papers um in this area.
+So you all have implemented harnesses
+for A1, but just as a reminder, um the
+harness is the code that controls how
+the model gets used to be an agent.
+Um and a harness is, you know, just a
+piece of code. So in this extract uh
+example of a harness for doing a text
+classification task with few-shot
+examples, we have some code which uh for
+example takes examples and stitches them
+together, and then we call a language
+model.
+And the next couple papers that we'll
+talk about um will keep this language
+model fixed, won't train the language
+model, but will automatically optimize
+all of the code within the agent harness
+to try to improve performance on a task.
+Um so this is trying to automate a lot
+of the um work that previously had been
+done been hand-designed through, you
+know, like designing a memory mechanism,
+figuring out how many examples to use um
+in few-shot examples, um and so on.
+So meta harness um is a pretty elegant
+simple way of doing this. Um and rather
+than trying to summarize um kind of all
+the past attempts that have been made by
+a an agent on a problem, um it just
+stores all of them in a file system and
+then uh uses a coding agent to make
+edits to the code that implements the
+harness.
+And the coding agent is just instructed
+to um improve performance of the harness
+on um a set of fixed evaluation tasks
+for a fixed model by having access to
+tools that can look into the logs of all
+the past um invocations of previous
+harnesses on this set of tasks and then
+just propose changes to the code that
+should make performance better on these
+tasks.
+So you have a proposer agent which can
+read this prior code, scores and traces,
+edits the harness. Um this could be like
+Claude code, for example. And then you
+have task evaluation which takes the
+harness which has just been constructed
+by this proposer agent and then
+evaluates it using your fixed language
+model on this set of tasks, gets logs
+for that, and then sticks that coding um
+that that code for the harness and the
+logs into the file system and then lets
+the um proposer agent try again.
+So in some ways this is maybe what you
+are doing is you're like trying to
+design a harness for a task. You might
+have done this a little bit yourself on
+A1, but it's just sort of automating
+that process and relying on this is
+really undirected, right? Like you're
+not um the coding agent, the proposer
+agent could take into account, you know,
+kind of the score of each of these prior
+harnesses when it's choosing which ones
+to modify to um construct this new
+harness.
+Um but it could also choose to ignore
+that and this is just totally
+unstructured. There's a number of uh
+papers that are being written now on
+more structured ways of uh guiding this
+search. Um as some of these may, you
+know, take inspiration from some of the
+other um approaches that we've talked
+about for optimizing trajectories within
+a single harness.
+And with the last uh like one minute
+that we have, I also want to mention
+this paper whale, um which kind of try
+which is a an answer to the natural
+question of like, why not also optimize
+the model weights if you're optimizing
+the model harness?
+Because we know that harnesses um can be
+designed for a particular model. Um and
+when we fine tune models, we're fine
+tuning them in a given harness. So why
+not co-optimize these together? So the
+idea here is basically to do alternating
+optimization where you will keep your
+harness fixed and then um update the
+model weights with that fixed harness
+using just rejection sampling fine
+tuning, um which we talked about much
+earlier in the course.
+And then after you've done that for some
+amount of time, which could be like a
+fixed number of steps or until
+performance plateaus, then you'll switch
+to optimizing the harness. And to do
+that, you just use meta harness for this
+updated model weights.
+And then you just, you know, repeat this
+and um get to what should be um a better
+performing system than you could get
+either by optimizing the harness alone
+or the weights alone.
+And um they have uh results that show
+that this is the case across a few
+different data sets. So um their method
+whale is in green, which does this joint
+optimization and in these data sets, it
+does better than either of these two
+directions on its own. Either just
+optimizing the harness using meta
+harness, which is this purple or
+optimizing the weights using just
+standard rejection SFT.
+Um yeah.
+That's all that we have and uh we'll see
+you on Tuesday for more advanced search
+techniques with JY.

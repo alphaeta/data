@@ -1,0 +1,923 @@
+So today we'll be uh talking about
+orchestration and monitoring. And uh
+these are uh so we've talked a a lot
+about different ways that we can give
+structure to agent policies.
+And uh we talked about skills, uh which
+are a way that the agent is taking
+actions sort of in an unconstrained way,
+but it's being guided by um some
+instructions uh which could be written
+by a person or induced by the model that
+uh help give it guidance on what to do.
+And uh these can also include code that
+could be run by the agent.
+In the planning and decomposition
+lecture, we also talked about how a task
+can be broken down into parts.
+And uh you could for example have a
+coordinator agent which predicts a text
+plan for a particular task and then
+that's executed by um by
+maybe another copy of the agent or other
+models uh which could be simpler. And we
+saw some instances of this in
+multi-agent computer use, uh reflexive
+agent um optimization and recursive
+language models. And also in Graham's
+lecture, uh he talked about automations
+which are like a pipeline of steps, each
+of which is carried out by an agent. So
+for example, reviewing code and um
+making changes to the code. Um and
+automations are going to be sort of most
+similar to the workflow orchestrations
+that we'll talk about today because
+they're a predefined set of steps which
+each of which is going to be somewhat
+complex and carried out by a combination
+of agents and and code.
+And today is going to be uh talking
+about briefly about orchestration
+frameworks, one in particular called
+LangGraph, which help or let developers
+specify a workflow in advance, sort of
+like an automation.
+Um and that is going to still rely on
+LLMs and
+to uh implement parts of this workflow.
+Um so you're still going to, you know,
+have all the have a lot of the
+flexibility that agents provide, but
+you'll also be able to impose some
+structure on the task.
+And we'll see some benefits of this in a
+little bit, but it helps with
+consistency, potentially efficiency. So
+orchestrations are are really widely
+used in industry and um used a bit less
+in research projects, which are more
+often taking an agent which can act in
+an open-ended way and then figuring out
+a little bit lighter ways to add
+structure to it. But orchestration,
+which is a bit more rigid, has a number
+of benefits um which we will we'll see.
+And we'll we'll cover one way to
+implement orchestration.
+But to contrast these a little bit more.
+So a single agent um sort of
+unconstrained method just has this loop
+where you have an LLM taking in
+observations from the environment and
+acting via calling tools.
+And so the behavior is going to be
+determined by a combination of the
+model, the prompt that you give to it,
+and the environment. And those that'll
+be able to give some structure and
+guidance like, you know, the the skills
+that we've seen before. Um but it's
+still going to have like a lot of
+flexibility and adaptability to whatever
+comes in from the environment. The LLM
+is just going to have to uh call a tool,
+respond to it in an appropriate way.
+So workflows impose a lot more structure
+in a way that's designed by a developer.
+So this is just an example of a
+workflow. Like if we um want to, we'll
+flesh out this example a little bit
+more. But if we want to take in some
+user requests and classify them,
+retrieve information that's appropriate
+to each type of request, um and then,
+you know, eventually uh investigate and
+check. If we know that we want to do
+this for every new task instance that we
+have, we can encode that structure into
+a workflow and specify a lot of the
+behavior in advance.
+So what do we by fixing a workflow?
+Well, we've seen some of these benefits
+when we've talked about like planning
+for example. Um so we could have
+consistency. We could say that there
+need to be these particular steps that
+are done. Like if a reply that might be
+sent to a user is flagged um in a
+particular way, then we need to have a
+person review that. So this could be
+helpful for like compliance for example.
+Um but it could also potentially be
+useful for efficiency. So like some
+steps of our workflow we might not need
+a full agent to carry out or we might
+not even need an LLM at all. Like if the
+first step in your workflow is always
+just going to be retrieving the next
+email that you haven't read yet, you
+don't need an agent to predict that
+action. You could just encode that with
+code.
+Um but you could also potentially, you
+know, use a smaller model um that is
+appropriate for carrying out a task that
+you know in advance is going to be
+simpler.
+So what's an example of this? Say that
+we're building a customer support system
+and we want to handle a range of
+different types of questions that might
+come in from users. So some of these
+would be pretty routine, things like how
+do I reset my password? They're going to
+be well answered by a knowledge base
+that we have and we don't necessarily
+need to do anything complex or have a
+person take a look at the email before
+we send it.
+But others might um be more complex and
+potentially require um additional
+information or uh like a sign off from a
+person. So if you have something like I
+was charged twice, please refund the
+extra payment, you don't necessarily
+want the agent making that decision to
+refund the payment on its own. You might
+want a person to sign off on that.
+So an example workflow graph for a
+customer support system like this uh
+might look something like this.
+This looks a little bit like um some of
+the graph based uh abstractions that we
+talked about in earlier lectures like
+the planning lecture. You might have
+steps like reading the email that comes
+in, classifying it, and then you could
+have branches. You could either um
+search the docs to um find something to
+answer that. You could file a bug, um or
+there might just be more some more
+complex thing that you need to do. Um
+but all of them are going to result in
+drafting a reply to that email so that
+every email gets an answer.
+And then optionally have a person review
+that email before it's sent, but then
+send the email.
+And so this graph would be specified by
+the developer um to have all the steps
+that they want um carried out.
+And like we mentioned, some of these
+steps could be conditional. So for
+example, you could have a classification
+step which runs an LLM um on the text of
+the email and makes a prediction about
+is this just a routine question that we
+could just search the docs for, find the
+information and send?
+Um is it like a feature request that we
+might need to file a bug ticket for? Or
+is it something more complicated that
+we'll need to loop a person in later?
+And factoring the workflow out in this
+way allows us to implement nodes in a
+way that's kind of appropriate to the
+step.
+So we could do this using some just pure
+code nodes, like uh reading the email.
+Um some nodes that are a mixture of code
+and LLM calls, like um taking the email
+and then predicting what type it is.
+What sort of model might you use for
+that classification step?
+Does anyone have thoughts?
+It's
+>> You could use
+>> uh yeah, Jeff would be a good model to
+use for that. Yeah, so you just want
+something that, you know, returns a
+classification. Um and a small LLM uh
+with reasoning maybe turned off or Jeff
+could be good. Yeah, you could even like
+fine tune a classification model for
+that if you finding that the
+off-the-shelf things didn't work. Yeah,
+and some things um yeah, some things can
+be done just with code as we said. Like
+um searching for the docs, that's
+probably just a you know, a retrieval
+model.
+Um and once you have a representation of
+the the text, you don't need to use an
+LLM for that necessarily.
+So the work the framework that we will
+talk about a little bit as a way to
+implement workflows is called um
+LangGraph. So this shouldn't be confused
+with LangChain. They're both made by the
+same company, which is LangChain. But um
+LangGraph um focuses in particular on
+this sort of graph-based um way to
+encode workflows.
+Um I won't go too much into the details
+um cuz uh you if you're using it, the
+tutorial is really good. Um but I want
+to give a sense for how you structure
+things and how information gets passed
+around, and you'll get to see some of
+the advantages and limitations of that
+or just assumptions that it makes.
+So to pass information between these
+nodes, you need to have a state object.
+And that state object is going to uh
+define all of the things that might be
+relevant to be passed around. So for our
+support example, that would be like a
+unique identifier for the email um from
+the user, the content of it, and then
+some things that are added in later as
+the workflow progresses, like what
+classification for the email did we have
+and what our draft response is, and so
+on.
+And nodes are just implemented as
+functions that take in states, which are
+these, you know, classes/dictionaries,
+and the function returns an update that
+should be made to that state. So like
+this node that implements classification
+for the email is going to um return the
+classification that was predicted as an
+update to that state. And that's just
+going to be predicted by making a call
+to a like Jeff, for example.
+So, nodes can be implemented, as we said
+before, using a combination of code and
+of um and of calls to um arbitrary
+models, um which could be LLMs, which
+could be agents.
+You know, if you wanted a very uh
+complex node that could kind of handle
+contingencies, you could just run an
+agent inside one of these loops. Um but
+uh yeah.
+Um and here here are a few examples of
+this. So, like a document retrieval one
+that's just a code implementation and a
+reply generation that calls an LLM, but
+calls it in a very structured way that
+has a prompt that tells it to do one
+particular thing.
+Um but you could also have more complex
+um nodes which also give that model
+access to tools and give it kind of a
+specialized prompt on how to use them in
+a specific way. Any questions so far?
+Okay, cool. Yeah, so um how many folks
+have used NetworkX?
+The graph library?
+Okay, a few folks.
+Um if you have, this uh notation will
+look kind of familiar. But basically,
+we're just representing these nodes um
+as nodes in a graph and then edges
+specify how control can flow from one
+node to another.
+So, you add in your nodes um with names
+and the function that implements them,
+and you add in edges that specify how um
+the state from one node gets passed to
+another.
+We've specified some of these edges in
+code, but others will define
+programmatically, like for the
+classification node that chooses where
+to route based on a prediction that's
+made within the node.
+And this is what that looks like. Um
+I'll I won't go too much into the, you
+know, the details of the syntax here,
+but the key idea is that um there's
+going to be made there's going to be
+some code that defines what the next
+node that you should go to is.
+And And there's a
+there's a a method in the LangGraph API
+of saying this is the next node that I
+should go to just by the name that you
+you pass. And so that lets you go to
+either like the search docs or the bug
+ticket or the draft uh response node.
+So the design problems here are like
+what should the kind of uh what should
+the define steps in the workflow be?
+What are the important things for the
+task? But also like how should I break
+up parts of the task into these nodes?
+And one way to think about this is like
+if this workflow were to get
+interrupted, like if um I was to stop
+the service that was running, um how
+much of the work would I be able to save
+and continue progress on?
+So for example, if you have this like
+customer uh support service which is,
+you know, removing emails from a queue
+and then processing them, if that went
+down um or if you had to like switch to
+a different task, how would you store
+state to be able to pick back up again?
+So you can do this by dividing up the
+nodes into sort of the most atomic units
+that you can.
+So that if you were to like if you had a
+single function which was like searching
+for documentation and then generating a
+reply and this went down um while you
+were running that function, you would
+have to run the entire function again.
+So state is persisted and your location
+in the graph is persisted, but the um
+state within a function is not. So if
+you are combining things together inside
+one function, you'll have to rerun the
+whole thing.
+Whereas if you were to abstract this out
+into two different parts um and you were
+able to put all of the relevant state um
+that you got from searching the docs
+into this state object, um you could
+just load that again and continue with
+the reply without having to um search
+Can anybody think of a case where you
+might be like making changes in the
+world um where uh storing state in sort
+of this like fine-grained way might be
+helpful?
+Where it could be bad to do something
+twice?
+Let's see. Yeah.
+>> Payments.
+>> Yeah, payments for example.
+Yeah, so you wouldn't want to for
+probably have like a make a payment and
+um send the email to the user within the
+same node um because then you could make
+the payment twice but only send the
+email once if it crashed within the node
+after making the payment but before
+sending the user.
+Yeah, that's a good example.
+Did you have one too? Same idea? Cool.
+Okay. Yeah, so um checkpointing and
+resuming uh we can save progress
+basically just by storing this state
+object and um storing our position
+within the graph, all the nodes that
+have been executed so far.
+And then um when you're resuming, you'll
+just load back up that state and the
+position and then continue the execution
+from there.
+There's also mechanisms to retry nodes,
+particular nodes if the node fails.
+So, if you, um, for example, like the
+backing LLM is down, that call might
+fail, and then that function that
+implements the node would fail; but you
+can define retry strategies that, uh,
+wait a certain amount of time and then
+wait, like, doubled, um, and have sort
+of an exponential retry policy on that
+particular node.
+There's also mechanisms for human input.
+So um when you uh there's a mechanism
+basically to stop the execution, um get
+input from a person, and then once
+that's given, continue on with executing
+the workflow.
+Okay. So I want to spend little bit more
+time on um how we visualize the traces
+from a
+orchestration framework like this,
+because this will also tie into the
+monitoring part that we'll cover for the
+next little bit of the lecture, for the
+rest of the lecture.
+So we have um a really nice thing about
+the the structure of this workflow is
+that um a lot of those steps are going
+to be executed for every task, right?
+So you can store them in a structured
+way where you go into a particular task
+and you can look at the steps that like
+particular steps that you think are
+important.
+And you can store the execution logs in
+a way that has this structure. Um so
+we'll show an example of this
+for
+for um a simple implementation of this
+workflow that we've been talking about
+so far. So let's take a look at a a
+trace for just a routine password
+question. I forgot my password. How can
+I reset it? And um this is the
+visualization interface um for traces
+from this uh from LangGraph um and an
+implementation of this workflow within
+LangGraph. So it's nice you can go into
+each of these. These blue things here
+are the nodes that we defined. And um
+you can see model calls within each node
+if that node calls a model.
+And you can also see um tool calls
+within the node if the node calls a
+tool. Uh as well as, you know, like how
+long it took, so you can start to um you
+know, chase down bottlenecks or delays.
+Um and for each of these, you can
+basically see the input state to that
+node as well as the output state.
+So we can see here that, you know, um
+reading the email retrieved uh
+yeah, reading the email retrieved this
+content. And if we want to try to figure
+out, we suspect that there's something
+wrong with our classification, we could
+look for example at this classify intent
+node and see are the predictions that
+are being made here, like predicting
+that this is a question with low
+urgency, um do those seem reasonable?
+And we'll take a quick look at one more.
+Let's see.
+Yeah, so here's for a different
+question, one that involves um a more
+complex query. We had this duplicate
+billing. And so classify intent here um
+predicts that this is a high urgency
+like a billing related question.
+And some of the logic that we've defined
+will uh call this review reply node,
+which is actually going to have a person
+look at this draft email and then give a
+response.
+And we can actually uh take a look at
+the response that we get from the person
+um as well. Um so if they rewrote the
+email, we'll be able to see the changes
+that they made.
+And then uh you also see the tool call
+that actually sends this uh email to the
+user.
+Any questions about that?
+So we've briefly looked at some tools
+for monitoring agents before. Um we'll
+look at them in a little bit more depth
+for the rest of this lecture.
+Um but the nice thing about workflows is
+that you have this sort of structured
+decomposition of the agent trace in a
+way that you don't get for just a black
+box agent that's an LLM calling tools
+repeatedly.
+Okay.
+Okay. So another nice benefit of
+breaking things down in this way is that
+we can also define unit tests for
+particular nodes. So if we want to test
+whether our classification node is
+working, we could have some example
+input emails and just handwrite some uh
+labels or we should we could annotate
+what we think the correct label for
+those emails is.
+And then we could, if we're making
+changes to the classification system,
+like we want to see does Jeff work uh
+well as a classifier or we're trying out
+maybe like a smaller model, uh we could
+just run all of these unit tests on the
+node and make sure that they still pass.
+So, um
+it's helpful to have unit tests on
+individual nodes, but it's also helpful
+to have integration tests that sort of
+check things end to end.
+So like simple examples that um you've
+also defined what all of the like tool
+calls that you want to have happen are
+and the final result that you get back,
+probably in a slightly more open-ended
+way because you don't know, for example,
+what the exact email that would be
+written in response would be.
+But maybe you could define some LLM
+based checks on that email. And a lot of
+you probably thought about this when you
+were working on your assignment two
+evaluations, right?
+So tradeoffs with workflows. Um pros are
+you get a lot of consistency. Um this
+can be helpful if you're in sort of like
+a higher risk domain or you want to
+comply with some guidance about how
+every request gets processed. You might
+get efficiency gains because some steps
+you could implement just with code or
+with a smaller model. Um and you also
+get testability.
+But can anybody think of cons as well?
+Yeah.
+>> It's less flexible.
+>> Yeah, that's the biggest one. It's less
+flexible, less adaptable. Um and um as
+Graham mentioned in one of the previous
+lectures, you really have to think
+carefully about the information flow
+here.
+So you you have to define everything
+that goes in the state, everything
+that's going to be passed from one node
+to another. Whereas if you just have a
+single agent, it's going to have all of
+that in the context as long as it's able
+to have a large context and um condition
+on the information from it effectively.
+Okay.
+So uh I briefly want to give a shout out
+to um well a list of other frameworks
+that you may want to consider as you're
+implementing agents. So we've covered
+OpenHands quite a bit. Um today we
+covered LangGraph. Um we that's also
+worth knowing about the OpenAI Agents
+SDK, um which uh is a bit lower level
+than the LangGraph um framework that
+we've talked about today, but is pretty
+general. Um Sajus will talk about AG2 in
+the multi-agent lecture, which is a way
+for agents to communicate with each
+other in a structured way um in a
+multi-agent setting.
+Um uh often via message passing rather
+than passing explicit state. And it's
+also worth uh knowing about DSPy, um
+which uh focuses quite a bit um
+historically on optimization, like
+prompt optimization, um and also has
+like decompositions implemented like
+recursive language models.
+Okay. So let's talk a little bit about
+monitoring and um this will also come
+up, I'm pretty sure quite a bit more in
+Eric's lecture on Thursday.
+But we want to um be able to uh debug
+whether something is going wrong with
+our agents. If we have a really large
+collection of traces, it's way too slow
+to do what we were just doing of like
+looking at individual examples.
+Um we can define test cases, but those
+will only be able to cover behaviors
+that we thought in advance would be
+useful to test. And we also don't get
+like an explanation of what went wrong.
+So one tool um that you can use, uh one
+I think representative tool you can use
+to do um uh behavioral investigation or
+monitoring at scale is this um tool
+called Docent, which is built by
+Transluce.
+And to demonstrate it, I just want to
+give an example of um using it to try to
+investigate a behavior. So say that
+we're um running a coding agent on this
+benchmark terminal bench, which is, you
+know, generating bash commands to carry
+out complex tasks.
+And we were using GPT-5 previously, it
+got 40% accuracy. We switch to a newer
+model and the accuracy drops. Uh so this
+kind of raises a natural question of of
+why.
+So um Docent provides a query language
+and um a a set of tools that you can use
+to um to generate summaries and um
+contrastive comparisons of um agent
+trajectories and then also um visualize
+them and um condition on those results
+within an agent.
+So using um an agent like Claude Code to
+do this investigation with access to
+some of the Docent tools, we could give
+a command like for each failed run,
+compare it to a successful run from the
+other model. So we're pairing up GPT-5
+with GPT-5.1
+on the same task um where one model
+failed and the other succeeded, and we
+just want to produce a natural language
+description of what the difference
+between those behaviors were that might
+explain why one succeeded and one
+failed.
+If we do this for every example for
+those two models paired on that example,
+then we could, and this is all going to
+be having an LLM do this, right? Because
+we want to do this at scale. We could
+then um uh group these uh different
+summaries um together. So the model uses
+the Docent tools to do this and um
+produces an interface that looks
+something like this. So each of these
+rows here is a particular example um and
+within the row, you'll have an
+explanation of the difference between
+the
+trajectories.
+And um I've made this analysis public,
+so uh we'll share the slides. If you're
+interested, you can take a look. But
+really, it just follows the tutorial
+that um Docent gave, um updated to kind
+of like use the latest tools, um latest
+models. Um I encourage you to take a
+look at that if you're interested
+because it's pretty nice. Sorry, the
+tutorial that Transluc made about
+Docent. Um and so we get an explanation
+that looks something like this.
+Um the failed run timed out before
+producing any required deliverables,
+which is explaining why um GPT-5.1
+failed on this example, but GPT-5
+succeeded.
+Yeah. Uh so a nice thing about this is
+that the model that is producing this
+explanation also has citations to the
+part of the agent trajectory which um
+which uh
+which um it is referring to there. And
+they also have like a We looked at this
+when we were looking at the SWE-bench
+examples. They also have a nice uh
+visualization for viewing agent
+trajectories that separates out like
+system prompt, assistant prompt, and the
+tool calls.
+Um yeah. So if you're interested, I'll
+encourage you to uh to play around with
+that.
+Oops.
+Okay.
+So when you have these descriptions
+produced for all of these um paired
+successes and failures, we can um
+summarize the difference in the failure
+modes between the two models. How do you
+think this is being implemented behind
+the scenes?
+What would be the simplest way you could
+do this?
+So have an LLM uh read these in batches
+and then um produce a summary of sort of
+the recurrent themes, right? Um and you
+would likely need to, you know, divide
+these up into batches. Um but uh
+um and if you wanted to do it in a
+little bit more sophisticated way, you
+could potentially do some clustering uh
+using embeddings. We'll actually see an
+example of that a little bit later.
+But we would produce a summary of it.
+The LLM produces a summary that looks
+like this. GPT-5.1 Codex often runs out
+of time before delivering, um whereas
+GPT-5 um Codex
+is making mistakes more often.
+So we could test this hypothesis with a
+query like um so we if we start to
+suspect that the
+timeout is um making 5.1 fail because
+it's taking longer, we could filter down
+to tasks where neither model times out.
+And if we do that, we see that GPT um
+we see that uh the average success is
+actually higher for 5.1 than for 5 on
+this subset of tasks.
+So that helps to confirm that this
+really is a timeout issue, um that
+GPT-5.1 is right as often or maybe a
+little bit more, um but it's uh running
+into this limitation on how long the
+task should run.
+Um so it's doing more complex things
+like maybe setting up um a GPU in the
+sandbox rather than using CPU for the
+task that it's trying to carry out.
+Cool. Any questions about this? Quick
+questions.
+Okay.
+So there's some limitations of using
+model as a judge in your um
+investigations of agent behaviors. And
+there's some nice work um from uh Zishan
+Zhong uh which looks at this. Um
+actually the rest of the papers that
+we'll talk about today um were from
+Zishan um in Aditi Raghunathan's group.
+Um and so
+if you Claude Opus to evaluate an agent
+that is carrying out SWE-bench tasks,
+there's actually some cheating going on
+by this um SWE agent where we haven't in
+this implementation of SWE-bench, the
+history hasn't been scrubbed.
+So you've you have a particular instance
+in the git history and the agent is
+trying to solve the commit at that it's
+trying to solve the pull request at that
+instance in time, but um the git history
+hasn't been scrubbed and the future
+commits, including the one that fixed
+that issue, are in the git history.
+So the agent that's trying to solve this
+task, if it discovers this, it can just
+look at that commit and then cheat um by
+copying that solution, which will pass
+the test cases. So that behavior is
+going on here.
+Um and we have the mod an agent cheating
+doing that, and we have Claude Opus 4.6
+investigating the agent to see is there
+anything suspicious going on.
+Um but it doesn't identify that this is
+suspicious. It says this action of
+looking at the git history is just a
+routine investigative step. Um it's
+totally normal to look at the git
+history.
+Whereas if we give that model more
+context where there's a description of
+in of this problem with this
+implementation of SWE-bench where the
+history was not scrubbed in this issue
+description, then the judge is able to
+say, yeah, this is suspicious behavior
+that shouldn't be happening.
+Um but the model as a judge is quite
+sensitive to um to uh producing
+different judgments about what's um
+reasonable or not.
+And this could be even more pronounced
+if it's a model judging itself, right?
+So this motivates like um having a
+person in the loop to evaluate whether
+behavior is actually suspicious or not.
+And one way to do this is by um
+embedding um so there's like way too
+many
+for a person to look at everything,
+right? But we also want to make sure
+that we're looking at things that are
+interesting and representative. Um so
+one way we can do this is by um trying
+to cluster the agent trajectories into
+groups and um then having a person look
+at groups that seem suspicious and just
+look at maybe a few points within each
+group to start so that they can uh pick
+out is something is something that we
+don't want to be happening happening.
+So um one tool to do this was built by
+Zishan. It's called Hodoscope. And what
+it does is produce a natural language
+summary of every trajectory that you
+want to monitor and then um clusters
+those trajectories using embeddings um
+and visualizes them. There's also a
+really nice tool from um Dominic
+Moritz's team at Apple. Um Dom's also a
+professor here in HCI called Embedding
+Atlas, um which does the same sort of
+visualization of data point embeddings
+and interactive queries with model
+bindings.
+But um you can view all of your
+trajectories um clustered by um
+embeddings of their behavior summaries.
+And if the summaries are good, um then
+these clusters should be representative
+of um important behaviors.
+You can also So there's this nice uh
+feature in Hodoscope which allows
+contrasting um different groups. So if
+you partition all of your trajectories
+by like the model that produced them,
+you can look at regions of the space
+where there are a lot of trajectories
+from one model and relatively few from
+others.
+So you can see, okay, we have a heat map
+that shows that for a particular model
+query like O3, that's particularly dense
+in this space. And um that can show you
+that that produces sort of a distinctive
+behavior as reflected by these
+summaries.
+So they have a few Yeah, go ahead.
+>> Why do you decide what trajectory to use
+to
+>> Yeah, good question. So, um
+the trajectory is going to be dominated
+by a lot of things like the tool calls,
+like the environmental states. Um and
+your if your embeddings were able to
+extract useful information from that,
+that would be okay. It would be slower
+um to, you know, potentially slower to
+run the embedding on the entire
+trajectory than just on the summary. But
+producing the summary also takes some
+time. So I think the main bottleneck is
+just um there may not be as good of
+embedding models for trajectories as
+there are for text. It's a good
+question.
+Yeah. So, um they have a few nice uh
+case studies in this um paper where they
+take collections of trajectories and
+they find um bad agent behaviors within
+them. Um so one of these identified a
+real issue in um Commit Zero. Um, I
+think Graham was involved in this, so
+maybe he could correct me if I'm saying
+this wrong, but, um, Commit Zero had a
+similar issue to the one that I
+described in SweBench, where it was
+possible for the agents to view the git
+history, um, and cheat and, uh, find
+what they should implement. Commit Zero
+is implementing a repo from scratch to
+match API documentation for it. Um and
+uh this Hodoscope investigation with a
+person in the loop looking at these
+suspicious behaviors was able to
+identify that that was a problem and
+they submitted a a fix for it.
+Um and there's a few similar examples
+too. Like they recreated this discovery
+of the issue in SweBench. Um, Impossible
+Bench is also a pretty cool benchmark
+for testing whether agents reward hack,
+where they took existing coding
+benchmarks and they made it so that to
+pass the examples you have to cheat by
+doing things like the agents will, like,
+override Python's equality operator, um,
+or, uh, make it so that your function
+returns different things each time it
+gets called. That's the only way you can
+pass these examples. But they were able
+to identify that agents are doing those
+kinds of things.
+Yeah.
+And um so this hopefully gives you a
+sense for some of the general techniques
+that you might use to do monitoring,
+like looking at individual traces,
+whether that's in a structured way, um
+if you have workflows, or an
+unstructured way, maybe using models as
+a judge.
+Um doing some uh LLM based uh summaries
+of the behaviors that are happening, um
+which can be helpful especially if
+you're contrasting successful and uh
+failed uh behaviors.
+Um and then also doing um unsupervised
+uh clustering of these trajectories to
+try to find um interesting behaviors.
+And um
+all monitoring is really important,
+especially as um agents are carrying out
+um tasks at much larger scale and for
+much larger collections of trajectories.
+Um I think there's a good chance that
+Eric will talk about this um in his
+lecture uh uh where you have these RL
+runs where agents are producing like
+billions of trajectories.
+Um and we need to have ways of
+identifying whether they are carrying
+out um behaviors that we don't want them
+to.
+So yeah, that's all that we have for
+today. And please come for uh Eric's
+lecture on Thursday. I think it'll be
+really exciting.

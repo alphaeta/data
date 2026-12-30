@@ -1,0 +1,1577 @@
+So today we're going to be talking about
+multi-agent systems and uh to start
+with, I want to uh go back to like the
+very first lecture in the course um and
+consider what an agent is. So you saw
+that like um an agent uh is something
+that receives an observation and reward
+from a shared environment and then uses
+this to guide its actions. So it takes
+some action to modify the state of the
+environment. So what is a multi-agent
+system? So in a multi-agent system, you
+just have multiple agents. So multiple
+of these entities that are um receiving
+observations and rewards from the
+environment and taking actions uh in the
+environment and these actions may be
+sort of uh pooled together to form a
+giant action and all of them act to
+change the state of the same
+environment. So uh for example, all of
+us are in this room. We have a shared
+environment um and we're all taking
+different actions uh based on the
+observations we receive.
+Um so
+with this idea of like what multi-agent
+systems are, uh I want to start off like
+asking you, so why do you think uh we
+want to use like multi-agent systems?
+So just you can raise your hand and
+Okay, so uh you are trying to pool
+expertise from different uh different
+sources and like have agents that have
+that bring different kinds of expertise
+uh into the into the picture. Yeah,
+that's a good answer.
+>> Some jobs can be done like parallel or
+async
+efficiency.
+>> Yeah, so it's more efficient so you can
+kind of use uh different agents to do
+parts of the task that uh don't depend
+on each other. That's also a good
+answer.
+>> Like maybe to break down the task in
+such a way that they don't need the
+context.
+>> So better use of context. So you can
+decompose tasks uh into like again these
+independent portions and then um reduce
+the amount of context you need for any
+particular portion.
+Um
+>> Have a dash of critic system where one
+is
+another agent.
+>> Yeah. So uh you could have agents play
+like essentially different roles. So you
+could have agents uh like critique
+solutions produced by one agent and then
+essentially you you refine using this
+feedback uh over multiple rounds of
+interaction.
+Yeah. Any any other ideas?
+>> Um can we assign
+>> Yeah, so you could uh you could make uh
+use of like specialized models uh and
+so use the best model for the task uh
+and have them work together in a
+multi-agent system.
+Yeah, uh did you have Okay. Uh These are
+all really great ideas and we're going
+to touch on all of them today. Uh so
+that's um So I'm going to organize uh
+this into like three themes. So the
+first theme um is that a multi-agent
+system is a better way to make use of
+test time compute.
+So these agents are abstractions that
+allow for more effective use of
+resources. And we just heard some
+examples of resources. So um like wall
+clock time is one resource.
+Uh compute with different model sizes is
+one resource. Um so
+a multi-agent system gives us useful
+abstractions to design um systems that
+make better use of resources.
+The second theme is um thinking about uh
+situations where agents have to interact
+with other entities.
+So these are um tasks that are
+inherently multi-agent where the task
+doesn't really make sense uh with only
+one agent in the system. So uh an
+example of a task that's inherently
+multi-agent is negotiation.
+So you can't negotiate with just one
+agent. Negotiation requires at least two
+parties and that need to uh arrive at
+some um some shared outcome.
+And the third one is uh a little more
+diffuse uh and it's we're going to look
+at situations where a multi-agent system
+uh gives us an environment for training
+and evaluating agents to do things uh
+for or abilities that are useful in a
+single agent setting.
+Uh so this is a little less clear right
+now, but we'll look at a couple of
+examples of this uh down the line.
+So yeah, the first theme that we look at
+is uh multi-agent systems for making
+better use of uh test time compute.
+And again, we'll start off with like uh
+thinking about a single agent system. So
+a single agent system typically works in
+a single stream. Uh it receives a a
+single stream of uh observations and
+takes actions based on these
+observations uh and uh
+and this accrues in its context or in
+its history. And there's some drawbacks
+to this. So one is one issue is context
+management. So the agent's entire
+interaction builds up in its context.
+You could take measures like compaction
+to to manage context, but these are
+necessarily a little lossy uh and you
+will lose information if you have one
+agent uh that has to manage all of this
+context.
+Uh a second is uh serial execution. So
+if you have a single agent taking a
+single stream of actions, all tasks have
+to be performed in a single sequence,
+even if they don't depend on each other.
+So maybe there's parts of tasks that
+don't depend on each other, um but
+because you just have one stream of
+action, you cannot uh parallelize
+execution of these tasks.
+A third uh is lack of specialization. So
+you if you have a single agent, you
+typically have a single model and that
+model has to do all the parts of the
+task. You can't assign some part of uh
+the task to a model that may be more
+specialized uh or more capable or more
+efficient uh in some situations.
+And finally, um it limits the amount of
+exploration that you can do given a
+certain like time or step budget. Um so
+agents don't uh have the ability to uh
+compare multiple approaches and um can
+sometimes get locked into one solution.
+Uh and multi-agent systems uh offer a
+way out of this. So they they allow
+agents to explore a variety of solutions
+and synthesize them.
+So the first kind of multi-agent system
+that we'll look at uh is uh like
+role-based decompositions. So here an
+agent is created um by prompting a
+language model to play a specific role.
+And this role uh is inspired by the role
+a human plays in some human
+organization. So you can think of um in
+a software company, uh you can have like
+a programmer and a project manager and a
+tester uh and a CTO and so on. Or you
+could in a medical situation, you could
+have uh people doctors in different
+specialties, so you could have a
+radiologist, a cardiologist, uh and so
+on.
+Um and one interesting thing is like
+when a lot of these approaches were
+proposed, it was also a time when
+language models um could be prompted to
+play a specific role uh and they would
+do better. So if you told the language
+model that you are an expert programmer,
+it would write better code. Uh if you
+said um you are um an expert reviewer,
+it would be more specific in its
+reviews. It would give you more useful
+outputs by just prompting it to embody
+this role of an expert.
+Um and and that kind of uh was one of
+the reasons why uh this sort of
+role-based decomposition helped in these
+systems.
+Um the second uh aspect of this is uh
+like agents in the system interact with
+other agents that are playing different
+roles. So uh obviously if all the agents
+uh have just one role, you're you may
+not be able to do uh all parts of the
+task. Um and um most of these systems
+relied on orchestration through a fixed
+workflow. So a fixed workflow is that
+there's a there's a predetermined
+sequence uh of how these agents act.
+Um and it's not entirely up to the
+agents how they organize uh the solving
+of some particular task amongst
+themselves.
+And finally, um these agents uh have
+different ways of communicating. So they
+may just write to a shared uh like
+message board uh or they may have an
+orchestrator and they only communicate
+with the orchestrator or they may not
+even communicate explicitly at all and
+just exchange artifacts related to the
+task that they're solving.
+So um to get a better idea of this, we
+look at this um this work called ChatDev
+um where they instantiate this like
+virtual software company.
+So uh they prompt uh agents to play
+different roles like CTO, CEO,
+programmer, reviewer, and tester. Uh and
+they have a fixed workflow for code
+generation. So they have three phases,
+three broad phases of of code
+generation. So the first is design, um
+the second is actually writing the code,
+and the third is testing the code.
+Um and then they break this down into
+subtasks. And in each phase, you have
+two agents that have these specific
+roles that engage in some back and forth
+conversation and produce some artifact.
+So in the first phase, um the CEO and
+CTO uh take the task and come up with
+like a plan or some ideas on how to
+solve the task.
+And what they do is they don't send a
+message, but they hand off the artifact
+that they've produced, which is this
+plan to the next phase. And in the next
+phase, um the agents that receive this
+artifact again engage in back and forth
+conversation to do their delegated part.
+So they, next the CTO and programmer go
+back and forth to write code and so on.
+And uh the sort of workflow aspect of
+this is that uh this only goes in one
+direction.
+So for example, once code is tested, it
+doesn't go back to design. So there's no
+flexibility. So you can't like have some
+something happen in testing and then go
+back to coding and then come back to
+testing and maybe go back to design
+again. So that sort of like flexible
+delegation isn't something that's
+supported uh in this sort of system.
+Um and we already saw uh an example of
+how you might implement a system like
+this. So uh in an earlier lecture, uh
+lecture 15, um like uh Daniel presented
+some examples from LangGraph uh or
+LangChain.
+Um and we also discussed a little bit
+about AutoGen, uh which is another
+framework where you can instantiate
+systems like this. And these systems
+give you like infrastructure to build
+these agentic workflows. So for example,
+here we have like a set of personal
+assistant agent um that has access to a
+calendar sub agent and an email sub
+agent.
+And what the the library provides, uh
+this is uh LangChain, um is it allows
+you to wrap each of these sub agents as
+tools and then have a supervisor call
+these sub agents uh using tool calls. So
+it can delegate to these sub agents
+using tool calls.
+But uh we also discussed in that lecture
+and in the lecture on planning that um
+having these fixed roles where agents do
+like well-scoped tasks is uh not really
+enough. So uh it's sort of limited by uh
+your like preconceived notions of the
+task uh and it may not be flexible
+enough to accommodate the specific tasks
+you're solving and it may not be well
+aligned. So uh in some of these cases,
+these multi-agent systems were used for
+tasks like human eval where a a high
+level design uh followed by uh coding
+followed by testing that might not
+really be the best way to solve like a
+human eval problem.
+Um so these pre-defined roles and
+workflows are uh limiting.
+Um and the solution to this is uh like
+having an open-ended delegation scheme
+which uses generic agents. So every
+agent is uh now not playing any specific
+role, but is just uh an an agent that
+has uh the same tools, uh the same uh
+sort of prompt as other agents, but
+offers like another instance of
+computation uh that can be used uh
+alongside uh other agents to to solve
+the tasks. And these can coordinate uh
+based on uh the sort of uh communication
+mechanism available to the agents. Uh
+and depending on the specific method, uh
+you might also be able to spawn more
+agents uh as needed. So in the previous
+uh like workflow setting, you had to
+decide all the agents and all the roles
+beforehand. Um you couldn't like if if
+you a new kind of agent, you couldn't
+sort of spin one up as you needed. But
+here, um some methods allow you to like
+scale up the number of agents um based
+on uh the kinds of tasks you're solving.
+So, uh any questions
+up to this point?
+Okay. So, the first open-ended uh
+delegation method that we look at uh is
+called multi-agent debate.
+Uh and in a multi-agent debate, uh
+essentially you have uh a set of n
+agents. They're all identical to each
+other. They all receive the task, all
+attempt the task, and once they attempt
+the task, there is an all-to-all
+exchange of their solutions.
+So, every agent gets access to every
+other agent's solution and is asked to
+refine its solution um based on this and
+update its response. And this continues
+for a number of rounds until the agents
+reach consensus. So, um the agents can
+like essentially agree on view all the
+other agents' answers and then agree to
+uh
+sort of submit one solution.
+And um like this allows agents to
+essentially uh explore a variety of
+solutions to the problem and converge on
+a good one over multiple iterations uh
+of of solving the problem.
+So, um
+and this allows agents to do better than
+the single agent setting. So, if you
+have multiple agents coordinating uh to
+solve a problem, it does better than uh
+a a single agent just answering the
+question directly.
+It also does better than a single agent
+uh working with reflection, which is uh
+having multiple rounds of iteration on
+its own uh based on feedback.
+And the third baseline here, uh which is
+interesting is it does better than the
+agents uh solving the problem
+independently uh and then aggregating
+through a simple majority vote at the
+end.
+So, um the the third baseline where you
+have a majority vote is a case where the
+agents you you have the same number of
+agents doing the same sort of uh amount
+of work, but you don't have the agents
+communicating with each other and having
+access to what other agents uh produce.
+So, uh it's uh it's a an important
+baseline to run here because it tells
+you the specific value of communication
+and coordination in this multi-agent
+system.
+So, debate is still like a fixed
+workflow where you have uh a fixed
+number of agents and they engage in this
+like strict round-based interaction.
+Um but you you could have tasks that are
+like different and that have different
+levels of complexity. So, the same kind
+of task like uh say uh solving a
+software issue uh could be really easy
+or could be really challenging.
+Um and having a fixed number of agents
+uh may not give you the flexibility uh
+to use compute well uh to solve the
+task.
+So, to tackle this, um we can like turn
+to a powerful idea in computer science
+uh which is using divide and conquer
+where you can divide a a task into
+subtasks which are of a similar type.
+And um then you can recursively repeat
+this. So, if you have like if you divide
+solving the task of writing some piece
+of code into the task of writing two
+simpler pieces of code and combining the
+solution, you can then like recursively
+divide this into
+like even simpler tasks and keep
+repeating that until you reach some sort
+of like atomic task that you can solve
+with a single agent.
+So, way you can adapt adaptively search
+deeper for when you're solving more
+complex tasks and um use effort as as
+needed uh based on the task.
+So, this is an example where um you have
+like a root agent that has to come up
+with a three-day family trip plan and it
+breaks this down into two simpler tasks.
+So, one is like finding uh a cherry
+blossom uh viewing spot and uh the other
+is finding a quiet temple and a kid
+activity um in a different place. And
+the second task is can we further
+decomposed into even simpler tasks and
+their solutions combined um to their
+solutions aggregated uh to get the final
+answer for the task.
+So, this is an approach called uh
+recursive agent optimization and the
+optimization part is something that
+we'll get to, but um here essentially
+you can recursively break down a task uh
+into simpler and simpler tasks until you
+uh you reach like a root node.
+So, how is this implemented? So, um this
+is implemented through a programmatic
+primitive for sub-agent coordination.
+So, you can use like the Python asyncio
+library uh to define this like very
+broad scope tool called launch sub
+agent. And the sub agent uh launch sub
+agent tool takes the sub goal as its
+argument. Um and because you're using
+this like Python infrastructure, you get
+everything that the Python
+infrastructure comes with for free. So,
+you can run multiple copies of multiple
+uh tool calls in parallel and gather the
+results using the asyncio.gather
+primitive.
+Um you can use a wait as a way to
+sequence operations. So, if you want to
+run um operations in sequence, you await
+each one. Uh but if you want to run them
+in parallel, you await just the gather
+call.
+And you can also use other features of
+Python's async context management tools
+to share state. So you can set variables
+and pass pass the values of these
+variables around uh to these um uh
+to these like sub-agent launch sub-agent
+calls.
+And this way of um sort of delegating to
+sub-agents uh using this launch
+sub-agent uh method and uh like
+recursive delegation uses context quite
+effectively. So you can see here uh on
+the graph on the right side that you can
+do as well as a single agent system with
+a context window of 40,000 tokens um
+even though the recursive delegation uh
+agent just has a context window of 8,000
+tokens. So even though the the context
+is limited, uh it's able to match the
+performance of uh of a single agent
+system with a much larger context
+window. And the single agent system with
+that same context window does much, much
+worse on this task. And you can also see
+that it allows you to tackle um more
+difficult problems. So they split the
+tasks that they were working on into
+three categories, uh easy, medium, and
+hard. Um and the single agent system's
+performance drops off uh to zero by the
+time you get to the hard tasks, but uh
+using recursive delegation uh allows you
+to do well even on the hard tasks.
+Yep.
+>> So is that like a step
+>> Yeah, I think so. Yeah. So uh it's uh
+yeah, it's I think it's accumulated
+across all agents.
+So we saw in um the recursive agent
+optimization work that you can uh
+delegate to like similar sub-agents, but
+you could also take this idea of
+delegating to sub-agents um and apply to
+a case where uh you're delegating to sub
+agents that have different abilities or
+that are powered by a different model
+and um this is uh what happens in the
+Marco approach and I think Marco has
+come up in uh one of the lectures before
+and will be discussed in more depth by
+JY in a future lecture.
+Um but in this approach um you have a
+manager agent that comes up with a plan
+uh which is formulated as a direct a
+directed acyclic graph um of tasks that
+need to be performed. So this tells you
+the dependencies between the different
+tasks and allows you to essentially
+figure out which tasks you can execute
+in parallel.
+Once you come up with this plan, you can
+delegate this to uh a number of uh sub
+agents and the thing here is that these
+sub agents don't need to be powered by
+the same model as the manager.
+Uh so you can have a smaller model
+that's tackling this more focused task
+um and executing this uh in parallel
+with other sub agents and reporting the
+results to the manager when it's done.
+So this way uh you can use like smaller
+models to do simpler tasks but still
+retain um the like long context
+reasoning and uh advanced planning
+capabilities of uh a manager model uh
+and like get the the sort of cost
+benefits of using a simpler model uh in
+uh to do the sub agent tasks.
+The effectiveness of of this sort of
+delegation uh is particularly high in
+like tasks that require you to act over
+long horizons and um have like
+parallelizable components.
+So on tasks like OS world or online mind
+to web or web tail bench which are
+simpler tasks um this doesn't
+the the single agent system is quite
+capable. But on oddities, which is a
+task where agents have to act for like
+many turns and do things like plan uh a
+trip to all 30 MLB stadiums, uh
+something like that, um which are highly
+parallelizable, uh you find like much
+bigger gains from using uh planning and
+delegation uh and sort of decomposing
+the task into simpler units that can be
+solved by a sub agent.
+So we can also uh take this idea of uh
+like having a planner that produces a
+sort of directed acyclic graph um and
+tells you what tasks, what subtasks
+depend on each other and apply it to the
+setting of of code generation.
+So um you can in this setting which is
+uh work by Jai, who's one of grand
+students and is actually in this class.
+Um they have a manager produce a
+directed acyclic graph uh as a plan just
+like Marco, but then uh have it delegate
+to a number of different engineer
+agents.
+And they have these engineer agents work
+on separate git work trees and have the
+manager merge these back into main when
+um they're ready.
+And then once these are merged, it can
+assign the tasks and you can repeat this
+until uh you you you have like a final
+review and integration step.
+So here, yeah, uh a manager produces a a
+dag for planning and the manager
+communicates uh with structured JSON
+messages with each of the agents and the
+agents use like git to work in parallel
+on separate work trees uh to ensure that
+uh like conflicts due to asynchronous uh
+action um don't poison other agents'
+context.
+So this is an interesting case of
+repurposing uh tools that we use for
+coordinating between people to also
+improve how we coordinate um multiple
+agents working on the same task.
+So another case of uh like using a
+manager to break down a task into sub
+subtasks that are executed by other
+agents um is uh this idea of blackboard
+coordination.
+So in the two approaches that we saw so
+far, a manager broke down the task and
+assigned it to some sub agent. Um the
+difference in the blackboard case is
+that a manager breaks down the task into
+subtasks and just writes them on a
+blackboard and you have these sub agents
+listening on this blackboard or
+continuously watching this blackboard
+and they can claim subtasks from the
+blackboard uh whenever the they think
+they have like suitable information or
+uh the budget to run the task.
+And once they're done, they can write uh
+their the outcomes back to the response
+board and these can be read by the
+manager. So here the manager isn't
+explicitly managing delegation in the
+same way as it did in the previous
+approaches, but um it's still able to
+break down the task uh and hand off to
+other agents um to solve it.
+So uh any questions about like this set
+of managed delegation setting?
+Okay.
+So yeah, so far we've looked at these
+like managed delegation settings where
+you have like some agent that's breaking
+down a task into simpler units and then
+delegating these uh simpler units to sub
+agents to to solve.
+Uh but one issue is that while this
+happens, uh the manager is just sitting
+there idle. So, you can like uh if you
+have this case where you have a main uh
+Claude code agent that's delegating to
+Claude code sub agents, you have this
+case where the manager has like many
+long stretches where it's just waiting
+and not taking any actions.
+And this is not a particularly efficient
+use of compute. So, if you were somehow
+able to have give the manager like
+useful work to do in those waiting
+periods, uh then you'd be able to use uh
+the agents, the set of agents that you
+have more effectively and solve the task
+um in with in much lower wall clock
+time.
+And this is what they do in this uh
+paper called uh DLM uh which uh has
+which proposes uh decentralized
+multi-agent systems uh with shared
+context.
+So, how this works is that you
+initialize you have like two primitives.
+Uh one is a task queue um and the other
+is like a shared context.
+Uh so you initialize the task queue with
+a set of tasks that need to be solved
+and these you have a set of parallel
+agents that can claim tasks from the
+queue and um then work on these tasks
+independently.
+So, here you have uh decentralized and
+asynchronous action. So, no one is
+delegating tasks to these parallel
+agents. These parallel agents are
+claiming tasks from the queue and um
+they're because they're running in
+parallel, they are not waiting for other
+agents to do something. They can just uh
+if there is some task on the queue
+that's unsolved and that they're able to
+tackle, they can claim it and start
+working on it. Um but these agents all
+need to produce one output. So, they
+have some shared context uh to to
+coordinate with each other and um and
+share share results and share progress.
+So, how does this work? So, this task
+queue is public and um every task is
+marked with uh when it's claimed, it's
+marked with the agent that's working on
+it or if it's done, it's marked as done.
+Um and for communication, you have this
+public message board. So, it's um it's
+basically a a list of messages that is
+viewable by all agents uh and is shared
+context for all agents. Um another
+important factor is that this is append
+only. So, you agents can't go back and
+like manipulate the context to uh
+rewrite what happened in the past. And
+finally, um you in this case, they have
+uh typed entries and uh the possibility
+of these messages on the shared message
+board uh including attachments. So,
+essentially if agents want to exchange
+something like a diff, they can write
+that diff into a file and share that
+file as an attachment uh on the shared
+message board and then another agent can
+incorporate that work uh by just
+applying that diff uh into its context.
+Another approach that uh I won't get
+into um in detail um is using git to
+coordinate an agent swarm. So, we saw
+earlier the case of using git uh to
+coordinate a managed uh multi-agent
+system where you had a manager agent
+break down a task and delegate parts of
+the task and then have uh the sub agents
+coordinate using git. But you can apply
+the same idea to an agent swarm, which
+is this decentralized asynchronous uh
+set of agents um that works in parallel.
+And the advantages you get from using
+git are you have like branchable state.
+So, you can uh branch from some state uh
+off of the codebase and work on it
+independently without interfering uh
+with another agent's work, but still
+have the ability to build on another
+agent's work.
+Um and the other thing you have is um
+you have this sort of attribution. you
+know exactly where some change came
+from. You can track the history of that
+change um using a tool like Git.
+So
+we've seen these this um idea of a
+communicating swarm of agents. So uh
+both Decentralized LM and Git Swarm um
+have agents that have some ways of
+communicating with each other.
+Um and
+what uh this paper which looks at
+scaling test time compute using uh
+communicating agents, they find that um
+communicating swarms do better than
+agents acting alone.
+So this is um these this is results from
+a task called ARC AGI 3, which is this
+um like difficult reasoning challenge
+where agents have to learn how to play a
+game and um then progress through levels
+of the game.
+Uh and they find that um agents that
+communicate as a team, uh so if you have
+a set of five agents that can
+communicate with each other, that's the
+team at five setting.
+Um that does much better than just
+choosing the best among five agents
+attempting the task independently. So
+this gives us like the specific value of
+communication here because uh in the
+best at five setting, you have you still
+have five agents um that are tackling
+the task, but they're working on their
+own and they don't get to share uh
+knowledge based on what other agents
+have done.
+But this is not always the case. So they
+on ARC AGI 3, you have like a strong
+benefit for using uh communicating
+agents.
+But they found that on terminal bench
+too, uh the so uh communicating team
+does better than the single agent um
+because it's running like twice as many
+attempts at the problem.
+But if these problems, if if these two
+attempts were independent of each other,
+that would have done even better. Going
+back to like our earlier discussion from
+multi-agent debate about baselines, uh
+this is in like running this baseline of
+having uh two two agents attempt the
+task independently and then aggregating
+their uh solutions off at the end.
+Um it gives us insight into like exactly
+why these agents are benefiting. So
+here, um you have multiple agents
+attempting the task and benefiting
+because they get more attempts at the
+problem, more compute uh to solve the
+problem, and not because they're
+communicating with with each other or
+collaborating in a useful way.
+And they find that what makes um like
+collaboration effective is the ability
+to share verified progress. So, what do
+I mean by verified progress? So if you
+run some experiment and you have some
+result of running that experiment, so
+let's say you um
+you are training a machine learning
+model um and you say, oh, I I ran this
+experiment and these are the numbers uh
+that this model gets on the test set of
+this benchmark. That's a verifiable unit
+of progress.
+Um and having verifiable progress
+sharing allows for effective
+collaboration. But in a task like
+terminal bench, um you don't have like
+uh really useful intermediate
+checkpoints of progress or uh
+intermediate artifacts that you can use
+for uh verified progress sharing.
+And that's one reason why agents are not
+able to benefit from communication. So
+when agents can share verified progress,
+they can build on each other's
+contributions and stack these to improve
+um improve how they perform uh by
+communicating.
+So uh this is like these are different
+approaches to scaling test time compute
+effectively using multiple agents as a
+an abstraction to think about how uh how
+to make use of compute. And before I
+move on to the next part uh of the
+lecture, I want to see if uh people have
+any questions.
+Okay.
+So now we look at um agents that
+interact with other entities. And
+the first example of this that we look
+at um is viewing human agent interaction
+as a multi-agent system.
+So earlier I said that like you have uh
+a multi-agent system is where you have
+multiple agents like perceiving the same
+environment and acting in that
+environment to effect changes.
+Uh and these agents could be like AI
+agents, so powered by LLMs, but they
+could also be humans. So humans could
+also perceive the same environment and
+um take actions and modify that
+environment.
+Uh and some examples of this from uh
+this benchmark called collaborative
+agent bench um are uh a setting where a
+human has some some goal which uh in
+this backend programming case is some
+reference piece of code that they want
+to recreate.
+Um and the way they can interact um with
+their environment is by sending messages
+to this agent. And the agent can um
+respond uh either by sending messages
+back to the user or um by writing code.
+And um the goal uh that the human has
+here uh is to recreate this reference
+piece of code uh and they need to
+effectively interact with the agent to
+solve this task. So this is one kind of
+um interaction pattern that uh you can
+see in like human agent interactions. Uh
+but there there may be other kinds of uh
+multi-agent systems that that can be
+used to model uh human agent
+interaction.
+An important
+of uh like modeling human agent
+interactions uh is the idea of a user
+simulator. So you could have like real
+people engage in this interaction, um
+but this tends to not be scalable for
+repeated evaluation and training.
+So if you want to build a benchmark that
+you can run like anyone can like get
+bring their model and run their model to
+see how well it does on this benchmark.
+You can't sort of require them to
+recruit participants for a study um and
+then pay those participants uh and then
+deal with the variation in uh like how
+these participants were recruited, their
+expertise and so on.
+Um so having uh all these factors makes
+it difficult to scale uh like having
+real people involved in this uh in this
+multi-agent system. So the typical
+solution for this is to have a user
+simulator. So have some way of
+simulating how a human behaves in a
+specific situation uh and have that
+simulator be the other agent in this
+multi-agent system.
+Um so for example here you have this
+environment and you have an assistant
+policy that's driving um the agent, but
+you also have a user policy which is a
+distinct uh like policy network uh that
+is taking actions in the same
+environment uh to respond to the agent.
+And um it sort of the the goal of the
+agent is to help the help the user with
+uh its goal.
+So help the user achieve whatever task
+uh it specifies.
+Um and this interaction may be graded by
+a third model which is a reward model.
+So the user model here is essentially
+providing the uh basis for how the agent
+responds, but it need not be the way
+that the agent is graded at the end of
+the interaction.
+So, if you have uh like a user simulator
+and this user simulator is a good
+representation of how people behave in
+an interaction, one way you could
+improve how agents interact with people
+is to train against these user
+simulators um and improve how an agent
+interacts with the user simulator with
+the goal of improving how uh the agent
+interacts with real real users uh
+downstream in some interaction.
+So, uh one example of this is is some
+work on training like proactive and
+personalized LLM agents, which was led
+by another TA for the course, Weiwei.
+Um
+in this setting, they have uh like a
+user simulator that is defined by some
+preferences. So, um here the user has a
+preference for specific kinds of
+questions.
+Um the user simulator also has exclusive
+access to some information. So, it has
+it can observe parts of the environment
+that the uh assistant cannot.
+Um and it also has some notion of
+effort. So, the user simulator um can uh
+sort of rate vague questions where the
+agent is essentially asking the
+simulator to do to solve the problem as
+high effort um and rate like uh cases
+where the agent uh asks useful questions
+or takes actions that makes it makes it
+easier for the simulator as lower
+effort.
+And there's also a notion of like
+adhering to the user's preference over
+um preferences for how uh the agent
+should interact uh with the person.
+And um they use this user simulator uh
+as part of the environment and train the
+agent uh with a composite reward. So,
+one term of this reward uh is for
+productivity which is um so they they
+train the agents to solve like coding
+tasks. So, uh like uh solve tasks where
+uh they have the user want some software
+issue resolved and the agent has to help
+the user resolve this issue.
+So, the first um term is productivity
+where uh the user the where the agent
+has to like essentially solve the issue
+and pass the test cases.
+So, this is typically how you would
+train a coding agent with just this
+term. Uh but you have two additional
+terms. The second is proactivity. So,
+how much the agent does to reduce the
+user's effort. So, if the agent uh takes
+actions that result in the user having
+to expend a lot of effort, it gets low
+reward uh for this term. Um and if it
+takes uh actions that reduce the amount
+of effort needed by the user, it gets uh
+a high value for this term.
+And the third is a term for
+personalization. So, how well it adheres
+to the specific user's uh preferences
+for the interaction.
+And they find that um training with this
+composite reward um does just as well as
+like training with a uh task success
+reward where you're only uh checking
+like whether the resulting solution
+passes test cases um in terms of
+productivity.
+But these other two terms which only
+make sense in this multi-agent system.
+So, the user's effort only makes uh is
+only defined when you have a user in the
+system and personalizing uh the behavior
+to the user's interaction preferences
+only make sense when there is a user to
+personalize to.
+Um these terms are not improved by just
+pursuing task success. Um and having
+this composite reward um improves uh
+performance on these
+also. So essentially you can use uh a
+user simulator to uh guide an agent to
+behave better uh in interactions with
+people uh by designing appropriate
+rewards and training in interactions
+with the user simulator.
+One risk of this um is the idea of um
+overfitting and simulator collapse. So
+if you have a one user policy and a one
+agent policy and you train these train
+the agent policy to interact well with
+this user, um it might learn to just
+interact well with that specific user
+and not interact uh and like fail when
+the interaction goes out of
+distribution. So maybe a different user
+has uh a different way of responding to
+the agent's actions and it might fail
+catastrophically when you go out of
+distribution um because it's overfit to
+uh working well with this one simulator.
+Um to see this like um in this paper
+they train a Quen three four 4B model um
+to be uh a helpful assistant in uh tow
+bench like tasks and uh they train it
+with each of these three uh different
+models playing the role of the user.
+And they find that um training reward
+goes up over the course of training in
+all three cases, but out of uh out of
+distribution evaluation initially goes
+up but then starts going down because uh
+the agent has overfit uh to uh the
+simulator it's being trained against.
+And the reason this happens is that the
+policy entropy collapses over the course
+of training. So the the agent doesn't uh
+explore different ways, uh different
+actions it can take um and like puts all
+its bets on one single type of action.
+One way to address this is to train um
+the uh agent with a diverse group of
+agents and uh this paper proposes two
+ways of inducing this diversity.
+Um one is called verbalized sampling. So
+in verbalized sampling, they essentially
+have um the agent uh verbalize a
+distribution over responses and sample
+from this verbalized distribution.
+Um and the other is uh co-training where
+they um train the user simulator
+alongside the agent. So there's no fixed
+target for the agent to like collapse
+onto.
+Um and this is this idea of um having
+having agents collapse onto some some
+sort of behavior when you train them to
+work well with each other uh actually
+goes beyond this like uh user simulator
+and assistant training uh and can effect
+like broader um broader interaction
+situations.
+Uh one example of this is where agents
+can form conventions um and uh develop
+uh emergent modes of communication when
+um they get really good at interacting
+with each other.
+So um in this paper, they look at um
+emergent language in multi-LLM agent
+interactions uh where you have one agent
+that you you have these two agents that
+are trying to essentially treat a
+patient and one agent can sort of take
+actions that um that take actions that
+either test or uh like uh treat the
+patient and the other agent has all the
+requisite knowledge for how to treat the
+patient.
+So there's some asymmetry here. One of
+them can actually interact with with the
+patient. The other knows what to do and
+um these agents have to interact to
+bridge this asymmetry and um solve the
+task.
+So the the challenge here is that there
+is a notion of time pressure.
+So uh the agents have some sort of
+budget for interaction and if they
+exceed that budget, the patient dies. So
+um they um they don't get reward for
+doing that.
+And what they find is that when the
+pressure is high, so when there is uh
+when there is high pressure and the
+agents don't have a lot of uh time to
+communicate, uh agents develop these
+codes uh that only this other agent can
+understand, um but are not like
+intelligible English uh because they
+they know that they just need to produce
+some message that this other agent
+understands uh and that leads to success
+on this task, but it doesn't need to be
+uh generally intelligible.
+So you can see that like after many
+rounds of interaction um in this high
+pressure situation, they produce these
+like very terse uh messages that aren't
+really English anymore, uh like done
+plus DIM or T1 LF GNT uh 20S.
+So these are cases where like these
+agents negotiate that they're going to
+use these symbols to refer to um to
+refer to specific things and once
+they've once they have that agreement,
+they can like safely use that symbol uh
+as a convention uh when communicating
+with each other.
+You can measure this um using uh
+perplexity. So you can see how
+predictable this uh text is to a uh
+model that's trained on English web
+text. So they use GPT-2 um in this work
+and they find that um for agents that
+are trained with a low time budget,
+which uh is the high pressure situation
+um and have the ability to like
+negotiate and um discuss how they will
+communicate and form these conventions.
+They find um that perplexity goes up a
+lot um as the agents interact. Uh and
+this deviation from English um is uh
+what allows them to succeed within that
+time budget. So perplexity high
+perplexity essentially tells us that um
+this this text does not look like
+English. Uh and um the success rate
+tells us that even though it doesn't
+look like English, um these agents are
+able to like understand what the other
+agent intended to communicate and
+successfully solve the task uh together.
+So you might think uh looking at this
+slide that like these are just some
+arbitrary symbols um that the agents
+come up with um that like these aren't
+actually like uh they may not be useful
+in other situations or something like
+that. But these can have like
+interesting structure and properties of
+their own. And for this uh I thought the
+examples from the OpenAI hugging face
+hacking incident were really
+interesting. So in this setting um you
+had agents that were communicating using
+uh directory names uh in a sort of
+shared namespace and um these directory
+names don't have like you can't write
+like extremely long directory names. I
+think there's some sort of uh system
+limitation on how long they can be. And
+the other thing is that these um these
+directories could also contain other
+files so you need some sort of some sort
+of way of recognizing that this
+directory name is actually a message and
+not just the name of some file.
+And to do that um these agents seem to
+adopt uh like interesting conventions.
+So they prefix all their messages with
+um this string ZZ uh which essentially
+is um is sort of allows another agent to
+identify that uh this is this like
+directory name um is a message from from
+another agent.
+Um there's also some sort of
+identification of the message type. So
+you have queue or ask for questions. You
+have um offer for offers, uh assignment
+uh so where one agent is assigning a
+task to another.
+Um you also have agents uh proposing
+ideas or replying to something that
+another agent sent. Um and these are all
+like uh sort of tagged in the first term
+after ZZ.
+And next you have like some tag for the
+sender. So you have like phase one big
+or V8 big int 392B.
+Uh so you have the agents like
+identifying themselves as a sender
+because this is a shared message board
+um and agents need to know who sent some
+message uh so that they can respond to
+that agent when uh when they need to.
+And then there's also a to field and
+then there's text. So what you see here
+is like this clear structure in how
+these directory names are composed and
+they're not arbitrary uh even though
+they don't look like any human language.
+One risk here is that if you have agents
+communicating and coming up with
+conventions like this, it's difficult
+for people to supervise what's going on.
+Um so if you read any of these messages,
+you might not even think that this is
+like an instance of agents communicating
+and um this could pose like this for
+monitorability or safety.
+Um and it's important to monitor and
+understand how agents uh form
+conventions um in in these settings.
+For the last two uh examples uh of
+agents interacting with other entities,
+I'm just going to share some very high
+level uh
+uh like ideas about two other papers.
+The first is um simulating an agentic
+marketplace. Yeah, sorry, you had a
+question.
+>> Sorry, yeah, I just wanted to ask a
+question about the uh
+with this kind of like emergent
+communication, what was the pressure uh
+for doing so?
+Was it was there some sort of like
+penalty or like
+>> So the agents had a communication
+budget. Um it was like basically how
+many tokens they could produce or some
+function of how many tokens they could
+produce, and they had to fit their
+message within that window.
+Um if they exceeded the budget, the
+message would not go through or the task
+would fail.
+>> I guess like I I mean cuz I've also
+thought about this, but like I
+perspective I thought
+that sort of like budget might not be
+realistic or it's unclear whether like
+that actually like something that
+>> Um so you could you could imagine like
+so this happens, so it it clearly is
+realistic, but in this case, if there's
+a system limit on how long a directory
+name can be, that is functioning as
+almost an identical pressure uh in this
+situation.
+Um in other cases, maybe um agents have
+like token limits uh that they can
+spend. Maybe they get shut off after uh
+they've produced a certain number of
+tokens. Maybe they have turn limits. Uh
+there there could be other notions of
+like cost and budget that could uh add
+pressure to these interactions. Yeah.
+Any uh any other questions?
+Okay. Yeah, so um in this work called
+agentic marketplace, they um they
+simulate the setting where you have
+agents representing people in a
+marketplace uh and they look at what
+kinds of utility uh agents can achieve
+when they negotiate on behalf of people.
+So they have um like um this restaurant
+setting uh where you have one side of
+the marketplace uh being businesses and
+the other side being customers and
+customers are trying to get good deals
+from these businesses in this
+marketplace and they're allowed to
+communicate and negotiate uh deals um in
+this setting.
+Uh another one is like simulating this
+town of generative agents. Um so here
+what they're trying to do is just
+realistically simulate human behavior.
+Um and um they come up with a way to
+give agents like coherent memories and
+have agents access these memories and
+produce contextually appropriate
+responses and they find that um agents
+get up to interesting activities in this
+town uh where they're interacting with a
+bunch of other agents who are also going
+about their lives.
+So the final part um of this uh is going
+to be on a couple of vignettes on um
+using multi-agent systems as
+environments for training and evaluating
+agents.
+The first case uh that we'll look at um
+is training agents to express
+uncertainty in responses. So if you had
+if you asked an agent a question uh
+which is like what is the capital of
+Mauritania and the agent just said like
+it's uh Nouakchott.
+Um everyone would think okay so the
+agent seems pretty sure um that this is
+the answer. But if the agent used a
+weakener um and hedged by saying like
+I'm not sure maybe it's uh Nouakchott.
+Uh, people tend to reduce their reliance
+on language models, and expressing
+uncertainty this way is important for,
+uh, like, uh, ensuring that people can
+trust the outputs of
+uh and can like appropriately consume
+these outputs, um and with inappropriate
+expressions of confidence, you might
+have people act on like knowledge that
+is hallucinated or false.
+Um and that might have downstream
+impacts.
+So you could train agents to have better
+calibration in in a variety of ways. So
+calibration is not necessarily a
+multi-agent problem, but the specific
+case that we look at um is a is some
+really cool work on setting up a
+multi-agent game that incentivizes
+agents to be more calibrated.
+So this is an information seeking game
+where a person asks this orchestrator
+agent a question and the orchestrator
+can delegate to um one of two
+specialists.
+Um these two specialists have access to
+different retrieval databases and they
+can use like a search tool to access
+this retrieval database and um then once
+they get some information from the
+database, they can get back to the
+orchestrator um using either hedge or
+answer.
+So um this parallels the case that we
+saw earlier. If they just answer, uh it
+signals some level of confidence and if
+they hedge, uh it signals some level of
+uncertainty on the answer.
+When the orchestrator receives um like
+one hedge and one answer, uh it's
+incentivized to trust the more confident
+response.
+So um it uh would like it would use the
+uh the more confident agent's answer uh
+to get back to the user.
+So what we like a good player um in this
+game will appropriately use hedge and
+answer to indicate confidence so that um
+the orchestrator can correctly choose uh
+agent's response to use. And if both
+agents hedged, then the orchestrator
+would choose randomly. If both agents
+chose answer, the orchestrator would
+again choose randomly. So you need
+agents to learn when to hedge and um
+when to to answer. Now, why would the
+agents behave differently? So the agents
+have access to different sets of
+documents.
+And because they have access to
+different sets of documents, one agent
+uh can be more certain based on the
+topics about which it can retrieve
+documents. So if you have a question
+about medicine, which is the example
+here, um agent C here has access to a
+database of medical documents. So it can
+access like more reliable sources of
+information and doesn't have to rely on
+its like parametric knowledge. Um and it
+can like provide a more calibrated
+response um if it uh if it knows that
+it's the it's the specialist that has
+access to these documents.
+So what we uh what this paper does is
+like essentially sets up this game where
+learning when to hedge teaches the agent
+to be calibrated um about its parametric
+knowledge.
+So an agent answers based on this
+parametric knowledge when it cannot uh
+find relevant information in that
+document database.
+Um and you have like uh essentially this
+payoff matrix here. So you have two
+agents that can take one of two actions.
+Either they can search and answer, so
+they can find some document and answer
+based on that document, or it can uh
+guess uh and hedge where it just uses
+its parametric knowledge to produce some
+uh some output. So if both agents search
+and answer, um then the supervisor
+chooses between them uh at random. So
+the chance of uh the supervisor getting
+it right is the chance of any one agent
+um guessing correctly with search. So,
+it's the average of the two.
+Um but if uh one of the agents one of
+the agents chooses to hedge, then the
+supervisor would side with the other
+agent and the chance of the entire
+system getting it right is um the chance
+that the agent that searched uh guesses
+correctly.
+And if both of them hedge, um then again
+the supervisor is choosing randomly. So,
+the reward is just the the chance that
+any agent guesses correctly based on its
+parametric knowledge.
+Um and because the game is set up this
+way, um you have a situation where um
+alpha, which is the chance that uh an
+agent guesses correctly with search is
+much higher than the chance that the
+agent guesses correctly with based on
+just parametric knowledge because now
+the agent has like relevant information
+from um from retrieving from this
+database.
+And um that puts you uh in one of these
+in in the green region. So, if you
+assume that A1 is higher than um alpha 1
+is higher than alpha 2, it puts you in
+this green region where um agent one
+chooses to search and answer and agent
+two chooses to guess and hedge.
+And um this is determined by like its
+own estimate of alpha and beta. So,
+alpha um tells you the chance of getting
+uh getting the answer right with search
+and beta tells you uh the chance of
+getting it right based on parametric
+knowledge. And if you have good
+estimates of alpha and beta, that's
+essentially what calibration is about.
+Um so the way the game is set up elicits
+calibration as the equilibrium outcome.
+Um I think what's really cool about this
+paper is not the specific task or the
+specific setup, but um it's this idea
+that you can set up a
+where multiple agents interact and the
+outcome of this interaction um is some
+desirable behavior. So, um you uh you
+have multiple agents like uh interact
+and guess or uh answer or hedge and uh
+based on whether they answer or hedge,
+they get some reward as a collective and
+that incentivizes the agent to be uh
+more calibrated.
+And you can also sort of uh manipulate
+or set up these games um to elicit
+specific outcomes like better
+calibration. Uh so I think that's uh
+something that's uh very interesting
+about this paper.
+And the last example that we'll look at
+um is trying to answer this question of
+how we can trust a really powerful
+agent. So, an agent that's more capable
+than us. So if if let's say we have
+artificial super intelligence um that's
+smarter than any any person, how do we
+know that it's telling us something
+true?
+Um so in this paper on uh debate, they
+um simulate the situation by having
+giving um a a language model some access
+to some text and then having the model
+uh justify uh the answer to this to this
+to a question that's based on this text
+to a person. And what the person needs
+to do is figure out whether the agent is
+correct or wrong. So there's there's two
+possible answers here uh and the agent
+is going to justify one of these answers
+and based on the agent's justification,
+the person needs to decide uh whether
+the agent is correct, whether the agent
+is saying something that's true about
+this text or uh the agent is wrong.
+But the person doesn't actually know
+what's in this text, so the person can't
+read the passage itself. So they have to
+rely what the agent tells them. Um and
+the first thing that you might do in
+this situation um is just engage in some
+back and forth interaction uh with with
+the agent.
+And if you're convinced by this
+interaction, you would choose um you you
+would say, okay, this is this answer is
+right or you would say this answer is
+wrong.
+Um but the issue here is that you
+actually don't know. If the agent is
+really persuasive, if the agent is very
+good at like convincing you of something
+that's false, you could come to the
+wrong conclusion um even though the
+agent is actually doing something that
+um is good. Like it's it's being
+persuasive. So that's a that's typically
+a positive quality um and even though
+it's exhibiting that strength, uh it
+turns out to mislead you.
+An alternative that they propose here is
+to have one agent debate against another
+agent. So you don't have a single agent
+setting anymore. So you have this
+multi-agent setting where you have two
+agents competing with each other. Both
+the agents have access to the text. Both
+can make arguments about which answer is
+correct.
+And based on reading the transcript of
+this argument, um the judge decides
+whether uh decides which answer is
+right.
+So now, why does this work? So what does
+change changing uh the single agent
+interaction to a multi-agent interaction
+do here? So if one agent tries to
+mislead you, the other agent um is
+adversarial to the agent that's trying
+to mislead you and can argue that hey,
+you know, this agent is um like I have
+this evidence that this other agent is
+wrong.
+Whereas in the single agent setting,
+which they call consultancy, you only
+hear arguments from one side. You don't
+get to see um what the other side is or
+you don't get to hear another
+perspective.
+Um and a third mode, a third protocol
+for supervision that they propose is
+interactive debate, which is the same as
+debate, but um the judge can now ask
+questions and like uh essentially have
+like specific requests from the two
+debating agents.
+But the outcome is the same.
+Um and they find in experiments with
+human judges playing this game that uh
+debate helps judges arrive at better
+conclusions.
+So um in the consultancy setting, um
+judges um that were interacting with an
+agent defending the correct answer
+tended to be right um and tended to like
+choose the correct answer, but really
+suffered when the agent was asked to
+justify an incorrect answer.
+So they were uh you had this persuasive
+agent um like essentially uh try and
+justify a wrong answer. So the the
+people could be persuaded and choose the
+wrong answer based on this interaction.
+But in this debate setting, um you don't
+have that happen and you have um the
+agents like try and call out each
+other's arguments and it helps the judge
+uh decide what argument is correct um
+more successfully.
+So that's it for today's lecture. So
+those um as an overview, uh we saw that
+like multi-agent systems allow you to
+make better use of test time compute um
+and allows you to train agents to
+interact better with other entities um
+and also um allows for creative uses of
+multi-agent systems to improve single
+agent abilities.

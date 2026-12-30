@@ -1,0 +1,1966 @@
+So yeah, hi everyone. I'm super excited
+today to have a guest lecture from uh
+Karthik Narasimhan. So um Karthik has
+Karthik's work is has always been a
+really good place to look for kind of
+what the future of the field might look
+like.
+So um during the PhD, during his PhD, he
+did some work on um deep reinforcement
+learning for NLP or information
+extraction. And um it has gone on to
+write a lot of the papers that we've
+been covered in class uh throughout the
+semester, like um some of the benchmarks
+including SuperGLUE, um WebShop, some of
+the papers as well, uh like Swe-bench
+and um ReAct and Reflexion were all
+pioneered by him.
+And um he's worked both in academia and
+in industry, um spending a year at
+OpenAI where he worked on the first uh
+GPT, as well as at a startup uh working
+on agents, um Sierra.
+And um today he's going to talk about a
+really important talk topic, uh how to
+trust your AI agents. So really excited
+for his lecture. Thanks so much for
+joining us, Karthik.
+>> Awesome. Thanks, Daniel. Um hopefully
+you can hear me okay. If you don't hear
+me at some point, just like raise your
+hands or something. I think I can see
+see most of you in the in the seat. Um
+so I guess I I was trying to think about
+like what is um uh most appropriate for
+for um, you know, talking about today,
+right? And I I sort of settled on this
+idea of, you know, uh trusting your AI
+agents and uh this talk will sort of
+cover some aspects of evals and
+benchmarking, but I sort of want to, you
+know, keep this at a broader level.
+Um, and I'll I'll try to give you, um,
+uh, a sense of like where I think the
+the field is heading, uh, some open
+thoughts and open questions. And
+hopefully, you know, at the end we can
+have some time for discussion as well,
+and would love to hear what you're all,
+uh, thinking about or, you know, get
+questions and and so on.
+So before I sort of get right in, I I
+wanted to um uh just give a quick poll.
+Uh it's nice that I I this would be
+fully on Zoom and you will all be on
+Zoom, but uh I can actually see you uh
+physically. Um so just raise your hand
+if you know, you you've all been using
+coding agents, I'm pretty sure.
+Um raise your hand if you sort of review
+every line when you use any of these
+agents.
+Okay, I don't I don't see any hands.
+Okay. Um how many of you are are more
+the YOLO mode where, you know, you you
+sort of merge or just just use agent
+output without actually reading every
+line and uh not even looking at most of
+the stuff.
+Okay, that's that's more indicative,
+right? Um and so the question both these
+questions are fairly obvious why I'm
+asking them, right? So on one hand, you
+sort of have um this impossible task of
+like going through 10,000 lines of code
+or more, right? And and that's the cost
+there is like you're spending a lot of
+manual hours. But on the other side, as
+most of us are probably leaning towards
+this red side over here, right? Um there
+is a silent cost of errors that don't
+get actually caught, right? Um and they
+come us come and bite us back um later
+on. And you know, if some of you are
+following the news these days, there's a
+lot of talk around, you know, cyber
+attacks and you know, uh vibe coded apps
+that have security issues and whatnot,
+right? So I won't get into all of those
+issues here, but um sort of wanted to
+just make the case here, you know,
+there's these two extremes. And what I
+want to sort of urge us to think here um
+uh today and you know, in in the future
+is is there a good middle ground here,
+right? So can we basically work well
+with these AI agents such that we're not
+stuck to any of these two extremes and
+um we we we can find some good answers
+where we actually are in the middle.
+And so the the main point of my talk
+here is um I would say we're sort of in
+this era where generation is very, very
+cheap, right? Um and this doesn't apply
+just to code. I mean, if you're a
+researcher, you know, the amount of uh
+papers coming out is just like
+exponentially increasing, peer reviews
+under pressure, all that, right? Um so
+generation has become really, really
+cheap with these AI agents, but then
+verification is the expensive part,
+right? And um and one might sort of
+think that this is a a now problem, but
+it's always been a problem um in every
+era of AI, right? So um it's just that
+this problem is is is much, much more um
+acute right now.
+Um and and what I want to sort of
+present here is, you know, walk us
+through how um almost every era of AI
+that we've had in the past and and
+current, right, has depended on sort of
+this source of ground truth or the
+source of verification and how expensive
+it's been to obtain that.
+And so I would roughly think about a a
+sort of a verification ladder over here,
+right, starting from human labels, gold
+labels that we had, going to rewards,
+going to sort of like tests that are
+automatically available in the real
+world, um simulations and so on. And
+then we're sort of in this in this
+question mark over here, uh which is the
+next era or next phase of of how we can
+actually verify agents. So let's first
+take a look at some of these specific
+parts and you'll see where um this sort
+of leads us.
+Um and by the way, if there's a question
+in between, just like raise your hand or
+something or you know, or Daniel, just
+interrupt me and and I can stop and and
+take it.
+So um to sort of start off, right? So I
+I I I think most of you wouldn't
+wouldn't have been born at this time uh
+when when Terry Winograd actually did
+this, but there was sort of like how AI
+started was with this demo era, um a
+classic task that, you know, we always
+talk about is is Shrdlu, um which which,
+you know, Winograd did in his MIT PhD
+thesis, where this was kind of like the
+first demonstration of a of an AI system
+that could do things, right? So that
+could like follow natural language
+instructions. And so when we started off
+with AI, it was all about demos, right?
+So there was there was like a very
+specific system like Shrdlu or Eliza or
+expert systems and all of these. And
+there was no verification at all, right?
+So it was just, okay, I built this
+system, look at it, it's doing cool
+things. Um and there's no way to even
+measure um intelligence or like, you
+know, automation to some extent, right?
+So we started off with that. Um and very
+quickly once statistical machine
+learning sort of took over, right? We
+started thinking, okay, you know, we
+actually need to figure out and make
+measurable progress on tasks, right? And
+this this this kind of thing sort of um
+uh ended up splitting the whole AI field
+into these subfields, right? So
+subfields that some of you may or may
+not remember, but you know, subfields
+like NLP, computer vision, uh
+reinforcement learning and so on. And
+then we sort of further split them up
+into these narrow tasks, right? So the
+idea of of evaluation in this era, um
+which is it's probably the first first
+um time we thought about evaluations and
+and benchmarks in general, um is to
+basically, you know, think of a a pretty
+well-contained narrow task, right? Um so
+something like syntactic parsing or
+question answering and whatnot. And then
+you'd sort of go and collect labels from
+humans, right? So you you do that. It's
+it's quite expensive, but you do it only
+once, right? So you say, okay, humans
+are the experts here, um ask them for
+the answers or ask them for the gold
+parses. And then once you do that, you
+have this data set and we used to
+basically spend hours and days and
+months uh trying to train models that
+can do well on these data sets, right?
+So try to try to train these models that
+can produce the exact same answer,
+right? So here there was no sort of um
+or very little ambiguity because the
+answer used to be just this one
+particular thing that that the model had
+to produce and if it didn't produce that
+answer, um it was incorrect, right? So
+this whole process was was basically
+what ran many of these fields for
+decades, right? So um uh NLP vision RL
+like I said and all the machine learning
+uh era was basically defined around
+these data sets where we would do this
+entire process and then report accuracy
+and slowly hill climb our way, right?
+Um and over time these data sets became
+bigger, right? As deep learning came
+into play, right? We had these neural
+networks that were a lot more powerful
+than, you know, hand labeled classifiers
+and feature based classifiers and all of
+that. And over time, right, we sort of
+got these data sets that got bigger and
+bigger, um but they were all still
+fixed, right? So they were all still
+static data sets um or static
+environments which had their tasks
+fixed. And the idea was, you know, the
+models were getting more and more
+capable slowly, right? Um it's it's
+nothing compared to the the pace we're
+seeing right now, but we still had this
+sort of um uh plot over here where, you
+know, ImageNet was was probably the
+first big deep learning um uh data set
+where where, you know, you you had more
+than a million a lot, a lot more uh
+images than than we had previously. And
+then there were all these like different
+environments here that that took it took
+us towards large scale evals, right? So
+we used to have just the tens or
+hundreds of labels, labeled data sets,
+and we sort of moved to large scale
+evals.
+Um and then, you know, sort of we we ran
+into the first problem, I'd say of um
+these kind of environments, right? So um
+over time, these static benchmarks just
+became easy for models to to beat,
+right? So if you sort of look at this
+graph here, MNIST, which is a classic uh
+benchmark in in all of machine learning,
+right? It it took more than, you know,
+15, 16, 17, 18 years um for you uh for
+for us to actually have models that
+could do better than humans, right?
+Um and then ImageNet took much less
+time, around six years or so. And then
+tasks like GLUE, which is like this
+collection of natural language
+processing tasks was was even much less,
+right? So over time, we sort of had this
+thing where, you know, our measurement
+allowed us to to really, you know, go
+fast and make fast progress in um
+developing models that that could that
+could sort of like reach human level
+performance on these.
+So I I'd say like the the first era,
+right, was basically around these static
+tasks and um we we realized okay, models
+can become really, really good at them.
+And so that sort of moved the question
+from can these AI models label things to
+sort of can they act, right? So we had
+this sort of prediction error over here
+where the models were just not good
+enough and therefore we made the task
+much, much smaller and much more
+contained. Um and we we had this
+prediction error where, you know, the
+basic idea was like you give an input to
+the model, the model gives you an output
+which is usually a label or an answer or
+something very specific to that task.
+And we would just check it with the gold
+label, right? The gold annotation that
+the human had. So very simple process,
+right? That was the verification process
+that we had. Um but then, you know, we
+sort of
+said, okay, models are really good at
+this. Why don't we move it towards um uh
+something a little bit longer horizon,
+right? So we we move towards this idea
+of agents. Um I mean, the idea of agents
+have existed over time, you know, but
+what I meant to say is like we we
+started paying more attention to this
+idea of agents and and verifying how
+well they can um act in a particular
+environment, right? So none of this is
+new to you, the whole class is on
+agents, but we sort of moved away from
+one step to many, many steps that a an
+AI system could take. Um have many, many
+different paths, different valid
+solutions, uh side effects and all of
+that.
+And so to check how well AI agents could
+could act, right? We needed a different
+kind of verification, right? So we
+needed to think about um allowing the
+agent to act, take many, many different
+steps and then think about how well we
+can measure whether what the agent did
+over all these steps is good or not,
+right?
+Um and early versions, you know, uh
+there was a lot of work um uh including
+some work that I did in my PhD myself,
+right? That that sort of built these
+environments that tried to test these
+agents on how well they did it, right?
+So one one uh area was that that I I
+particularly spent some time on was this
+idea of text-based adventure games where
+uh I don't think anybody would have
+played these games, right? Has Has
+anyone played this text adventure games
+here?
+Show of hands if you have. Oh, I see one
+hand at least. Oh, that's great. Uh so
+if if you played these, I mean, I don't
+think these games are popular anymore,
+but um if you played these, right, these
+are sort of like these games where you
+can you can talk to the to the um uh the
+environment in text and, you know,
+imagine a world and play the same. So
+there were early versions like that
+mostly relied on games or, you know, uh
+there were there was also this work
+called mini World of Bits where um uh
+they they built a um uh sort of web
+simulator with like small simple
+benchmarks uh web benchmarks, right, web
+pages.
+Um but the the the sort of tasks were
+still sort of very synthetic, right? And
+so the question um with with these
+agentic benchmarks was how do we sort of
+go towards more realistic agentic work,
+right?
+Um and uh I'll I'll maybe go through
+three particular benchmarks that we
+worked on in in in in my lab and um I I
+sort of wanted to present these as like
+not work that, you know, um just talk
+about the work itself, but uh reflect on
+the design principles that that each of
+them introduced that that were core to
+that particular stage.
+Okay, so the the very first one um that
+that sort of went towards this question
+of more realistic testing of agents, um
+I'd say was was this uh paper that we
+had called WebShop.
+Um and WebShop essentially sort of um uh
+came about when uh you know, you know, I
+had I had a conversation with she knew
+we were working a lot on these text uh
+text adventure games and, you know, uh
+evaluating agents and creating
+benchmarks and all that. And then at
+some point we decided, okay, um why
+don't why not do this on something more
+real, right? So why move move away from
+games? What is an what is a sort of an
+environment where, you know, you'd want
+agents to actually do things for you in
+a in a realistic sense.
+And we we came across the mini World of
+Bits paper, right? And we we thought,
+okay, there's like a natural um uh
+extension of this where instead of
+having just synthetic websites um that
+that have very well-defined tasks like
+filling up a form, why don't we make
+this a little bit more realistic, right?
+So WebShop essentially
+is a simulated um environment that uh
+simulates simulates a full-fledged um
+e-commerce shopping website, right?
+Um so what we effectively did was, you
+know, make this whole website and build
+it up into an environment. We scraped um
+over a million, you know, actual
+products from Amazon, right? So um the
+actual amazon.com at that time, right?
+Um and then we basically, you know, got
+a bunch of instructions written by
+humans on um what they would want to
+buy, right? So these instructions were
+basically, you know, uh now nowadays,
+you know, this this all seems like
+fairly um uh trivial given that you can
+buy stuff with your personal assistance
+like Instinct or Muse or whatever you
+use.
+But at that time, you know, we we
+basically got them to say, okay, you
+know, I'm looking for this kind of a
+sweater, my size is this, blah blah
+blah, right? And the goal was the agent
+would take this and then go and um uh
+essentially navigate this whole web
+page, right? Which is our fake
+amazon.com um and uh try to get a
+product that matches all the
+specifications, right? And so the the
+the key principle here was to have a
+realistic environment, right? Um so it's
+it's actually like a shopping website,
+right? And you need an agent that would
+go and browse this and and sort of find
+you the product. But at the same time,
+there was a question of verifying
+whether the agent did something correct,
+right? So there was still a question of
+like how do you verify? How do you
+reward the agent or how do you check
+what whether what the agent did was
+correct? And so we solved that problem
+by essentially having these hidden
+attributes um that that sort of served
+as a proxy for what the human actually
+wanted, right? So we we had these
+attributes that would be stored in the
+database for every request. So so if if
+there was a particular task where the
+human's request was a natural language,
+that usually had a hidden set of
+attributes like, you know, the color of
+the sweater or, you know, the size, all
+of that. And so at the end of the day,
+you know, once the agent picks a
+particular item, we could easily test it
+by essentially just matching all the
+attributes, right? So that was one way
+of ensuring that this reward could scale
+without us having to give every episode
+to a human and say, hey, did did this
+agent actually buy the right thing for
+you, right?
+Um and so the the the key thing that
+WebShop sort of introduced was this way
+to like scale up the whole verification
+process while still having a realistic
+task over here that, you know, um uh
+agents could sort of take multiple steps
+and and do this.
+Now, the um
+the the the the the sort of solution
+that I that I just mentioned here,
+right, um is um is good in the sense
+that it allowed us to scale, but it's
+also flawed um because it's only a proxy
+for what the user want, right? So uh
+like I said, you know, when you use your
+personal agent, you can there there
+might be several different items that
+match your particular requirements um
+and all of them may have the same
+attributes, but you would still prefer
+something. There are all these like
+hidden uh preferences within you that
+that you won't be able to really check
+whether the agent gets it, right? So um
+WebShop sort of went towards this more
+realistic setting, um but it sort of let
+this question open of, you know, the
+reward is still not perfect. Um it's
+still a proxy for for what the user
+actually want.
+So the sort of natural question we asked
+next was, you know, what if we can
+actually get the um uh both the task and
+the verification to to come from the
+real world itself, right? So in this
+case, we sort of got the task and the
+the the items and so on from the real
+world, Amazon, but then the verification
+process was something we generated,
+right? So this sort of let us to um uh
+what um uh a different benchmark in a
+different domain, but the the sort of um
+uh principle here was we can have both
+the tasks and the verifications um come
+from actual real world data, right? So,
+uh Daniel mentioned you've already seen
+Sweebench, so I want to explain what
+Sweebench is, but the high level idea,
+right, what behind Sweebench was we got
+both the issues that these agents would
+um try to go and fix in code, as well as
+the test themselves, the unit test
+themselves, right? So those also came
+from real GitHub issues, right? So now
+we sort of solve the problem of the
+reward proxy because we're not um we
+have more exact verification tests for
+whether an agent did the job perfectly,
+right?
+So um when we first released Sweebench,
+right, so it was actually quite hard and
+and Ofir still bugs me these days uh to
+tell me like Karthik, you know, I I
+thought Sweebench would never be solved,
+but look where we are today, right? So
+uh it was quite hard primarily because
+you know, the the the whole coding um uh
+uh software engineering process back
+then was was not like what it is right
+now.
+Um but but at the same time, I I think
+the the
+the the verification process allowed us
+to really hill climb on this, right? So
+we're now probably, you know, the
+benchmarks probably is is basically
+solved. There's been lots of offshoots.
+Um I think right now we're probably on
+Sweebench Pro and all these in the model
+cards, right? So there's been so many
+different variations of Sweebench that
+have been introduced now, but the core
+principle remains the same, right? So
+the verification is still around having
+some sort of tests that you can
+automatically generate or you already
+have them in the ground truth data um
+that allows us to check whether the
+agent did the right thing, right?
+And so like you can sort of see the
+evolution here, right, from going
+towards more realistic long long horizon
+tasks to also using the tests that can
+actually do this long horizon um sort of
+checking, but they they come from more
+realistic sources.
+Um and so uh you know, SWE-bench uh
+still had some issues, right? So uh we
+we we we realized over time, you know,
+there are some tests that miss certain
+things. The unit tests are not perfect,
+right? Humans themselves are not perfect
+at writing good um unit tests um on
+GitHub. And so, you know, we we did a
+bunch of work um including some stuff
+with OpenAI to to try and fix those
+things with um came which led to
+SWE-bench verified and so on.
+But there's still sort of like a good
+demonstration of, you know, uh
+leveraging data in the right way to to
+make sure you can you can have a good
+verification process for the agents.
+So um this was this was basically, you
+know, what what SWE-bench was doing. But
+even SWE-bench here um um misses one big
+aspect of um what AI agents do, right?
+And so like when we released the
+benchmark, we got a lot of people asking
+this question, hey, this is cool, but
+this is not really how I do software
+engineering, right? So I don't write up
+the entire issue and give it to the
+agent and it runs for like a few hours
+and comes back with a fix and then I
+write unit tests and then check it,
+right? So even though like we we built
+the benchmark because the data was
+available in this way, how software
+engineer actually works or how you
+actually work with these agents is a lot
+more interactive, right? So you might
+say a few things and then the agent
+decides, you know, what new information
+it needs and then comes back with you,
+asks you questions, and then you go
+back, you know, give some more
+information and so on. So in in reality,
+even though, you know, SWE-bench is a
+good benchmark for testing these long
+long horizon agents, um it's a fully
+observable benchmark in some sense,
+right? So there's there's still some
+things that it needs to fix um uh or
+find from the codebase and so on, but it
+it's not really um partially observable
+from the human sense, right? So you
+still you get all the information from
+the human and then it's basically the
+agent goes and does its thing.
+Um and so we um uh had another benchmark
+the following year following year that
+sort of went to towards that axis of
+more interactive, right? So, we asked
+the question essentially, you know, if
+agents are going to interact with
+humans, then we need benchmarks to
+essentially um capture that as well,
+right? So, we can't just have them uh be
+sort of the static one-shot tasks. Uh we
+need them to actually think through uh
+how they're going to get information um
+in an iterative fashion from the user
+and all that.
+Um and so that uh sort of led led us to
+this idea of Tau-bench. Um the Tau here
+essentially stands for uh tool, agent,
+and user. So, T A U.
+Um uh um and Tau-bench was basically uh
+born out of this idea that, you know, we
+we want to make these um uh we want to
+basically test agents on how well they
+can they can use these tools and, you
+know, perform coding or other kinds of
+tasks, but also at the same time, how
+well they can interact with the user to
+elicit preferences and and
+specifications and all of that. And can
+they can they do this interactively, you
+know, in a in a in a interleaved
+fashion, right? So, it's not like one
+one shot um on either of these axis. Um
+and so Tau-bench was essentially just
+that, right? So, we we um we built the
+benchmark around this idea of customer
+service. So, this was when I was at
+Sierra as well, right? So, this this was
+a natural problem for the company as
+well, uh thinking through how we can we
+can build agents that can be better at
+this job of customer service.
+Um and so a lot of this was born out of
+actual real world problems that that um
+existed uh during the early phases of
+the company, right? So, we we
+we built this benchmark um as a way of
+like showcasing, hey, look, you know,
+you this this this kind of agentic
+interaction is going to happen over the
+over the next few years. We need to
+think about how we can um um model this
+but also verify this in a in a in a
+scalable manner.
+Um and so I'll say that the the the main
+design principles of Tau-bench were we
+used um uh LLMs which had become started
+to become really, really good um as user
+simulators, So the idea of user
+simulation is not new, right? People
+have done it for for a a long time in in
+dialogue systems, etc. But um the
+combination of, you know, having a user
+sort of ask the agent these questions
+and the agent having access to tools and
+and and being able to measure this whole
+thing in a in a in one single
+environment was what was new.
+And we um the the main things that we
+introduced in ToBench was even though
+the whole process was was simulated,
+right? The user was simulated, um we
+could still do the verification by
+simply checking the final database
+state, right? So we didn't rely on any
+LLM judges or anything like that, which
+is an alternative, right? So you can
+look at the trajectory and say, hey, did
+the agent complete the user's task? You
+could do that, but obviously, you know,
+then you rely on the expertise or or the
+reliability of the LLM itself.
+Um but instead of that, we we wanted to
+make sure that the um the evaluation
+could be as reliable as possible. Um and
+so what we did was essentially, you
+know, have this hidden database that,
+you know, we we can then just check the
+state, you know, let's say a person
+wanted to return their shoes or
+something like that. You would just
+check the state at the end of the day,
+you know, did the inventory change or
+did their order get returned? Um and so
+that was that was the core principle
+here, right? Where we basically brought
+in this idea of interactive agents, but
+at the same time, the verification
+process could still be something that's
+um uh deterministic and we can we can
+use that to check um how well the agent
+did this job. Um and so this
+deterministic check actually allowed us
+to come up with this idea of of um a a
+new reliability metric for how we think
+about agents in general, right? So um in
+general, right? We would before this, we
+would just like run the agent a few
+times and report, let's say average
+success and the variance um our standard
+deviation and so on.
+But what we wanted to do here was say,
+hey, look, you know, we're actually
+going to run the same episode K times.
+And because the user simulator exists,
+there can be um sort of these small
+variations in how the the the course are
+phrased and all of that.
+And we we we introduce a metric called
+pass hat K, not the add symbol, instead
+the carrot symbol. Um and pass hat K is
+essentially saying, you know, the agent
+only succeeds if it solves the same task
+on K different tries.
+Right? And this is again something that
+comes from a real world requirement,
+right? So if you're having a a company
+that's building customer service agents,
+you can't say, hey, this agent is good
+60% of the time, right? Uh on the same
+task. That just doesn't cut it, right?
+So if you're if you're if you're saying
+that the agent can handle a returning
+shoe process, you better be sure that
+it's doing it, you know, if you're doing
+it, you're going to be doing it
+thousands of times or um you know, even
+a hundred thousand times per day.
+And so you need to be very, very sure
+that it handles it every single time,
+right? And so that that sort of, you
+know, led us to this idea that hey,
+agent reliability is something that we
+need to actually measure um and uh
+explicitly, right? And not just leave to
+statistical sort of interpretation of uh
+you know, the the average and standard
+deviation and so on. Um and so uh those
+those are the two things I would say
+that came out of ToBench and I think the
+pass K metric is actually um being used
+in other uh benchmarks now.
+Not as much as I would like it to be
+used, uh but I I think I think it's sort
+of catching on. Hopefully, you know, you
+you also would would would use it when
+you think about um evaluating agents in
+your own uh tasks.
+Okay. So I I the the uh sort of uh I'll
+take a I'll take a step back, right? So
+we we saw I I showed you these three
+benchmarks and three design sort of uh
+principles that they introduced. And so
+to sort of take a step back and look at
+this whole verification ladder, right?
+So we were in this first phase, um this
+was this was the labeling um phase that
+we had where we had very, very specific
+tasks.
+Um and we got these human labels and
+then verified by by running the models
+against this, right? Um,
+sorry, was that a question?
+>> I think it was a cough.
+>> Oh, cough, okay. My Google
+[clears throat] is sensitive. Uh, but um
+here the cost was basically, you know,
+uh
+basically the the the amount of effort
+you you you did per label, right? So
+every time a human would would uh put a
+label, there was a cost. [snorts] In in
+the second sort of stage where we had
+these environments and agents, right? So
+you had to build the environment, but
+the reward was basically something that
+was um uh generated, right? So we could
+just define what is this reward and then
+use that as a verification. For then we
+moved towards sort of like this idea
+that let's get the verification also
+from real data, right? So let's get it
+from um uh whatever exists, like tests
+and so on.
+Um and then we then went to this this
+sort of phase where, you know, you're
+not having just a single round
+interaction anymore. There's this added
+access of the human, right? So now the
+agent basically is interacting with
+that, um, the the development
+environment or the tools and all that,
+but at the same time, there's also the
+human that is externally coming from the
+other side. And, uh, even though all of
+it is in the agent's environment, in the
+single environment, but there's sort of
+like two axis you want to think through.
+Um and um uh you can you can use that to
+an advantage because now you can measure
+things like reliability because there's
+more variance in in sort of like both of
+these faces.
+Um and so I would say like we're sort of
+in this next phase here, right? And
+we're the the the sort of current
+landscape that that we're seeing is
+there's been a lot of benchmarks, right?
+Um uh in all these different um uh use
+cases, right? So web and OS benchmarks,
+I'm sure, I mean, some of you know uh
+Graham and Daniel's work uh here. Um uh
+we've we've also seen benchmarks in
+other areas like, you know, ML research,
+um assistance, tool use, professional
+work, all of that.
+And the same sort of problems keep
+showing up in these, right? So, um they
+they get saturated really quickly and
+again, going back to Goodhart's law, um
+you know, if you if you have easily
+measurable things, you're probably going
+to just, you know, get the models to to
+train on them and saturate.
+Um and then there's sort of issues
+around, you know, the test data may leak
+into the training and all of that,
+right? So um these are all issues that I
+think all of you are aware, right? So I
+won't touch on them particularly. Um I
+actually think the the bigger question
+that is facing us um now is the length
+of tasks that AI agents can do these
+days, right? So um I'm sure some of you
+have seen these plots from Meter and
+other organizations that that sort of
+plot, you know, what is the average
+length of the task that an AI agent can
+do these days, right? And if you've seen
+these sort of log scale plots and when
+you're using uh Claude code and Codex
+yourself, right? So we we we used to
+have tasks um that um, you know, took
+only minutes, but now we're we're at
+this stage where,
+you know, agents can run for days or
+weeks or even months, right? And
+this I think is actually a pretty big
+question because, you know, it's easy to
+check a task that only takes a minute.
+Um it still takes some cognitive effort
+on your part, but how how does one even
+think about verifying a really, really
+long horizon task that, you know, maybe
+the agent took one week to do it or
+there's multiple agents and they all
+took days to do it, right?
+So I think this this phase that we're
+finding ourselves in um really pushes
+this this um verification problem to the
+limit, right? So um we the
+uh like I said before, you know, the the
+the amount of content or the amount of
+work these agents can do is is is
+increasing sort of exponential here, but
+our um ability to verify it is actually
+not, right?
+Um and I thought about this a and I
+think there's at least two reasons why
+this verification problem exists right
+now, right? So there may be more, but I
+think these two um are are basically
+something that that I I feel are
+critical to solve.
+One is that the agents are just so good
+that errors are really, really hard to
+spot, right? Um
+for much of machine learning um uh
+history, this is not the case, right? So
+I I still remember the days when Pen
+Treebank scores were in the 40% or 50%,
+right? You can easily say, oh my gosh,
+okay, this this this uh this particular
+um uh label is wrong or whatnot. But now
+they're doing um these these these super
+long horizon tasks which have so much
+output, but at the same time the errors
+are so subtle and nuanced, right? So we
+have this combination of these factors
+um where um the the verification becomes
+much, much harder and we're not able to
+fully um uh match the output that these
+agents are doing.
+And so um I sort of wanted to just like
+quickly talk through two pillars that I
+think we could work on. Um uh and again,
+this is not something that I'd say like,
+you know, um uh there's been a lot of
+work or anything like that, right? But
+but I think I think these are just like
+two directions that I think could help
+solve this problem. And the the two um
+uh that I would say is, you know, one is
+if you can sort of
+measure and improve the reliability of
+the agent, that helps us um uh sort of
+tackle the first problem here. If you
+can measure the reliability, then we we
+can tackle um the the the issue of like
+can we um um improve our our our our um
+uh you know, the how the agent does over
+these longer horizon tasks, right? So I
+talked about pass at K before. That's
+just one way, right? So can you think of
+other ways where the agent you can you
+can measure and uh sort of certify that
+an agent is reliable.
+Um and then the second pillar that I
+think we should we should work on is
+this idea of of trust essentially,
+right? So as the um agent is um
+interacting with humans more and more,
+right? So we're giving it long horizon
+tasks.
+Um how do you actually get the person to
+trust the agent, right? So how can you
+know as a user um that I can actually
+rely on this agent? Um uh and and that's
+something that needs to be built into
+these evaluations that we're looking at,
+right?
+And this this sort of grid over here
+sort of tells you where we want to be,
+right? So we ideally want to be in this
+sort of quadrant here where we have we
+we know that the agents are reliable,
+right? Your your your your verification
+process allows you to do that. And at
+the same time, it's easy to verify that,
+right? Um it shouldn't be hard to verify
+um uh in which case you're sort of
+running in this YOLO mode, right? So I
+think we're sort of here right now. I
+think the agents are are are very
+reliable in many, many cases, right? Um
+so so sometimes we're here where we sort
+of let this agents do whatever they want
+and and and we instead of verifying
+because it's so hard to verify right
+now, we just let it let it go.
+Um and sometimes we can be here in
+certain use cases, right, where you can
+you can sort of do these spot checks,
+but um the agent itself is not very
+reliable. And so we we sort of want to
+be in this in this particular um um
+uh quadrant. So I thought I'll I'll sort
+of just put some ideas on, you know, um
+both of these pillars and uh maybe we
+can have a discussion right after, you
+know, curious to hear um people's
+thoughts.
+So for pillar one, I think um there's a
+few principles that that are sort of
+emerging, right, that we need to we need
+to sort of um uh keep in mind. So um the
+the first one is just like I think I
+think we treat evaluation as a as a
+continuous process, right? So we had
+this era of like static benchmarks. I
+think we're seeing those issues crop up
+again and again where, you know, they
+get saturated or trained on and, you
+know, um I think we we um need to be
+thinking through how to make these
+processes continuous, right? And there's
+been a few efforts around this, you
+know, Sweet Bench Live, Live Code Bench
+and all that. But I think this should
+sort of be the default maybe, right? So
+if we don't think about we should maybe
+think about benchmarks as static
+anymore, maybe we have this default
+thing where, you know, the benchmarks
+automatically get updated, you know,
+automatically improve over time,
+personalized maybe to the agent failures
+and all of that.
+And um that's the that's the only way we
+can sort of keep up with the agent um uh
+capability increase in some sense.
+Um and uh the second thing I would say
+is, you know, uh we should actually
+treat reliability as a first class
+citizen. Um I uh you know, this is back
+to my harping about pass at K here, you
+know.
+Um when when you first put out towel
+bench, you know, I'd hoped a lot of
+people would would actually catch on to
+pass at K. But the first few model cars
+that these frontier model uh labs put
+out, they always had just, you know,
+pass at one, right?
+And then every time we'd run that model
+uh internally, you know, the the the
+sort of um uh pass at K score even for
+like three trials or four trials would
+just drop so substantially.
+And so um we we we should I mean, I
+would push towards, you know, having uh
+whenever possible, right, in in in the
+task that you're you're building
+benchmarks for, um try to incorporate
+some metrics around reliability, right?
+And it can be as simple as pass at K or
+it could be something new that you come
+up with. Um but, you know, you can sort
+of see it's obvious from this kind of a
+figure which agent you would choose,
+right? So if an agent gets only 60% of
+the tasks right, but it gets the same
+task right all the time, that's
+something that's a lot more reliable,
+right? So it's not the same as being
+more capable, um but you'd still choose
+this because you understand the system,
+you understand where it's going to fail
+and where it's not going to fail, right?
+Um versus an agent that's all over the
+place, right? Even if the accuracy is
+the same, you don't want to choose this,
+right? So I think this nuance is
+actually something that is very, very
+relevant right now. Um and so I'd urge
+you all like to think about this
+whenever you're working any benchmark,
+right? So can you think about ways where
+you can treat reliability as a first
+class citizen and measure it, right?
+Such that um you can you can have better
+insights about your agents.
+Um and then this one is kind of obvious,
+right? Um uh I think we should really
+scale up testing. We've done this over
+the different eras, right? So like I
+said, you know, from the initial few
+hundred samples to image net to, you
+know, the millions of different data
+points that we have in the current
+benchmarks and all of that.
+But I think even right now, if you think
+about some of these more advanced
+benchmarks, they still have only
+hundreds of tasks, right? And and and of
+course, they're very, very expensive to
+to generate these different tasks.
+Um but you could still use the tasks but
+simulate a lot of these different runs,
+right? So I think
+part of this is to uh mitigate this this
+this this problem of the errors being
+very, very nuanced and very, very rare,
+right? So when you run the agent one
+time, it may do something very, very,
+you know, impressive. You run it a few
+more times, then you'll sort of see
+these errors popping up, right? So and
+uh even in ToBench, we we didn't do more
+than 32 runs per task or 64 runs per
+task was the max maybe, right?
+Can we actually scale it up even
+further, right? Can we do these sort of
+thousands or millions of of runs per
+agent and per task? Um that would really
+give us a more comprehensive picture.
+And and I think there can be interesting
+ideas here around doing this without
+being, you know, super restricted by
+compute or API budget, right? So can you
+do this in a way that's not just like
+brute force search, but can you do it
+something you know,
+you know, some some sort of heuristics
+or can you to use uh specialized sort of
+models to do this in a way that's not
+just, you know, blowing up your your API
+bills, right?
+Um and this is not something new, right?
+So people do this all the time, right?
+So in in something as simple as as self
+driving that's that's coming up uh up
+and coming now, right? It's it it it it
+the the number of miles that you sort of
+simulate and the number of miles that
+you actually get in the real world cars
+that those are sort of a proxy, right?
+That tell you, hey, I can trust this
+system more and more. And nobody's going
+to trust a car that's just run like 10
+miles, right? But why should we do the
+same with AI agents in any particular um
+task?
+Um so and then the one last thing that
+I'd say for reliability, right, is we
+could also start looking more at the
+entire trajectory. Um I think there's a
+lot of talk these days around, you know,
+uh just looking at the final reward
+using that for reinforcement learning
+and fixing it and all that. But it
+matters as much how the agent did the
+task as uh as, you know, whether the
+agent did the task, right? So you could
+sort of have the same outcome in two
+different scenarios, but, you know,
+there could be sort of things that
+happen during the process itself that
+matter, right? And this is again
+important for the reliability part um uh
+because if an agent sort of has
+violations in between, most likely when
+you run these thousands of simulations,
+it's going to fail in other situations,
+right? So um maybe another way to tackle
+this problem is to come up with
+verification processes um that that
+score the entire trajectory rather than
+just looking at the final outcome,
+right? I think there's a lot of work
+that's that's starting to be done in
+this in this space, but um I think
+there's there's still so much to explore
+here that I think um I'd love to see
+more.
+Um okay, great. So um I'll I'll maybe
+talk quickly, very quickly to the the
+second pillar of trust here and some
+ideas and then um maybe we'll have some
+time for um discussion. So the the first
+pillar was on all looking at ways to um
+improve the reliability or or measure
+the reliability of agents, right?
+Um the the second pillar that I think we
+should we should really think about is
+what about the people or the humans
+involved in this loop, right? Um
+and this is important because however
+reliable an agent is, if you as a human
+cannot understand the output it
+produced, then you're not going to
+necessarily fully trust it. I mean, you
+can and and when I talk about fully
+trusted, I talk about calibrated trust
+in the sense that you trust it at the
+right level, um and that is calibrated
+to the actual capability or reliability
+of the agent, right? You don't over
+trust it, you don't under trust it. Um
+and so
+the the the the question here is around,
+you know, how how can we actually set up
+these evaluations and frameworks such
+that we can trust the the AI agents in
+to the to the right level, right?
+Uh we have examples for other sort of
+systems, right? So for for people, how
+do you trust somebody, right? There's
+there's these sort of different axes you
+look at, right? What's the track record?
+What's the credentials? Um you know, you
+sort of look at audits, accountability,
+all of that stuff. When you sort of say,
+I trust this piece of software, you look
+at the tests, you look at code reviews,
+CI, all of that.
+And so the the the parallel question is
+like, what is this framework that we can
+sort of come up with for agents that um
+that can help them uh can help us trust
+them to the right level.
+Um and so there's there's there's a few
+things that that um again, I would say
+as a like core principles that should be
+thought about in in in any work that you
+do here.
+Um one is, you know, thinking about not
+just the output of the agent itself, but
+but but figuring out whether it can
+produce the right evidence that allows
+humans to trust it, right? So um this
+this is sort of like um I think
+happening more and more, right? These
+agents are are sort of giving you, you
+know, citations or logs and all of that.
+But the question is like, how can we
+measure how well an agent does this,
+right? So can can we measure um um how
+well an agent can produce this evidence
+and and almost benchmark the agents on
+how well it can do that um so that we
+can we can improve trust in in um the
+the agents themselves.
+Um and then uh you know, other ideas can
+be around, you know, uh how well an
+agent can point a reviewer to a very
+specific case, right? So looking through
+an entire um output of the agent,
+especially when it's doing a week long
+worth of work, um is just not going to
+be possible. So, can we ask the agent,
+can we, you know, evaluate or verify how
+well the agent can it point towards
+specific things that the human has to
+review itself, right? So, um these kind
+of things could could help us um uh
+improve sort of the calibrated
+confidence and so on. Um so here again,
+uh I think I think this is this is being
+done in many, many different aspects,
+but I think this is this should be core
+for um uh any sort of benchmarks that
+you that you uh create and and and use
+for verification.
+Um and then the other thing is to think
+through, you know, maybe there's there's
+these different levels, right? So,
+instead of having um, you know, having a
+benchmark and creating a particular um
+uh set of tasks, maybe you think about
+them as different levels, right? So
+within any particular task that you want
+to measure or verify an agent on, um
+maybe make these different levels where,
+you know, you can benchmark how well an
+agent can do it just uh taking on work
+that that, you know, that the person uh
+suggests, you know, taking on um um work
+and drafting and then allowing the
+person to to approve and so on.
+And over time, you know, it gets more
+and more freedom uh and can we basically
+come up with a verification process that
+can allow uh us to to test how well
+agents can can sort of um uh jump over
+these different rungs.
+So, uh again, all of these are just
+thoughts, right? So I think I think
+there's a lot of work um to be done in
+in thinking about these things. Um so
+I'll sort of sum up here, right? Um I
+think uh we've had quite a bit of uh an
+interesting journey in in evaluation in
+AI, right? And it's uh we've we've sort
+of moved away from um very, very fine
+grained manual human annotation, um
+which was used in in very early tasks to
+more and more automated verification,
+right?
+And so the question now is
+the automation part is really important
+for scaling, right? Um and and keeping
+up with the amount of work that agents
+do, but at the same time, how do we
+ensure that the human can still remain
+in that loop and steer, right? So at
+some point we want the human to be
+involved and and sort of certify or
+verify the agent and make sure it's
+reliable and all of that.
+So these are sort of some ideas that I
+just talked through, you know, that I
+think would be important. Um I don't
+know which subset would end up being
+very important or not, uh but I think uh
+we'll probably see um efforts in in the
+in the current future, right? Um have
+some version of these and uh hopefully,
+you know, we'll we'll we'll have um
+better measures of like being able to
+verify agents that that can that are
+already starting to do these super long
+horizon tasks with with impressive um
+set of capabilities.
+Um okay, so I'll sort of end here. You
+know, I thought I'll put up some some
+open questions that um that are on my
+mind. We can we can discuss these or um
+anything else that, you know, any any
+other questions that people have. Um so
+yeah, happy to happy to take questions
+now.
+>> Great. So we can take questions.
+I could start with one. Can you hear me
+okay now?
+>> Uh yeah.
+>> Okay. So in um methods that like uh
+produce explanations of what a machine
+is doing or that try to improve trust,
+is there can we think of like objective
+that those methods should have with
+respect to people?
+Like should it be to make people better
+able to like check that particular
+output or like predict how the agent
+would do in the future or like maybe
+improve the system in some way? Is there
+a way that we could kind of like try to
+turn that into like a objective?
+>> Yeah, it's a good question. Yeah, I
+think I think that's the um the the the
+the the thing that I was trying to make
+the point here is like can we actually
+measure trust itself, right? Um and I I
+think it could go in any of the ways
+that you just pointed out, right? I
+think the very basic thing could be can
+you produce the right evidence that
+allows a human to immediately spot
+errors, right? So, one way I was
+thinking was, you know, you could have a
+benchmark where you have actual
+trajectories and and, literally, have an
+agent that can, um, explain the work.
+And and, um, it's a little bit more
+involved, but you you'd want to get live
+human testers to read the output and
+then pinpoint whether they could
+understand, um whether, whether the
+agent did their job reliably or not.
+So it it's sort of almost measuring that
+meta process, right, of how well the
+human can understand uh what the agent
+did. And so I guess it's kind of like a
+um it it's not just verifying whether
+the agent did the work, but also
+verifying whether
+the human could understand whether the
+agent did the work correctly or not. So
+it's like going one level up in that
+abstraction.
+>> Yeah.
+>> And yeah, there's there's probably like
+brute brute force ways of doing it, but
+I'm also curious if like there are there
+are um you know, interesting ways of
+doing this without having to to get
+thousands of people to go to test it
+live.
+>> I wonder if user models can play a role
+in that to me. But maybe we need
+better...
+Maybe user models can play a role, but
+maybe we need better models of, like,
+the user's ability to understand, or,
+like, models that can kind of, like,
+model the biases that people have when
+they're trying to, or, like, limitations
+that people have when they're trying to
+oversee these models.
+>> Yeah, that's a good point. Yeah. I think
+that's that's the that's the other axis
+as well. Like I guess I didn't touch on
+that, but uh the the whole idea of
+personalization is is very relevant,
+right? Um uh uh we've so far in in for
+most of the history of AI, we've we've
+had this idea of like, okay, yeah, just
+make a general purpose like a single AI
+system, but now we're moving towards
+agents being very personalized to
+different people. So I guess we also
+have to think through that axis of like
+does it is it reliable and good enough
+for, you know, across different kinds of
+uh people preferences or what what
+people uh how people understand um uh
+the outputs and so on.
+That's a good point.
+>> Thanks. Yeah, um go ahead.
+>> So when we transition to more long
+horizon tasks, it feels like a lot of
+this stuff is more about judgment and
+not about your ability to judge the
+thing.
+For example, if you do in like machine
+learning research, you have you want the
+thing you have X amount of compute and
+there's a infinite amount of
+possibilities of how you can spend that
+compute. It's actually really hard to
+figure out if the model is good at doing
+this kind of work. And when you do stuff
+more complex, like medical research,
+financial stuff, more of it seems to be
+subjectively about having correct
+judgments of a lot of the stuff related
+to those domains as opposed to just
+being able to do the thing mechanically.
+Do you see the kind of transition to
+trying to measure
+the judging ability of a model in the
+way of making the work performing in the
+real world as opposed to just being able
+to interact with the world?
+>> Should I repeat the question?
+>> Uh no, I think I got it. I I think well,
+just just make sure just to make sure, I
+mean, you're asking basically like
+should we be measuring uh the judgment
+ability of these agents, right? So like
+I mean
+>> Are they measuring the right thing if
+you're talking about like tasks that
+they base two weeks based on the
+benchmarks measure come right now?
+>> Yeah, I guess you could uh
+I I I think I think that's a very good
+Um and you could probably think of it in
+maybe a couple different ways. Like one
+way is like, I mean, what's your
+ultimate goal, right? So if your
+ultimate goal was to um
+I mean, there's always probably some
+some kind of like whatever judgment that
+you're using still goes towards um a
+final goal. Like maybe if it's like
+writing a new paper that gets published
+in NeurIPS, right? Or uh um you know,
+discovering a new drug for cancer or
+something where you're trying to be
+creative and and use the compute in the
+right way. So you can measure it in
+terms of the goal itself and say, hey,
+if you achieve the goal within this
+compute budget, maybe your judgment
+calls were right. But maybe what you're
+saying is also you could also be
+slightly more explicit and say, okay, um
+that maybe goes that ties a little bit
+to that process question that I asked,
+right? Instead of just saying, okay, the
+outcome is is correct or the outcome is
+what we wanted, maybe you should also
+look at the process, right? So you look
+at the whole trajectory and say, hey,
+you know, you got the answer right or
+you you finally published this archive
+paper, but you could have been a lot
+more efficient if you had used better
+judgment, right? So uh that's a good
+point. Like I don't know whether we call
+it judgment or efficiency or whatever we
+want to do it, but I think looking at
+the entire process of like how the agent
+works itself um could also be an
+interesting axis to to think through.
+Um and there's practical reasons for
+this obviously, you know, uh resources
+and and and the cost of using them, but
+um it could also lead to better
+intelligence in the models themselves.
+>> Marks where we kind of simulate the user
+aspect of like different prompts. I
+think that's something I think mentioned
+at the beginning. Like how do we kind of
+judge if the simulation itself is a good
+simulation or not? Because like the
+passive the hat K, that makes a lot of
+sense like compared to ad K, right? But
+in terms of just like the user
+simulation, how do you judge?
+>> Yeah.
+Yeah, it's a great point. Yeah, I mean,
+uh I I left this out because, you know,
+this is in details, but the simulation
+can also be you know, flawed, right? Um
+it uh I think in TauBench specifically,
+it just worked out uh that the
+simulation task itself is like easier
+than the um the agent's task. So the
+models are good enough for that. But in
+general, you're right, right? Like when
+you're simulating the users themselves,
+um and um when those get really long
+horizon, actually I think in in the Tau
+3Bench or or even Tau-squared, we had
+this um scenarios where the users also
+have to do some actions. So for example,
+like if you're trying to fix your
+internet, you call the company and the
+company tells you to like restart your
+router or like, you know, plug out the
+cable and plug it back in, all those
+things, right? So the user also can have
+actions. And we did notice at that
+point, I think it was GPT-4
+or something like that, that that, you
+know, you could have errors in the user
+simulator as well. So um I think it's a
+fair point. I think um uh you you
+probably want to also take that into
+account.
+Um
+it's interesting question whether you
+can you can sort of uh amortize that as
+well in your metric um or, you know, uh
+maybe you you want to sort of also
+have have some sort of uh you know, uh
+multiplicative factor or something based
+on how well the user simulator is
+reliable enough or something like that.
+But yeah, it's a good question. Yeah, I
+think in general for any task that you
+have, if you're using simulations, which
+I think a lot of people are doing more
+and more these days, um you do want to
+check that as well, which is in the
+broad uh within the broad idea of like,
+you know, making sure your environment
+is good enough for you to evaluate the
+agents.
+>> I have a follow-up. Um sorry, but don't
+you think about like the user moods as
+well? Like I know, I think I might be
+wrong, it might be like my um an
+awareness in this aspect, but like I do
+know in some studies like people when
+they have like a lot of swear words in
+prompts, like the agent tends to like
+work better.
+>> Yeah.
+>> Yeah.
+>> Yeah.
+>> But yeah, how do you think that could be
+like incorporated into like this user
+simulation simulator as such?
+>> Yeah, yeah. No, that's that's definitely
+part of it. Um uh you can you can have
+like different personas, right? So, uh
+simulation is really like your it's
+really up to you in terms of like I I
+think of it as almost like a resource
+problem. You can simulate so many
+different things, right? So, for
+example, if you look at Sweatbench,
+there are some different personas, you
+know, the the frustrated customer asking
+for something versus like somebody who's
+really calm and so on. So, um I think
+that's a that's an axis you also want to
+vary, right? Again, it comes back to the
+diversity of the environment for the
+agent. Um and ideally, you know, like I
+said here, um you you you can do um
+millions of different uh trajectories,
+right? Ideally, right? So, and so um
+there's there are questions here around
+can you do this in a way that's smart
+and not just every possible combination
+just like we used to do in
+hyperparameter search or something like
+that.
+>> Thank you.
+>> Yeah,
+so Sweatbench had this like
+it was a product of the circumstance
+where people created this public record
+of the work that they did and the way
+that work was verified.
+Um so like GitHub is kind of very unique
+in being a public record of this rather
+than like this being buried in in some
+company or um in some like more
+amorphous process.
+Um and I I think Sweetbench was like so
+impactful because it captures something
+so real. Uh but what other uh so do you
+think that there are other
+public sources of trust like this where
+we have some sort of verification or do
+you think now we're going to like go
+back to these more curated uh
+situations? So like in the earlier works
+that you mentioned, like ImageNet for
+example was like entirely curated.
+It was intentionally designed and
+sourced.
+>> Yeah, that's a good question. I think
+one thing that maybe I I sort of left
+out now that I think about it is like
+one
+one thing that we're seeing more and
+more now is um these agents are moving
+towards more open-ended tasks, right? So
+what does it even mean for uh you know,
+an agent to do deep research and come
+back with like a 10 page report? How do
+you even like verify or evaluate that?
+Um what you said is is true. I mean,
+Sweetbench, the whole idea of GitHub
+having these issues, everything was
+public. I I think it was nice that we
+could get these tests. I do think we can
+you we can probably apply that to other
+tasks and I think I'd be particularly
+curious if you can do that for some kind
+of open-ended evals. Like just off the
+top of my head, right? So you can I
+don't know, you know, there's there's a
+lot of content on online, let's say
+Reddit posts or something, right? And so
+uh not that you want to optimize for
+this, but uh you know, you could use
+signals like upvotes and downvotes as a
+way to um um figure out, you know, what
+kind of content is is good versus bad.
+Again, there's nuances here because, you
+know, a lot of this is around attention
+economy and all of that stuff, but I
+think there's a lot of content in many,
+many different ways, right? So um and I
+do think we can be creative.
+Uh it may not be as straightforward as
+like scraping a page, right? So scraping
+one page on GitHub with the with the
+repository state gives you the test, but
+the task itself, but but maybe you can
+chain together different sources that
+exist on the internet and make something
+interesting. That's that's just my
+guess, right? So I think I think there's
+probably ways to do this um um if you
+thought about this. Um and of course it
+depends on the task, right? So certain
+tasks, like you mentioned, if they're
+behind a firewall or behind, you not
+existing in the public eye, then um you
+you can't do too much there.
+Like in fact, I think all the um the web
+benchmarks are a good example too,
+right? So a lot of this is, you know,
+you can uh including some work that Gram
+has done, right? So you can
+you can you can sort of have the pages
+be from the um from the public domains,
+right? And you can create tasks on top
+of them. The verification of course
+depends on what the task itself is, but
+I think there's a lot that we can use
+from from the real world content.
+>> And uh one one quick question uh also
+practical is um the agents have gotten
+very, very good, especially the ones
+using frontier models and it's now like
+extremely
+expensive to benchmark some of the tasks
+that they're not very good at.
+Um and I completely agree with the slide
+you're showing right now, which is that
+testing at scale on thousands or
+millions of simulated runs per agent is
+a very exciting thing to do, but at the
+same time the cost of that would be
+prohibited in many cases. So do you have
+any thoughts of uh like how we could
+reconcile those two things?
+>> Yeah, I mean this is like super vague,
+but um I was uh you know, I was thinking
+through like can you simulate the
+simulation itself, right? Um in some
+sense like I think there's there's work
+around uh trying to predict so so if you
+look look at I mean in a different
+sphere, like there's work around trying
+to predict like model capabilities as
+you scale parameters, right? So you're
+sort of drawing those line. I think it
+was Microsoft initially, but a lot of
+people are doing now. But maybe you can
+do a similar thing here where like, you
+know, you don't run you don't actually
+run thousands of simulations, but you
+can try to predict
+you know, scores or reliability measures
+um using a few sort of data points.
+Or even like the other parallel could
+you know, we had grid search for
+hyperparameters, but then, you know, you
+could also have these random sort of um
+uh you know, perturbations or
+evolutionary kind of search. So that's
+again, it's vague, but I I think I think
+anything that um you can you can do
+there and and have some sort of at least
+soft guarantees in terms of okay, this
+is likely the case that you you can
+predict for thousands of simulations
+could be interesting.
+>> Um so kind of like a following up
+question. So when we train like a coding
+agent, you got that very dense
+annotation, or like a trajectory, as you
+mentioned um for training. But if we
+look at the VLA or more like the robotic
+part or, or world model, you could say,
+um if we have very sparse, it's very
+hard to get the intention or any
+annotation or like very spontaneous
+movement. Or how, how can we um
+basically use the same methods as for
+the uh coding agents?
+>> Uh do you mean for training or eval?
+Like verifying the output?
+>> Uh I guess both. It's more like a data
+uh acquisition
+acquisition process.
+>> Yeah, I mean, correct me if I got your
+question wrong. You're saying like when
+the, when the sort of outputs that you
+can observe are much sparser than, you
+know, something like a coding agent
+because like there's a lot of thinking
+in all of those things that that it's
+processing, the VLA is processing, and
+then you actually only see one action
+which is probably the result of like a
+thousand decisions. Is that
+>> Yeah, yeah.
+>> It's kind of like Yeah, um that's good.
+Yeah, I um I guess you still have the
+each of the decisions that happened um
+and uh if you want to go deeper, then
+yeah, I mean that sort of explodes the
+whole set of uh atomic units in the
+trajectory.
+Um
+but um I I mean one way to do this is
+like you you just sort of fall back to
+doing uh modular testing. Like you make
+sure that each of those individual
+action sequences is is reliable and then
+do the overall sequence and then sort of
+have some guarantee there.
+>> Yeah, so um on the matter of building
+trust, uh you were kind of proposing the
+uh um having an agent like be good at
+like providing evidence that what it's
+doing is correct or as well as like
+identifying certain areas that it's not
+confident about in order to build trust.
+And so, I guess the assumption there is
+that, like, um, doing that will somehow
+increase the user trust. But then,
+wouldn't have you thought about the
+possibility of, like, even if the agent
+is, like, picking out certain areas that
+the user is look that it wants the user
+to look at, to look at the user might
+still not really trust the agent. Like
+I'm I'm not sure like how that actually
+increases the trust because even if it's
+pointing out certain areas, the user's
+trust might not actually increase.
+>> Yeah, uh that's that's probably true,
+right? And I I don't think like I don't
+think trust just comes about like as a
+immediate thing. I think it it only
+happens over time. I mean, we we do the
+same thing even even with humans, right?
+So you um let's say, you know, you you
+go as an intern to uh to a particular
+company or something, right?
+There's probably, you know, uh the trust
+level that your manager has in you over
+time increases, right? Um if you do the
+right things. And so the question here
+is I, I think, not as much as like I
+don't think like it's like a static
+thing that, hey, if you're beyond this
+particular score, humans will trust you
+immediately. But I think of this more as
+like: can we make sure that the agents
+can be on the right towards the right
+trajectory of earning the trust, right?
+So there's still probably the continuous
+process of the more you work with an
+agent, the more you will trust it,
+hopefully. But, um, at least for the
+atomic steps, if it does the right
+things, like how how well can it do for
+each of the atomic steps such that over
+time you learn to trust it? Yeah, but
+it's it's a good good question. Like
+it's not I don't think um I think
+there's probably multiple ways to to
+think about it and uh uh it it's not
+it's not a I I think that's what's
+interesting about this, right? So we
+we're I think that moves us away from
+what we've been terming as static
+benchmarks, right? There's no static
+benchmarks anymore because it's all
+about the the the time axis is very,
+very real and it comes about in many,
+many different ways.
+>> Yeah, I guess I'm just uh thinking about
+the possibility of like the user
+interpreting the agent as being
+deceptive or like manipulative if it's
+>> Oh.
+>> um like
+>> Oh, I see. Yeah. Yeah, that's that's
+very different. Yeah, I mean, um yeah,
+that that gets into human psychology and
+things like that. So that's a that's a
+good question. I don't have an answer
+for that. Um whether we will um
+Yeah, and this might also be person
+dependent, I guess.
+>> Yeah, uh thanks for the interesting
+talk. I have a question about uh finding
+errors and sort of running diagnostics
+over long trajectories, especially in
+long horizon tasks. So, you know,
+sometimes uh trajectories can be
+extremely long and very difficult to
+comprehend.
+Uh especially when you are you as a
+human have very little knowledge of what
+individual steps look like. So what do
+you think are sort of effective ways of
+finding errors in long trajectories? Do
+you do this manually or do you have an
+adversarial agent? Like what what are
+your thoughts on that?
+>> Yeah, I don't think we're in the I I
+don't think doing it fully manually is
+possible, right? So, uh this was
+basically the the middle ground that I
+think we need to get to, right? Um and
+you're absolutely right. I mean, when
+you have hundreds of thousands of
+trajectories, each one have hundreds of
+thousands of steps, you can't do it
+manually.
+Um I think this is where we have to
+leverage, you know, um the the agents
+themselves, right? So you I mean, the
+idea of verification agents and all that
+is not new. People have been doing this
+for the past couple years.
+Um I think the question is where can we
+put the human in this loop, right? So
+human human attention or human cognitive
+effort is the scarce resource here,
+right?
+So if we can design these verification
+systems, so to speak, in the right way,
+then the human's scarce resource of
+attention should be amplified correctly,
+right? So you're absolutely right. I
+don't think you can do it manually
+fully, but at the same time, if you um I
+think if you do it fully automatically,
+we run the risk of like hidden or silent
+failures that that that we're not
+capturing.
+>> I can ask one more. So, when we designed
+like benchmarks in the past, we often
+tried to get things that kind of had
+like a range of difficulties that could
+like differentiate between different
+models that existed at the time.
+But now there's been more of a trend
+towards just like setup, maybe even a
+very small number of like really hard
+problems and just, you know, millennium
+prize problems, just see if the model
+kind of goes through those.
+But does that make it like harder to
+kind of get signal about what's going
+wrong or the ways to improve things or
+just kind of like generally how do we
+use these
+new like very challenging tasks to kind
+of get signal about how to make models
+if you have any thoughts on that.
+>> Yeah, I that's a that's a good point
+too. Um I I I remember the the easy,
+medium, hard splits and all of that. Um
+I guess maybe the the one take I have
+here is
+probably we had a lot of different um
+kinds of models in the past, right? I
+mean, we had different approaches. I
+mean, you had recurrent nets, for
+example, versus Transformers versus like
+CNN. So maybe
+the there were sort of trade-offs that
+worked um in each different approaches
+favor for these different splits and
+maybe that that was one reason why you
+had these different splits. But now it
+seems like most of it is around
+Actually, that's not that's not
+completely true, right? I mean, even
+though we have the same recipe, pretty
+much the same recipe for improving all
+these different models, there's still
+some variations. So, yeah, I think maybe
+um I don't know if difficulty is the
+right axis, but having some sort of axis
+where these different splits and and you
+know, we can we can get a more nuanced
+idea of the capabilities rather than a
+single score. I think that's that's
+definitely something we need to do more
+of, right? Um rather than just yeah, I I
+think we're you're right in the sense
+that we're we're too fixated on just
+that one headline number um and uh
+letting that drive the the hill
+climbing.
+But yeah, my my sense is it's it's
+mostly because that's that's the easy
+thing to do. Like we can just look at
+the number and say, okay, you know, the
+model companies can go and say, hey, I
+want to improve this number. That's
+easier than saying hey, I have 10
+different numbers. I need to do some
+kind of a pareto improvement on all of
+them. Uh that's just my guess, but
+that's a great question.
+>> I guess that motivates like scoring
+>> Yeah, to go sort of give you more
+nuanced um feedback or verification,
+yeah.
+>> Cool. Maybe other questions?
+Well, let's thank you.
+Cool. Yeah, thank you so much.
+>> Oh, thanks for having me. Uh this is
+fun. A lot of a lot of interesting
+questions. Hopefully, hopefully you got
+something too.
+>> For sure. Cool.
